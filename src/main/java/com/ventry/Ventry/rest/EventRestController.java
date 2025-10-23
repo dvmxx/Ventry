@@ -14,13 +14,13 @@ public class EventRestController {
     @Autowired
     private EventRepository _repository;
 
-    @PostMapping("/create")
+    @PostMapping
     public Event createEvent(@RequestBody Event event) {
         Event tmpEvent = new Event(event.getEventName(), event.getEventDescription());
         return _repository.save(tmpEvent);
     }
 
-    @GetMapping("/get")
+    @GetMapping
     public List<Event> getEvents() {
         return _repository.findAll();
     }

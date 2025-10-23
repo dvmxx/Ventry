@@ -1,10 +1,8 @@
 package com.ventry.Ventry.domain.model;
 
 import jakarta.persistence.*;
-import jakarta.transaction.Transactional;
 
 @Entity
-@Transactional
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
