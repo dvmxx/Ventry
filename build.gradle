@@ -44,4 +44,8 @@ tasks.register('npmRunBuild', NpmTask) {
     args = ["run", "build"]
 }
 
+tasks.named("bootRun") {
+    sourceResources(sourceSets.main)
+}
+
 build.dependsOn(npmRunBuild)
