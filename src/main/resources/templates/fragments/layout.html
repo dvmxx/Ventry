@@ -1,4 +1,5 @@
 <html th:fragment="layout (title, content)" lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,28 +8,51 @@
 
     <link rel="stylesheet" th:href="@{/css/output.css}">
 </head>
-<body>
 
-<header>
-    <a th:href="@{/}">ventry</a>
+<body class="flex flex-col h-screen justify-between">
+    <header>
+        <nav class="relative w-full bg-primary shadow-md">
+            <div class="mx-auto sm:px-4 lg:px-6">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <a href="/" class="mr-2">Ventry</a>
+                        <ul class="flex">
+                            <li><a href="events"
+                                    class="px-3 py-2 text-sm font-medium hover:bg-primary-hover rounded-md p-2 transition duration-300">Events</a>
+                            </li>
+                            <li><a href="bookings"
+                                    class="px-3 py-2 text-sm font-medium hover:bg-primary-hover rounded-md p-2 transition duration-300">Bookings</a>
+                            </li>
+                            <li><a href="check-in"
+                                    class="px-3 py-2 text-sm font-medium hover:bg-primary-hover rounded-md p-2 transition duration-300">Check-in</a>
+                            </li>
+                        </ul>
 
-    <nav>
-        <ul>
-            <li><a th:href="@{/}">Home</a></li>
-            <li><a th:href="@{/events}">Events</a></li>
-            <li><a th:href="@{/bookings}">Bookings</a></li>
-            <li><a th:href="@{/checkin}">Check-in</a></li>
-        </ul>
-    </nav>
-</header>
+                    </div>
+                    <div class="hover:bg-primary-hover rounded-md p-2 transition duration-300">
+                        <a href="/user" class="">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                class="size-7" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
 
-<main th:insert="${content}">
-    <!-- main content here -->
-</main>
+        </nav>
+    </header>
 
-<footer>
-    <p>© 2025 Ventry Event Management</p>
-</footer>
+    <main class="mb-auto" th:insert="${content}">
+        <!-- main content here -->
+    </main>
+
+    <footer class="h-10 flex justify-between items-center bg-base-300">
+        <p class="mx-4">© 2025 Ventry Event Management</p>
+        <div onClick="alert('Not contact info')" class="mx-4 cursor-pointer">Contact</div>
+    </footer>
 
 </body>
+
 </html>
