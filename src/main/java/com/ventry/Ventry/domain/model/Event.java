@@ -26,14 +26,15 @@ public class Event {
     private String _equipment;
     private String _additionalPackage;
 
-
     public Event() {
     };
 
-    public Event(String organizer, String name, String description, int minParticipants, int maxParticipants, String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime, int price, String category, String requirement, String equipment, String additionalPackage) {
-        _organizer = organizer;
+    public Event(String name, String description, String organizer, int minParticipants, int maxParticipants,
+            String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime, int price,
+            String category, String requirement, String equipment, String additionalPackage) {
         _name = name;
         _description = description;
+        _organizer = organizer;
         _minParticipants = minParticipants;
         _maxParticipants = maxParticipants;
         _location = location;
