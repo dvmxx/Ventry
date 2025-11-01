@@ -10,9 +10,9 @@
 </head>
 
 <body class="flex flex-col h-screen justify-between">
-    <header>
-        <nav class="relative w-full bg-primary shadow-md">
-            <div class="mx-auto sm:px-4 lg:px-6">
+    <header class="sticky top-0 bg-primary shadow-md">
+        <nav class="relative w-full wrapper">
+            <div class="mx-auto">
                 <div class="flex justify-between items-center h-16">
                     <div class="flex items-center">
                         <a href="/" class="mr-2">Ventry</a>
@@ -43,13 +43,15 @@
         </nav>
     </header>
 
-    <main class="mb-auto" th:insert="${content}">
+    <main class="my-8 wrapper" th:insert="${content}">
         <!-- main content here -->
     </main>
 
-    <footer class="h-10 flex justify-between items-center bg-base-300">
-        <p class="mx-4">© 2025 Ventry Event Management</p>
-        <div onClick="alert('Not contact info')" class="mx-4 cursor-pointer">Contact</div>
+    <footer class="mt-auto bg-base-300">
+        <div class="flex justify-between items-center wrapper py-4">
+            <p>© 2025 Ventry Event Management</p>
+            <a href="#" onClick="alert('Not contact info')">Contact</a>
+        </div>
     </footer>
 
 </body>

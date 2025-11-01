@@ -22,3 +22,7 @@
   --color-error: rgba(255, 0, 0, 1);
   --color-error-hover: rgba(252, 238, 239, 1);
 }
+
+.wrapper {
+  @apply max-w-7xl mx-auto w-full px-4;
+}
