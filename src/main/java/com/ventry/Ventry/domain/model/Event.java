@@ -9,43 +9,107 @@ import java.time.LocalTime;
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long _id;
-    private String _organizer;
-    private String _name;
-    private String _description;
-    private int _minParticipants;
-    private int _maxParticipants;
-    private String _location;
-    private LocalDate _startDate;
-    private LocalDate _endDate;
-    private LocalTime _startTime;
-    private LocalTime _endTime;
-    private int _price;
-    private String _category;
-    private String _requirement;
-    private String _equipment;
-    private String _additionalPackage;
+    private Long id;
+    private String organizer;
+    private String name;
+    private String description;
+    private int minParticipants;
+    private int maxParticipants;
+    private String location;
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private LocalTime startTime;
+    private LocalTime endTime;
+    private int price;
+    private String category;
+    private String requirement;
+    private String equipment;
+    private String additionalPackage;
 
     public Event() {
     };
 
-    public Event(String name, String description, String organizer, int minParticipants, int maxParticipants,
-            String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime, int price,
-            String category, String requirement, String equipment, String additionalPackage) {
-        _name = name;
-        _description = description;
-        _organizer = organizer;
-        _minParticipants = minParticipants;
-        _maxParticipants = maxParticipants;
-        _location = location;
-        _startDate = startDate;
-        _endDate = endDate;
-        _startTime = startTime;
-        _endTime = endTime;
-        _price = price;
-        _category = category;
-        _requirement = requirement;
-        _equipment = equipment;
-        _additionalPackage = additionalPackage;
+    public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
+                 String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
+                 int price, String category, String requirement, String equipment, String additionalPackage) {
+        this.organizer = organizer;
+        this.name = name;
+        this.description = description;
+        this.minParticipants = minParticipants;
+        this.maxParticipants = maxParticipants;
+        this.location = location;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.price = price;
+        this.category = category;
+        this.requirement = requirement;
+        this.equipment = equipment;
+        this.additionalPackage = additionalPackage;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getOrganizer() {
+        return organizer;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public int getMinParticipants() {
+        return minParticipants;
+    }
+
+    public int getMaxParticipants() {
+        return maxParticipants;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getRequirement() {
+        return requirement;
+    }
+
+    public String getEquipment() {
+        return equipment;
+    }
+
+    public String getAdditionalPackage() {
+        return additionalPackage;
     }
 };

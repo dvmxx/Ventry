@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+
+<title>Events</title>
+
+<div th:fragment="content">
+    <h1>Events</h1>
+    <ul>
+        <li th:each="event : ${events}" th:text="${event.name}"></li>
+    </ul>
+</div>
+
+</html>
