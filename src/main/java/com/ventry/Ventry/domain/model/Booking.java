@@ -6,45 +6,54 @@ import jakarta.persistence.*;
 public class Booking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long _id;
+    private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "_event__id")
-    private Event _event;
+    @JoinColumn(name = "event_id")
+    private Event event;
 
     @ManyToOne
-    @JoinColumn(name = "_customer__id")
-    private Customer _customer;
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
 
-    private Long _bookingDate;
-    private String _paymentMethod;
-    private int _numberOfParticipants;
-
-    public Customer get_customer() {
-        return _customer;
-    }
-
-    public void set_customer(Customer _customer) {
-        this._customer = _customer;
-    }
-
-    public Event get_event() {
-        return _event;
-    }
-
-    public void set_event(Event _event) {
-        this._event = _event;
-    }
+    private Long bookingDate;
+    private String paymentMethod;
+    private int numberOfParticipants;
 
     public Booking() {
 
     }
 
-    public Booking(Event event, Customer customer, Long bookingDate, String paymentMethod, int numberOfParticipants) {
-        _event = event;
-        _customer = customer;
-        _bookingDate = bookingDate;
-        _paymentMethod = paymentMethod;
-        _numberOfParticipants = numberOfParticipants;
+    public Booking(int numberOfParticipants, String paymentMethod, Long bookingDate, Customer customer, Event event) {
+        this.numberOfParticipants = numberOfParticipants;
+        this.paymentMethod = paymentMethod;
+        this.bookingDate = bookingDate;
+        this.customer = customer;
+        this.event = event;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public Long getBookingDate() {
+        return bookingDate;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public int getNumberOfParticipants() {
+        return numberOfParticipants;
     }
 }
+

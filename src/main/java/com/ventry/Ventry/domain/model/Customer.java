@@ -9,32 +9,77 @@ import jakarta.persistence.Id;
 public class Customer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long _id;
-    private String _firstName;
-    private String _lastName;
-    private String _email;
-    private String _phone;
-    private String _address;
-    private String _city;
-    private String _state;
-    private String _zip;
-    private String _country;
-    private Long _userId;
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String phone;
+    private String address;
+    private String city;
+    private String state;
+    private String zip;
+    private String country;
+    private Long userId;
 
     public Customer() {
 
     }
 
-    public Customer(String firstName, String lastName, String email, String phone, String address, String city, String state, String zip, String country, Long userId) {
-        _firstName = firstName;
-        _lastName = lastName;
-        _email = email;
-        _phone = phone;
-        _address = address;
-        _city = city;
-        _state = state;
-        _zip = zip;
-        _country = country;
-        _userId = userId;
+    public Customer(String firstName, String lastName, String email, String phone, String address,
+                    String city, String state, String zip, String country, Long userId) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
+        this.city = city;
+        this.state = state;
+        this.zip = zip;
+        this.country = country;
+        this.userId = userId;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public String getZip() {
+        return zip;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public Long getUserId() {
+        return userId;
     }
 }
