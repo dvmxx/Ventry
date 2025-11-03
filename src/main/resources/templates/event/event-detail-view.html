@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<title>Event</title>
+
+<div th:fragment="content">
+    <h1 th:text="${event.name}"></h1>
+    <div class="mb-8" th:text="${event.description}"></div>
+    <div class="grid grid-cols-2 grid-rows-2 gap-2 min-h-[50vh]">
+        <div class="row-span-2 border rounded-xs bg-base-200 p-2 shadow-md">
+            <div class="text-xl font-bold">About this activity</div>
+            <div class="flex ">
+                <div class="mr-2">Category:</div>
+                <div th:text="${event.category}"></div>
+            </div>
+            <div class="flex pt-2">
+                <div class="mr-2">Start-date:</div>
+                <div th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}"></div>
+                <div class="mx-2">Start-time:</div>
+                <div th:text="${#temporals.format(event.startTime, 'HH:mm')}"></div>
+            </div>
+            <div class="flex pb-2">
+                <div class="mr-2">End-date:</div>
+                <div th:text="${#temporals.format(event.endDate, 'dd.MM.yyyy')}"></div>
+                <div class="mx-2">End-time:</div>
+                <div th:text="${#temporals.format(event.endTime, 'HH:mm')}"></div>
+            </div>
+            <div class="flex ">
+                <div class="mr-2">Requirements:</div>
+                <div th:text="${event.requirement}"></div>
+            </div>
+        <div></div>
+    </div>
+    <div class="border rounded-xs bg-base-200 p-2 shadow-md flex flex-col justify-between">
+            <div class="text-2xl font-bold" th:text="|Price: ${event.price}€ per Person|"></div>
+            <div class="flex justify-between">
+                <div class="flex items-center"><div class="mr-4">Number of participants</div> <input class="w-20" type="number"></div>
+                <div><button>Book now!</button></div>
+            </div>
+    </div>
+    <div class="col-start-2 border rounded-xs bg-base-200 p-2 shadow-md">
+        <div class="text-xl font-bold">Needed equipment:</div>
+        <div th:text="${event.equipment}"></div>
+    </div>
+</div>
+</div>
+
+</html>
