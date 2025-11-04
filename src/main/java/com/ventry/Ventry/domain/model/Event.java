@@ -20,7 +20,7 @@ public class Event {
     private LocalDate endDate;
     private LocalTime startTime;
     private LocalTime endTime;
-    private int price;
+    private float price;
     private String category;
     private String requirement;
     private String equipment;
@@ -93,7 +93,7 @@ public class Event {
         return endTime;
     }
 
-    public int getPrice() {
+    public float getPrice() {
         return price;
     }
 
