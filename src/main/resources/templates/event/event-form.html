@@ -4,9 +4,18 @@
 <title>Create event</title>
 
 <div th:fragment="content">
-    <h1>Create an event</h1>
+    <header class="flex justify-between items-center border-b border-gray-300 pb-4 mb-4">
+        <h1>Create an event</h1>
+    </header>
 
     <form th:object="${eventForm}" method="post">
+        <div th:if="${#fields.hasAnyErrors()}" class="bg-red-200 p-4 border-l-4 border-red-700 mb-4">
+            <h3 class="text-red-700 text-lg font-bold mb-4 leading-6">Oops, some error(s) occurred:</h3>
+            <ul>
+                <li class="before:content-['⛔_']" th:each="err : ${#fields.allErrors()}" th:text="${err}" />
+            </ul>
+        </div>
+
         <div class="grid grid-cols-2 gap-4">
             <div>
                 <label>
@@ -76,9 +85,10 @@
 
             <div>
                 <div class="grid grid-cols-2 gap-4">
-                    <label>
+                    <label th:classappend="${#fields.hasErrors('startDate')} ? 'error' : ''">
                         <span>Start date</span>
-                        <input type="date" th:field="*{startDate}" th:value="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" required>
+                        <input type="date" th:field="*{startDate}" required>
+                        <!-- TODO: fix date format of value shown in date input -->
                     </label>
                     <label>
                         <span>Start time</span>
@@ -108,7 +118,7 @@
                 <div class="grid grid-cols-2 gap-4">
                     <label>
                         <span>Price</span>
-                        <input type="number" th:field="*{price}" value="0" required>
+                        <input type="number" th:field="*{price}" min="0" required>
                     </label>
                 </div>
             </div>

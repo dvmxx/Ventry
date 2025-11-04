@@ -25,7 +25,7 @@
 }
 
 h1 {
-  @apply text-4xl font-bold mb-4;
+  @apply text-4xl font-bold;
 }
 
 fieldset {
@@ -61,8 +61,13 @@ input[type="radio"] {
 }
 
 input[type="submit"],
-button {
-    @apply bg-primary cursor-pointer text-white py-2 px-4 rounded hover:bg-primary-hover w-fit;
+button,
+.button {
+    @apply bg-primary cursor-pointer py-2 px-4 rounded hover:bg-primary-hover w-fit ml-auto text-lg font-bold hover:text-white flex gap-1 items-center;
+}
+
+.error input {
+    @apply text-red-700 bg-red-200 border-red-700;
 }
 
 .wrapper {
