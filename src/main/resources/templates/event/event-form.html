@@ -8,7 +8,7 @@
         <h1>Create an event</h1>
     </header>
 
-    <form th:insert="~{fragments/form :: form(~{::fields})}" th:object="${eventForm}" method="post">
+    <form th:insert="~{fragments/form :: form(~{::fields}, 'Save event')}" th:object="${eventForm}" method="post">
         <th:block th:fragment="fields">
 
             <div class="grid grid-cols-2 gap-4">
