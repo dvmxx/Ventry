@@ -26,7 +26,7 @@ public class EventForm {
     private LocalTime endTime;
 
     @PositiveOrZero(message = "Price must be zero or more")
-    private int price;
+    private float price;
 
     private String requirement;
     private String equipment;
@@ -120,11 +120,11 @@ public class EventForm {
         this.endTime = endTime;
     }
 
-    public int getPrice() {
+    public float getPrice() {
         return price;
     }
 
-    public void setPrice(int price) {
+    public void setPrice(float price) {
         this.price = price;
     }
 

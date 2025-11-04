@@ -31,7 +31,7 @@ public class Event {
 
     public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
                  String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-                 int price, String category, String requirement, String equipment, String additionalPackage) {
+                 float price, String category, String requirement, String equipment, String additionalPackage) {
         this.organizer = organizer;
         this.name = name;
         this.description = description;
