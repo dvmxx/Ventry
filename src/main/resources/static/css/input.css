@@ -44,6 +44,11 @@ label:has(input[type="checkbox"], input[type="radio"]) {
     @apply flex items-center mb-0;
 }
 
+label:has([required]) > span:after {
+    content: "*";
+    @apply text-red-500 ml-1;
+}
+
 input,
 select,
 textarea {
