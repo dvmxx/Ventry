@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+
+<title>Create event</title>
+
+<div th:fragment="content">
+    <h1>Create an event</h1>
+
+    <form th:object="${eventForm}" method="post">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label>
+                    <span>Event name</span>
+                    <input type="text" th:field="*{name}" placeholder="e.g. Hike through the Rappenlochschlucht" required>
+                </label>
+                <label>
+                    <span>Event location</span>
+                    <input type="text" th:field="*{location}" placeholder="e.g. Dornbirn">
+                </label>
+                <label>
+                    <span>Event category</span>
+                    <select th:field="*{category}">
+                        <optgroup label="Outdoor Activities">
+                            <option value="hiking">Hiking</option>
+                            <option value="cycling">Cycling</option>
+                            <option value="camping">Camping</option>
+                            <option value="running">Running</option>
+                        </optgroup>
+
+                        <optgroup label="Sports">
+                            <option value="football">Football</option>
+                            <option value="basketball">Basketball</option>
+                            <option value="tennis">Tennis</option>
+                            <option value="swimming">Swimming</option>
+                        </optgroup>
+
+                        <optgroup label="Music & Culture">
+                            <option value="concert">Concert</option>
+                            <option value="festival">Festival</option>
+                            <option value="theatre">Theatre</option>
+                            <option value="exhibition">Exhibition</option>
+                        </optgroup>
+
+                        <optgroup label="Community & Social">
+                            <option value="charity">Charity Event</option>
+                            <option value="meetup">Meetup</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="party">Party</option>
+                        </optgroup>
+
+                        <optgroup label="Education & Business">
+                            <option value="seminar">Seminar</option>
+                            <option value="conference">Conference</option>
+                            <option value="training">Training</option>
+                            <option value="webinar">Webinar</option>
+                        </optgroup>
+
+                        <optgroup label="Family & Leisure">
+                            <option value="fair">Fair</option>
+                            <option value="market">Market</option>
+                            <option value="movie">Movie Night</option>
+                            <option value="picnic">Picnic</option>
+                        </optgroup>
+                    </select>
+                </label>
+                <label>
+                    <span>Event organizer</span>
+                    <input type="text" th:field="*{organizer}">
+                </label>
+                <label>
+                    <span>Event requirement</span>
+                    <input type="text" th:field="*{requirement}">
+                </label>
+
+            </div>
+
+            <div>
+                <div class="grid grid-cols-2 gap-4">
+                    <label>
+                        <span>Start date</span>
+                        <input type="date" th:field="*{startDate}" th:value="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" required>
+                    </label>
+                    <label>
+                        <span>Start time</span>
+                        <input type="time" th:field="*{startTime}">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <label>
+                        <span>End date</span>
+                        <input type="date" th:field="*{endDate}">
+                    </label>
+                    <label>
+                        <span>End time</span>
+                        <input type="time" th:field="*{endTime}">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <label>
+                        <span>Minimum participants</span>
+                        <input type="number" th:field="*{minParticipants}" min="0">
+                    </label>
+                    <label>
+                        <span>Maximum participants</span>
+                        <input type="number" th:field="*{maxParticipants}" min="0">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <label>
+                        <span>Price</span>
+                        <input type="number" th:field="*{price}" value="0" required>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <label>
+            <span>Event description</span>
+            <textarea th:field="*{description}" rows="10"></textarea>
+        </label>
+
+        <div class="flex justify-between">
+            <p class="inline text-sm text-gray-500"><span class="text-red-500">*</span> Required fields</p>
+            <input type="submit" value="Save event">
+        </div>
+    </form>
+</div>
+
+</html>
