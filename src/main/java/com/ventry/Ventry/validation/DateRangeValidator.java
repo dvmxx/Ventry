@@ -27,6 +27,23 @@ public class DateRangeValidator implements ConstraintValidator<ValidDateRange, E
         }
 
         // End date must be on or after start date
-        return !endDate.isBefore(startDate);
+        if (endDate.isBefore(startDate)) {
+            // Disable default constraint violation
+            context.disableDefaultConstraintViolation();
+
+            // Add field-specific error for startDate
+            context.buildConstraintViolationWithTemplate("Start date must be on or before end date")
+                    .addPropertyNode("startDate")
+                    .addConstraintViolation();
+
+            // Add field-specific error for endDate
+            context.buildConstraintViolationWithTemplate("End date must be on or after start date")
+                    .addPropertyNode("endDate")
+                    .addConstraintViolation();
+
+            return false;
+        }
+
+        return true;
     }
 }
