@@ -4,7 +4,11 @@
 <title>Events</title>
 
 <div th:fragment="content">
-    <h1>Events</h1>
+    <header class="flex justify-between items-center border-b border-gray-300 pb-4 mb-4">
+        <h1>Events</h1>
+        <button th:replace="~{fragments/form :: addButton('Add Event', '/event/create')}"></button>
+    </header>
+
     <ul>
         <li th:each="event : ${events}" th:text="${event.name}"></li>
     </ul>
