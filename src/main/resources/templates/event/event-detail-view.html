@@ -64,12 +64,12 @@
         <div class="py-2">
           <div class="text-lg font-bold mr-2">Requirements</div>
           <div th:unless="${event.requirement == '' || event.requirement == null}" th:text="${event.requirement}"></div>
-          <div th:if="${event.requirement == '' || event.requirement == null}">⛔ No requirements</div>
+          <div th:if="${event.requirement == '' || event.requirement == null}">✅ No requirements</div>
         </div>
         <div class="py-2">
           <div class="text-lg font-bold mr-2">Needed equipment</div>
           <div th:unless="${event.equipment == '' || event.equipment == null}" th:text="${event.equipment}"></div>
-          <div h:if="${event.equipment == '' || event.equipment == null}">⛔ No equipment needed</div>
+          <div h:if="${event.equipment == '' || event.equipment == null}">✅ No equipment needed</div>
         </div>
         <div class="py-2">
           <div class="text-lg font-bold mr-2">Available additional packages</div>
