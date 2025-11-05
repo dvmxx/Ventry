@@ -25,9 +25,16 @@ public class EventForm {
     private int maxParticipants;
 
     @FutureOrPresent(message = "Start date must be today or in the future")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate startDate;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
+
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime startTime;
+
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime endTime;
 
     @PositiveOrZero(message = "Price must be zero or more")
