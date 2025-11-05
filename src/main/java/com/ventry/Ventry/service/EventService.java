@@ -4,6 +4,9 @@ import com.ventry.Ventry.domain.model.Event;
 import com.ventry.Ventry.persistence.EventRepository;
 import com.ventry.Ventry.ui.form.EventForm;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,5 +35,50 @@ public class EventService {
         return eventOptional.get(); 
     }
 
+    @Transactional
+    public String calculateEventDuration(Long eventId){
+        // Formatter for the calculation
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        
+        // Fetch the event data - check if event with the id is in the database
+        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        if (eventOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        }
+        Event event = eventOptional.get(); 
+        
+        // Parse sepperated dates and times into one variable for calculation
+        LocalDateTime startDateTime = LocalDateTime.of(event.getStartDate(), event.getStartTime());
+        LocalDateTime endDateTime = LocalDateTime.of(event.getEndDate(), event.getEndTime());
+
+        // Calculate the duration using the java.time package
+        Duration duration = Duration.between(startDateTime, endDateTime);
+
+        // Turning the duration into a human readable format: dd, HH, mm
+        long days = duration.toDays();
+        duration = duration.minusDays(days);
+        
+        long hours = duration.toHours();
+        duration = duration.minusHours(hours);
+        
+        long minutes = duration.toMinutes();
+        
+        StringBuilder result = new StringBuilder();
+
+        // Conditional formating based on the values
+        if (days > 0) {
+            result.append(days).append(days == 1 ? " day" : " days");
+        }
+        if (hours > 0) {
+            if (result.length() > 0) result.append(", ");
+            result.append(hours).append(hours == 1 ? " hour" : " hours");
+        }
+        if (minutes > 0) {
+            if (result.length() > 0) result.append(", ");
+            result.append(minutes).append(minutes == 1 ? " minute" : " minutes");
+        }
+
+        return result.toString();
+    }
 
 }
