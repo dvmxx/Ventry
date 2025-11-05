@@ -2,6 +2,7 @@ package com.ventry.Ventry.domain.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -20,7 +21,7 @@ public class Event {
     private LocalDate endDate;
     private LocalTime startTime;
     private LocalTime endTime;
-    private float price;
+    private BigDecimal price;
     private String category;
     private String requirement;
     private String equipment;
@@ -31,7 +32,7 @@ public class Event {
 
     public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
                  String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-                 float price, String category, String requirement, String equipment, String additionalPackage) {
+                 BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
         this.organizer = organizer;
         this.name = name;
         this.description = description;
@@ -93,7 +94,7 @@ public class Event {
         return endTime;
     }
 
-    public float getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 

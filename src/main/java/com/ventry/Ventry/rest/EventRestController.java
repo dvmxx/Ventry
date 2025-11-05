@@ -1,5 +1,6 @@
 package com.ventry.Ventry.rest;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
@@ -31,7 +32,7 @@ public class EventRestController {
                 "Online (Zoom Link)",
                 tomorrow, tomorrow,
                 LocalTime.of(9, 0), LocalTime.of(13, 0),
-                0,
+                BigDecimal.ZERO,
                 "Technology",
                 "Basic Java knowledge required.",
                 "Laptop with JDK installed.",
@@ -45,7 +46,7 @@ public class EventRestController {
                 "Blackwood Forest Trailhead",
                 nextWeek, nextWeek.plusDays(2),
                 LocalTime.of(6, 0), LocalTime.of(18, 0),
-                150,
+                BigDecimal.valueOf(150),
                 "Outdoor Adventure",
                 "High fitness level, prior hiking experience.",
                 "Backpack, tent, hiking boots, warm gear.",
@@ -58,7 +59,7 @@ public class EventRestController {
                 "Studio 2B, Downtown Arts Center",
                 today.plusMonths(1), today.plusMonths(1),
                 LocalTime.of(18, 30), LocalTime.of(21, 0),
-                45,
+                BigDecimal.valueOf(45),
                 "Arts & Crafts",
                 "None.",
                 "All painting supplies provided.",

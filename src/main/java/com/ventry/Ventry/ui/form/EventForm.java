@@ -4,6 +4,7 @@ import com.ventry.Ventry.domain.model.Event;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -31,7 +32,7 @@ public class EventForm {
     private LocalTime endTime;
 
     @PositiveOrZero(message = "Price must be zero or more")
-    private float price;
+    private BigDecimal price;
 
     private String requirement;
     private String equipment;
@@ -125,11 +126,11 @@ public class EventForm {
         this.endTime = endTime;
     }
 
-    public float getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(float price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
