@@ -24,47 +24,11 @@
                     <label>
                         <span>Event category</span>
                         <select th:field="*{category}">
-                            <optgroup label="Outdoor Activities">
-                                <option value="hiking">Hiking</option>
-                                <option value="cycling">Cycling</option>
-                                <option value="camping">Camping</option>
-                                <option value="running">Running</option>
-                            </optgroup>
-
-                            <optgroup label="Sports">
-                                <option value="football">Football</option>
-                                <option value="basketball">Basketball</option>
-                                <option value="tennis">Tennis</option>
-                                <option value="swimming">Swimming</option>
-                            </optgroup>
-
-                            <optgroup label="Music & Culture">
-                                <option value="concert">Concert</option>
-                                <option value="festival">Festival</option>
-                                <option value="theatre">Theatre</option>
-                                <option value="exhibition">Exhibition</option>
-                            </optgroup>
-
-                            <optgroup label="Community & Social">
-                                <option value="charity">Charity Event</option>
-                                <option value="meetup">Meetup</option>
-                                <option value="workshop">Workshop</option>
-                                <option value="party">Party</option>
-                            </optgroup>
-
-                            <optgroup label="Education & Business">
-                                <option value="seminar">Seminar</option>
-                                <option value="conference">Conference</option>
-                                <option value="training">Training</option>
-                                <option value="webinar">Webinar</option>
-                            </optgroup>
-
-                            <optgroup label="Family & Leisure">
-                                <option value="fair">Fair</option>
-                                <option value="market">Market</option>
-                                <option value="movie">Movie Night</option>
-                                <option value="picnic">Picnic</option>
-                            </optgroup>
+                            <option value="">-</option>
+                            <option th:each="cat : *{eventCategories}"
+                                    th:value="${cat}"
+                                    th:text="${cat.displayName}">
+                            </option>
                         </select>
                     </label>
                     <label>
