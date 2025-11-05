@@ -31,21 +31,16 @@ h1 {
 
 fieldset {
   @apply mb-4;
-  @apply mb-4;
 }
 
 legend {
-  @apply text-xl font-bold mb-4;
   @apply text-xl font-bold mb-4;
 }
 
 label {
   @apply cursor-pointer block select-none mb-4;
-  @apply cursor-pointer block select-none mb-4;
 }
 
-label:has(input[type='checkbox'], input[type='radio']) {
-  @apply flex items-center mb-0;
 label:has(input[type='checkbox'], input[type='radio']) {
   @apply flex items-center mb-0;
 }
@@ -59,12 +54,8 @@ input,
 select,
 textarea {
   @apply block w-full mt-1 border-gray-300 rounded-md shadow-sm p-2;
-  @apply block w-full mt-1 border-gray-300 rounded-md shadow-sm p-2;
 }
 
-input[type='checkbox'],
-input[type='radio'] {
-  @apply inline rounded-none w-auto mr-2 mt-0;
 input[type='checkbox'],
 input[type='radio'] {
   @apply inline rounded-none w-auto mr-2 mt-0;
