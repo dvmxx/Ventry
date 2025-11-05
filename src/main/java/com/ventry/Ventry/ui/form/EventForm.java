@@ -1,12 +1,14 @@
 package com.ventry.Ventry.ui.form;
 
 import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+@ValidDateRange
 public class EventForm {
 
     @NotBlank(message = "Name is required")
