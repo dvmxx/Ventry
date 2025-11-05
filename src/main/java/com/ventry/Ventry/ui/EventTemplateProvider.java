@@ -1,15 +1,11 @@
 package com.ventry.Ventry.ui;
 
-import com.ventry.Ventry.domain.model.Event;
 import com.ventry.Ventry.persistence.EventRepository;
 import com.ventry.Ventry.service.EventService;
 import com.ventry.Ventry.ui.form.EventForm;
 import jakarta.validation.Valid;
 
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -17,7 +13,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 @RequestMapping("/event")
@@ -44,9 +39,7 @@ public class EventTemplateProvider {
         if(bindingResult.hasErrors()) {
             return "event/event-form";
         }
-
         eventService.saveEvent(eventForm);
-
         return "redirect:/event/list";
     }
 
