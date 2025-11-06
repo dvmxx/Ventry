@@ -1,6 +1,7 @@
 package com.ventry.Ventry.ui.form;
 
 import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.model.EventCategory;
 import com.ventry.Ventry.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -194,5 +195,9 @@ public class EventForm {
                 this.equipment,
                 this.additionalPackage
         );
+    }
+
+    public EventCategory[] getEventCategories() {
+        return EventCategory.values();
     }
 }
