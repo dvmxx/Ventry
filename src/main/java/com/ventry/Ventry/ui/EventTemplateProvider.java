@@ -1,7 +1,6 @@
 package com.ventry.Ventry.ui;
 
-import com.ventry.Ventry.persistence.EventRepository;
-import com.ventry.Ventry.service.EventService;
+import com.ventry.Ventry.service.EventServiceImpl;
 import com.ventry.Ventry.ui.form.EventForm;
 import jakarta.validation.Valid;
 
@@ -17,15 +16,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/event")
 public class EventTemplateProvider {
-    @Autowired
-    private EventRepository eventRepository;
 
-    @Autowired
-    private EventService eventService;
+    private final EventServiceImpl eventServiceImpl;
+
+    public EventTemplateProvider(EventServiceImpl eventServiceImpl) {
+        this.eventServiceImpl = eventServiceImpl;
+    }
 
     @GetMapping("/list")
     public String listEvents(Model model) {
-        model.addAttribute("events", eventRepository.findAll());
+        model.addAttribute("events", eventServiceImpl.findAll());
         return "event/event-list";
     }
 
@@ -39,14 +39,14 @@ public class EventTemplateProvider {
         if(bindingResult.hasErrors()) {
             return "event/event-form";
         }
-        eventService.saveEvent(eventForm);
+        eventServiceImpl.saveEvent(eventForm);
         return "redirect:/event/list";
     }
 
     @GetMapping("/{eventId}")
     public String eventDetails(@PathVariable("eventId") Long eventId, Model model) {
-        model.addAttribute("event", eventService.findEventbyId(eventId));
-        model.addAttribute("eventDuration", eventService.calculateEventDuration(eventId));
+        model.addAttribute("event", eventServiceImpl.findEventbyId(eventId));
+        model.addAttribute("eventDuration", eventServiceImpl.calculateEventDuration(eventId));
         return "/event/event-detail-view";
     }
 }

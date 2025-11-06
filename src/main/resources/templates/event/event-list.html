@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}"
+      xmlns:th="http://www.thymeleaf.org">
 
 <title>Events</title>
 
@@ -8,10 +9,26 @@
         <h1>Events</h1>
         <button th:replace="~{fragments/form :: addButton('Add Event', '/event/create')}"></button>
     </header>
+    <div class="container">
 
-    <ul>
-        <li th:each="event : ${events}" th:text="${event.name}"></li>
-    </ul>
+        <div th:if="${#lists.isEmpty(events)}">
+            <p>No events available at the moment.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(events)}">
+            <p>Found <span th:text="${#lists.size(events)}">0</span> event(s)</p>
+
+            <div th:each="event : ${events}">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 th:text="${event.name}">Event Name</h5>
+                        <span class="badge bg-secondary" th:text="${event.category}">Category</span>
+                        <p th:text="${event.description}">Event description goes here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 </html>
