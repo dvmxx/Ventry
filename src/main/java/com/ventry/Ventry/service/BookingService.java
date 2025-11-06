@@ -19,7 +19,7 @@ public class BookingService {
     private BookingRepository bookingRepository;
 
 /*
-* @TODO Move to EventService
+* @TODO Move to EventService?
 *
 * I Put this here because I didn't want to interfere with other peoples commits.
 * Needs to be relocated to EventService at a future point.

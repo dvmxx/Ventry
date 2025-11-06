@@ -4,8 +4,122 @@
 <title>Create Booking</title>
 
 <div th:fragment="content">
-    <h1>Create a Booking for</h1>
-    <h2 th:text="${bookingForm.eventName}"></h2>
+    <h1>Create a Booking</h1>
+
+    <form th:insert="~{fragments/form :: form(~{::fields}, 'Save booking')}" th:object="${bookingForm}" method="post">
+        <th:block th:fragment="fields">
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <span>First Name</span>
+                            <input type="text" th:field="*{firstName}" placeholder="Avery" required>
+                        </label>
+                        <label>
+                            <span>Last Name</span>
+                            <input type="text" th:field="*{lastName}" placeholder="Morgan" required>
+                        </label>
+                    </div>
+                    <label>
+                        <span>Email</span>
+                        <input type="text" th:field="*{email}" placeholder="Avery.Morgan@mymail.com" required>
+                    </label>
+                    <label>
+                        <span>Phone</span>
+                        <input type="number" th:field="*{phone}" placeholder="+1 415 555 0132" required>
+                    </label>
+                    <label>
+                        <span>Street and number</span>
+                        <input type="text" th:field="*{address}" placeholder="Hochschulstraße 1" required>
+                    </label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <span>City</span>
+                            <input type="text" th:field="*{city}" placeholder="Dornbirn" required>
+                        </label>
+                        <label>
+                            <span>Zipcode</span>
+                            <input type="number" th:field="*{zip}" placeholder="6850" required>
+                        </label>
+                    </div>
+                    <label>
+                        <span>Country</span>
+                        <input type="text" th:field="*{country}" placeholder="Austria" required>
+                    </label>
+
+                    <div></div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <span>Additional package</span>
+                            <p th:field="*{eventAdditionalPackage}"></p>
+                        </label>
+                        <label>
+                            <input type="number" th:field="*{additionalPackageAmount}" placeholder="1">
+                        </label>
+                    </div>
+
+
+
+                </div>
+
+                <div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Event:</p>
+                        </label>
+                        <label>
+                            <p th:text="*{eventName}"></p>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Organizer:</p>
+                        </label>
+                        <label>
+                            <p th:text="*{eventOrganizer}"></p>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Category:</p>
+                        </label>
+                        <label>
+                            <p th:text="*{eventCategory}"></p>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Location:</p>
+                        </label>
+                        <label>
+                                <p th:text="*{eventLocation}"></p>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Requirement:</p>
+                        </label>
+                        <label>
+                            <p th:text="*{eventRequirement}"></p>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label>
+                            <p>Equipment:</p>
+                        </label>
+                        <label>
+                            <p th:text="*{eventEquipment}"></p>
+                        </label>
+                    </div>
+                    <hr>
+
+
+                </div>
+            </div>
+        </th:block>
+    </form>
 </div>
 
 </html>

@@ -4,6 +4,7 @@ import com.ventry.Ventry.domain.model.Booking;
 import com.ventry.Ventry.domain.model.Customer;
 import jakarta.validation.constraints.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -22,7 +23,7 @@ public class BookingForm {
     private LocalDate eventEndDate;
     private LocalTime eventStartTime;
     private LocalTime eventEndTime;
-    private float eventPrice;
+    private BigDecimal eventPrice;
     private String eventRequirement;
     private String eventEquipment;
     private String eventAdditionalPackage;
@@ -165,11 +166,11 @@ public class BookingForm {
         this.eventEndTime = eventEndTime;
     }
 
-    public float getEventPrice() {
+    public BigDecimal getEventPrice() {
         return eventPrice;
     }
 
-    public void setEventPrice(float eventPrice) {
+    public void setEventPrice(BigDecimal eventPrice) {
         this.eventPrice = eventPrice;
     }
 
