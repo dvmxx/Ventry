@@ -4,6 +4,7 @@ import com.ventry.Ventry.domain.model.Booking;
 import com.ventry.Ventry.domain.model.Customer;
 import jakarta.validation.constraints.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -22,16 +23,21 @@ public class BookingForm {
     private LocalDate eventEndDate;
     private LocalTime eventStartTime;
     private LocalTime eventEndTime;
-    private float eventPrice;
+    private String eventDuration;
+    private BigDecimal eventPrice;
     private String eventRequirement;
     private String eventEquipment;
     private String eventAdditionalPackage;
+    private BigDecimal eventAdditionalPackagePrice;
 
 
 
     @NotBlank(message = "Name is required")
     @Size(max = 100, message = "Name must be less than 100 characters")
     private String firstName;
+
+    @NotBlank(message = "Name is required")
+    @Size(max = 100, message = "Name must be less than 100 characters")
     private String lastName;
 
     @NotBlank(message = "Email is required")
@@ -63,11 +69,15 @@ public class BookingForm {
     private String country;
 
 
-    @NotBlank(message = "Number of participants is required")
+    @PositiveOrZero(message = "Number of participants is required")
     private int participants;
 
-    @Size(max=25, message = "Additional Package Amount must be less than 25 characters")
+    @PositiveOrZero(message = "Additional Package Amount must be greater then 0")
     private int additionalPackageAmount;
+
+    private BigDecimal price;
+    private BigDecimal packagePrice;
+    private BigDecimal participantPrice;
 
     public Long getEventId() {
         return eventId;
@@ -165,11 +175,19 @@ public class BookingForm {
         this.eventEndTime = eventEndTime;
     }
 
-    public float getEventPrice() {
+    public String getEventDuration() {
+        return eventDuration;
+    }
+
+    public void setEventDuration(String eventDuration) {
+        this.eventDuration = eventDuration;
+    }
+
+    public BigDecimal getEventPrice() {
         return eventPrice;
     }
 
-    public void setEventPrice(float eventPrice) {
+    public void setEventPrice(BigDecimal eventPrice) {
         this.eventPrice = eventPrice;
     }
 
@@ -283,6 +301,38 @@ public class BookingForm {
 
     public void setAdditionalPackageAmount(int additionalPackageAmount) {
         this.additionalPackageAmount = additionalPackageAmount;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public BigDecimal getEventAdditionalPackagePrice() {
+        return eventAdditionalPackagePrice;
+    }
+
+    public void setEventAdditionalPackagePrice(BigDecimal eventAdditionalPackagePrice) {
+        this.eventAdditionalPackagePrice = eventAdditionalPackagePrice;
+    }
+
+    public BigDecimal getPackagePrice() {
+        return packagePrice;
+    }
+
+    public void setPackagePrice(BigDecimal packagePrice) {
+        this.packagePrice = packagePrice;
+    }
+
+    public BigDecimal getParticipantPrice() {
+        return participantPrice;
+    }
+
+    public void setParticipantPrice(BigDecimal participantPrice) {
+        this.participantPrice = participantPrice;
     }
 
     public Customer toCustomer() {
