@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-public class EventServiceImpl {
+public class EventServiceImpl implements EventService {
 
     @Autowired
     private EventRepository eventRepository;
@@ -25,6 +25,11 @@ public class EventServiceImpl {
     @Transactional
     public void saveEvent(EventForm eventForm) {
         eventRepository.save(eventForm.toEvent());
+    }
+
+    @Override
+    public void saveEvent() {
+        
     }
 
     @Transactional
