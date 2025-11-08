@@ -1,7 +1,7 @@
 INSERT INTO public.event (
     name, description, organizer, min_participants, max_participants, location,
     start_date, end_date, start_time, end_time, price, category, requirement,
-    equipment, additional_package
+    equipment, additional_package, additional_package_price
 ) VALUES
 ('Scenic Ridge Trail Hike',
  'A moderate 4-hour hike with panoramic mountain views. Perfect for beginners and intermediate hikers.',
@@ -13,7 +13,7 @@ INSERT INTO public.event (
  'Adventure',
  'Good fitness level.',
  'Hiking boots, 2L water, sunscreen.',
- 'Trail maps provided.'
+ 'Trail maps provided.', 0
 ),
 ('Beginner Canyoning Adventure',
  'Explore natural rock slides and waterfalls in Black Canyon Creek. All gear provided for a full day of excitement.',
@@ -25,7 +25,7 @@ INSERT INTO public.event (
  'Extreme Sports',
  'Must know how to swim.',
  'Swimsuit, sturdy water shoes.',
- 'Wet suit rental included.'
+ 'Wet suit rental included.', 0
 ),
 ('Wilderness Survival 101 Camp',
  'A 3-day workshop covering fire-starting, emergency shelter construction, and navigation techniques.',
@@ -37,7 +37,7 @@ INSERT INTO public.event (
  'Education',
  'No experience required.',
  'Tent, sleeping bag, durable clothing.',
- 'All meals and a field guide provided.'
+ 'All meals and a field guide provided.', 0
 ),
 ('Sunset Rock Climbing Session',
  'A vertical climbing session led by an expert guide at a beautiful quarry face, timed for sunset views.',
@@ -49,6 +49,6 @@ INSERT INTO public.event (
  'Adventure',
  'Basic harness safety knowledge.',
  'None (safety gear provided).',
- 'Professional photoshoot package.'
+ 'Professional photoshoot package.', 10
 );
 

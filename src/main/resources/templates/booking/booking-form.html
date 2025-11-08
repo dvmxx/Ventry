@@ -131,13 +131,16 @@
                             <div class="px-2">Price sum</div>
                         </div>
                         <div class="grid grid-cols-4 gap-4 flex justify-start items-center">
-                            <div class="px-2">Participants</div>
+                            <div class="grid grid-rows-2 justify-start items-center">
+                                <div class="px-2">Participants <span class="text-red-500">*</span></div>
+                                <div th:text="|(*{eventFreeParticipants} available)|"></div>
+                            </div>
                             <input type="number" th:field="*{participants}" placeholder="1" required oninput="calculateTotal()">
                             <div class="px-2" th:text="| *{eventPrice}€ |"></div>
                             <div class="px-2" id="participantPrice" th:text="| *{participantPrice}€ |"></div>
                         </div>
                         <div class="grid grid-cols-4 gap-4 flex justify-start items-center">
-                            <div class="px-2" th:field="*{eventAdditionalPackage}">Additional Packages</div>
+                            <div class="px-2" th:text="*{eventAdditionalPackage}"></div>
                             <input type="number" th:field="*{additionalPackageAmount}" placeholder="1" oninput="calculateTotal()">
                             <div class="px-2" th:text="| *{eventAdditionalPackagePrice}€ |"></div>
                             <div class="px-2" id="packagePrice" th:text="| *{packagePrice}€ |"></div>

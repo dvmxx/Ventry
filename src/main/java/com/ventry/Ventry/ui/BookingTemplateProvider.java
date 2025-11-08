@@ -1,7 +1,8 @@
 package com.ventry.Ventry.ui;
 
+import com.ventry.Ventry.ui.form.BookingConfirmationForm;
 import com.ventry.Ventry.ui.form.BookingForm;
-import com.ventry.Ventry.service.BookingService;
+import com.ventry.Ventry.service.BookingServiceImpl;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,33 +11,49 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-
 @Controller
 @RequestMapping("/booking")
 public class BookingTemplateProvider {
 
     @Autowired
-    BookingService bookingService;
+    BookingServiceImpl bookingServiceImpl;
 
     @GetMapping("/create/{id}")
-    //@ResponseBody
     public String showBookigForm(@PathVariable Long id, BookingForm bookingForm) {
 
-        bookingForm = bookingService.getEventSummery(bookingForm, id);
+        bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
         return "booking/booking-form";
     }
 
-    @PostMapping("/create/*")
-    public String handleBookingForm(@Valid BookingForm bookingForm, BindingResult bindingResult) {
+    @PostMapping("/create/{id}")
+    public String handleBookingForm(@PathVariable Long id, @Valid BookingForm bookingForm, BindingResult bindingResult, Model model) {
 
         if (bindingResult.hasErrors()) {
+            bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
             return "booking/booking-form";
         }
 
-            System.out.print("Booking Received!");
-            return "redirect:/event/list";
+        System.out.print("Booking Received!\n");
+
+        try {
+            Long bookingId = bookingServiceImpl.saveBooking(bookingForm, id);
+            BookingConfirmationForm bookingConfirmationForm = bookingServiceImpl.getBookingSummery(bookingId);
+
+            System.out.print("bookingConfirmationForm.getFirstName(): " + bookingConfirmationForm.getFirstName());
+
+            model.addAttribute("bookingConfirmationForm", bookingConfirmationForm);
+            return "/booking/booking-confirmation-success";
+
+        } catch (RuntimeException e) {
+
+            model.addAttribute("error", e.getMessage());
+            return "/booking/booking-confirmation-fail";
+        }
+
+
 
     }
+
+
 }
 

@@ -69,7 +69,7 @@ public class BookingForm {
     private String country;
 
 
-    @PositiveOrZero(message = "Number of participants is required")
+    @Positive(message = "Number of participants is required")
     private int participants;
 
     @PositiveOrZero(message = "Additional Package Amount must be greater then 0")
