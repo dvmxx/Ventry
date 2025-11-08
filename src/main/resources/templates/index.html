@@ -3,9 +3,20 @@
 
 <title>Home</title>
 
-<div th:fragment="content">
-    <h1>Home</h1>
-    <p>Hello, Ventry!</p>
+<div th:fragment="content" class="home-container">
+    <div class="left">
+        <h1>Home</h1>
+        <p>Hello, Ventry!</p>
+    </div>
+
+    <div class="right">
+        <div class="event-box">
+            <h2>Recent events:</h2>
+            <div class="event">event a</div>
+            <div class="event">event b</div>
+            <div class="event">event c</div>
+        </div>
+    </div>
 </div>
 
 </html>
