@@ -1,94 +1,185 @@
 <!DOCTYPE html>
 <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
 
-<title>Create event</title>
+<title>Create Event</title>
 
 <div th:fragment="content">
-    <header class="flex justify-between items-center border-b border-gray-300 pb-4 mb-4">
-        <h1>Create an event</h1>
-    </header>
+    <div class="wrapper">
+        <!-- Header -->
+        <div class="mb-8">
+            <a href="/event/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
+                ← Back to Events
+            </a>
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+                Create an Event
+            </h1>
+            <p class="text-gray-600 mt-2">Fill in the details to create a new outdoor activity event</p>
+        </div>
 
-    <form th:insert="~{fragments/form :: form(~{::fields}, 'Save event')}" th:object="${eventForm}" method="post">
-        <th:block th:fragment="fields">
+        <!-- Form Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-8 border-2 border-pink-200">
+            <form th:object="${eventForm}" method="post">
 
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label>
-                        <span>Event name</span>
-                        <input type="text" th:field="*{name}" placeholder="e.g. Hike through the Rappenlochschlucht" required>
-                    </label>
-                    <label>
-                        <span>Event location</span>
-                        <input type="text" th:field="*{location}" placeholder="e.g. Dornbirn">
-                    </label>
-                    <label>
-                        <span>Event category</span>
-                        <select th:field="*{category}">
-                            <option value="">-</option>
-                            <option th:each="cat : *{eventCategories}"
-                                    th:value="${cat}"
-                                    th:text="${cat.displayName}">
-                            </option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Event organizer</span>
-                        <input type="text" th:field="*{organizer}">
-                    </label>
-                    <label>
-                        <span>Event requirement</span>
-                        <input type="text" th:field="*{requirement}">
-                    </label>
+                <!-- Two Column Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
+                    <!-- Left Column -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Event Name <span class="text-pink-500">*</span>
+                            </label>
+                            <input type="text"
+                                   th:field="*{name}"
+                                   placeholder="e.g. Hike through the Rappenlochschlucht"
+                                   required
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Event Location
+                            </label>
+                            <input type="text"
+                                   th:field="*{location}"
+                                   placeholder="e.g. Dornbirn"
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Event Category
+                            </label>
+                            <select th:field="*{category}"
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                <option value="">Select a category</option>
+                                <option th:each="cat : *{eventCategories}"
+                                        th:value="${cat}"
+                                        th:text="${cat.displayName}">Category</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Event Organizer
+                            </label>
+                            <input type="text"
+                                   th:field="*{organizer}"
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Requirements
+                            </label>
+                            <input type="text"
+                                   th:field="*{requirement}"
+                                   placeholder="e.g. Good physical condition"
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    Start Date <span class="text-pink-500">*</span>
+                                </label>
+                                <input type="date"
+                                       th:field="*{startDate}"
+                                       required
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    Start Time
+                                </label>
+                                <input type="time"
+                                       th:field="*{startTime}"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    End Date
+                                </label>
+                                <input type="date"
+                                       th:field="*{endDate}"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    End Time
+                                </label>
+                                <input type="time"
+                                       th:field="*{endTime}"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    Min. Participants
+                                </label>
+                                <input type="number"
+                                       th:field="*{minParticipants}"
+                                       min="0"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    Max. Participants
+                                </label>
+                                <input type="number"
+                                       th:field="*{maxParticipants}"
+                                       min="0"
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Price (€) <span class="text-pink-500">*</span>
+                            </label>
+                            <input type="number"
+                                   th:field="*{price}"
+                                   min="0"
+                                   required
+                                   placeholder="0"
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                        </div>
+                    </div>
                 </div>
 
-                <div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label>
-                            <span>Start date</span>
-                            <input type="date" th:field="*{startDate}" required>
-                        </label>
-                        <label>
-                            <span>Start time</span>
-                            <input type="time" th:field="*{startTime}">
-                        </label>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label>
-                            <span>End date</span>
-                            <input type="date" th:field="*{endDate}">
-                        </label>
-                        <label>
-                            <span>End time</span>
-                            <input type="time" th:field="*{endTime}">
-                        </label>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label>
-                            <span>Minimum participants</span>
-                            <input type="number" th:field="*{minParticipants}" min="0">
-                        </label>
-                        <label>
-                            <span>Maximum participants</span>
-                            <input type="number" th:field="*{maxParticipants}" min="0">
-                        </label>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label>
-                            <span>Price</span>
-                            <input type="number" th:field="*{price}" min="0" required>
-                        </label>
-                    </div>
+                <!-- Description (Full Width) -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">
+                        Event Description
+                    </label>
+                    <textarea th:field="*{description}"
+                              rows="6"
+                              placeholder="Describe your event in detail..."
+                              class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors resize-none"></textarea>
                 </div>
-            </div>
 
-            <label>
-                <span>Event description</span>
-                <textarea th:field="*{description}" rows="10"></textarea>
-            </label>
-
-        </th:block>
-    </form>
+                <!-- Submit Buttons -->
+                <div class="flex gap-4 justify-end">
+                    <a href="/event/list"
+                       class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                            class="px-8 py-3 bg-gradient-to-r from-pink-400 to-purple-400 text-white rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow">
+                        Save Event
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
 </html>

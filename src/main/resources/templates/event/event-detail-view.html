@@ -1,89 +1,175 @@
 <!DOCTYPE html>
 <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
-  <title>Event</title>
+<title>Event Details</title>
 
-  <div th:fragment="content">
-    <h1 th:text="${event.name}"></h1>
-    <div class="mb-8" th:text="${event.description}"></div>
-    <div class="grid grid-cols-2 grid-rows-5 gap-4 min-h-[60vh]">
-      <div class="row-span-5 border rounded-xs p-2 shadow-md">
-        <div class="text-2xl font-bold">About this event</div>
-        <div class="flex py-2" title="Category">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
-          </svg>
-          <div class="px-2" th:text="${event.category}"></div>
-        </div>
-        <div class="flex py-2" title="Organizer">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-          </svg>
-          <div class="px-2" th:text="${event.organizer}"></div>
-        </div>
-        <div class="py-2">
-          <div class="text-lg font-bold mr-2">When & Where</div>
-          <div class="flex py-2" title="Start">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+<div th:fragment="content">
+  <div class="wrapper">
+    <!-- Header with Back Button -->
+    <div class="flex justify-between items-center mb-8">
+      <div class="flex-1">
+        <a href="/event/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
+          ← Back to Events
+        </a>
+        <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text mb-2" th:text="${event.name}">Event Name</h1>
+        <p class="text-gray-600 text-lg" th:text="${event.description}">Event description</p>
+      </div>
+      <div class="flex gap-2">
+        <a th:href="@{/event/edit/{id}(id=${event.id})}" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-lg hover:shadow-xl">
+          Edit Event
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left Column: Event Details -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- About This Event Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4">About this event</h2>
+
+          <!-- Category -->
+          <div class="flex items-center py-3 border-b border-pink-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-pink-500">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
             </svg>
-            <div class="px-2" th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}"></div>
-            <div class="flex">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-              </svg>
-              <div class="pl-2" th:text="${#temporals.format(event.startTime, 'HH:mm')}"></div>
+            <div class="px-3">
+              <div class="text-gray-500 text-sm">Category</div>
+              <div class="font-semibold text-gray-800" th:text="${event.category}">Category</div>
             </div>
           </div>
-          <div class="flex" title="Duration">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+
+          <!-- Organizer -->
+          <div class="flex items-center py-3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-purple-500">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+            <div class="px-3">
+              <div class="text-gray-500 text-sm">Organizer</div>
+              <div class="font-semibold text-gray-800" th:text="${event.organizer}">Organizer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- When & Where Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4">When & Where</h2>
+
+          <!-- Start Date & Time -->
+          <div class="flex items-center py-3 border-b border-pink-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-pink-500">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+            </svg>
+            <div class="px-3 flex-1">
+              <div class="text-gray-500 text-sm">Start</div>
+              <div class="font-semibold text-gray-800">
+                <span th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}">Date</span>
+                <span class="mx-1">at</span>
+                <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">Time</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duration -->
+          <div class="flex items-center py-3 border-b border-pink-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-purple-500">
               <path stroke-linecap="round" stroke-linejoin="round" d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" />
             </svg>
-            <div class="px-2" th:text="${eventDuration}" title="Duration"></div>
+            <div class="px-3">
+              <div class="text-gray-500 text-sm">Duration</div>
+              <div class="font-semibold text-gray-800" th:text="${eventDuration}">Duration</div>
+            </div>
           </div>
-          <div class="flex justify-start items-center py-2" title="Location">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+
+          <!-- Location -->
+          <div class="flex items-center py-3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-pink-500">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
             </svg>
-            <div class="px-2" th:text="${event.location}"></div>
+            <div class="px-3">
+              <div class="text-gray-500 text-sm">Location</div>
+              <div class="font-semibold text-gray-800" th:text="${event.location}">Location</div>
+            </div>
           </div>
         </div>
-        <div class="py-2">
-          <div class="text-lg font-bold mr-2">Requirements</div>
-          <div th:unless="${event.requirement == '' || event.requirement == null}" th:text="${event.requirement}"></div>
-          <div th:if="${event.requirement == '' || event.requirement == null}">✅ No requirements</div>
+
+        <!-- Requirements Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4">Requirements</h2>
+          <div th:unless="${event.requirement == '' || event.requirement == null}"
+               class="text-gray-700"
+               th:text="${event.requirement}">Requirements text</div>
+          <div th:if="${event.requirement == '' || event.requirement == null}"
+               class="text-green-600 font-semibold">No requirements</div>
         </div>
-        <div class="py-2">
-          <div class="text-lg font-bold mr-2">Needed equipment</div>
-          <div th:unless="${event.equipment == '' || event.equipment == null}" th:text="${event.equipment}"></div>
-          <div h:if="${event.equipment == '' || event.equipment == null}">✅ No equipment needed</div>
+
+        <!-- Equipment Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4">Needed Equipment</h2>
+          <div th:unless="${event.equipment == '' || event.equipment == null}"
+               class="text-gray-700"
+               th:text="${event.equipment}">Equipment text</div>
+          <div th:if="${event.equipment == '' || event.equipment == null}"
+               class="text-green-600 font-semibold">No equipment needed</div>
         </div>
-        <div class="py-2">
-          <div class="text-lg font-bold mr-2">Available additional packages</div>
-          <div th:unless="${event.additionalPackage == '' || event.additionalPackage == null}" th:text="${event.additionalPackage}"></div>
-          <div th:if="${event.additionalPackage == '' || event.additionalPackage == null}">⛔ No additional packages available</div>
+
+        <!-- Additional Packages Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200">
+          <h2 class="text-2xl font-bold text-pink-600 mb-4">Available Additional Packages</h2>
+          <div th:unless="${event.additionalPackage == '' || event.additionalPackage == null}"
+               class="text-gray-700"
+               th:text="${event.additionalPackage}">Additional packages text</div>
+          <div th:if="${event.additionalPackage == '' || event.additionalPackage == null}"
+               class="text-gray-600">No additional packages available</div>
         </div>
       </div>
-      <div class="border row-span-4 rounded-xs p-2 shadow-md flex flex-col justify-center items-center">
-        <div class="text-5xl font-bolder">Image here?</div>
-      </div>
-      <div class="border rounded-xs p-2 shadow-md grid grid-cols-2 items-center">
-        <div class="text-2xl font-bold" th:text="| From: ${event.price}€ per person|"></div>
-        <button class="text-lg font-bold">Book now!</button>
+
+      <!-- Right Column: Image & Booking Card -->
+      <div class="space-y-6">
+
+        <!-- Image Placeholder -->
+        <div class="bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl shadow-xl border-2 border-pink-200 flex items-center justify-center min-h-[300px] p-8">
+          <div class="text-center text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 mx-auto mb-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <p class="text-lg font-semibold">Event Image</p>
+            <p class="text-sm mt-2">Image placeholder</p>
+          </div>
+        </div>
+
+        <!-- Booking Card -->
+        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-6 border-2 border-pink-200 sticky top-24">
+          <div class="text-center mb-6">
+            <div class="text-gray-500 text-sm mb-2">From</div>
+            <div class="text-5xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text mb-1">
+              <span th:text="${event.price}">0</span>€
+            </div>
+            <div class="text-gray-500 text-sm">per person</div>
+          </div>
+
+          <button class="w-full bg-gradient-to-r from-pink-400 to-purple-400 text-white py-4 rounded-lg text-xl font-bold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow mb-4">
+            Book Now!
+          </button>
+
+          <!-- Participant Info -->
+          <div class="border-t border-pink-200 pt-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-600">Min. participants:</span>
+              <span class="font-semibold text-gray-800" th:text="${event.minParticipants}">0</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-600">Max. participants:</span>
+              <span class="font-semibold text-gray-800" th:text="${event.maxParticipants}">0</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</div>
 </html>
