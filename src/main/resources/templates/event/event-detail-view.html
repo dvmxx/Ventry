@@ -152,9 +152,10 @@
             <div class="text-gray-500 text-sm">per person</div>
           </div>
 
-          <button class="w-full bg-gradient-to-r from-pink-400 to-purple-400 text-white py-4 rounded-lg text-xl font-bold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow mb-4">
+          <a class="button w-full bg-gradient-to-r from-pink-400 to-purple-400 text-white py-4 rounded-lg text-xl font-bold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow mb-4"
+             th:href="|/booking/create/${event.id}|">
             Book Now!
-          </button>
+          </a>
 
           <!-- Participant Info -->
           <div class="border-t border-pink-200 pt-4 space-y-2">
@@ -166,6 +167,10 @@
               <span class="text-gray-600">Max. participants:</span>
               <span class="font-semibold text-gray-800" th:text="${event.maxParticipants}">0</span>
             </div>
+              <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Still available:</span>
+                  <span class="font-semibold text-gray-800" th:text="${available}">0</span>
+              </div>
           </div>
         </div>
       </div>

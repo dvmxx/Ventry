@@ -39,6 +39,19 @@ public class Customer {
         this.userId = userId;
     }
 
+    public Customer(String firstName, String lastName, String email, String phone, String address,
+                    String city, String state, String zip, String country) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
+        this.city = city;
+        this.state = state;
+        this.zip = zip;
+        this.country = country;
+    }
+
     public Long getId() {
         return id;
     }

@@ -47,6 +47,7 @@ public class EventTemplateProvider {
     public String eventDetails(@PathVariable("eventId") Long eventId, Model model) {
         model.addAttribute("event", eventServiceImpl.findEventbyId(eventId));
         model.addAttribute("eventDuration", eventServiceImpl.calculateEventDuration(eventId));
+        model.addAttribute("available", eventServiceImpl.findAvailableEventPlaces(eventId));
         return "/event/event-detail-view";
     }
 }

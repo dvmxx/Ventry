@@ -26,6 +26,7 @@ public class Event {
     private String requirement;
     private String equipment;
     private String additionalPackage;
+    private BigDecimal additionalPackagePrice;
 
     public Event() {
     };
@@ -48,6 +49,7 @@ public class Event {
         this.requirement = requirement;
         this.equipment = equipment;
         this.additionalPackage = additionalPackage;
+        this.additionalPackagePrice = new BigDecimal("0.0");
     }
 
     public Long getId() {
@@ -112,5 +114,9 @@ public class Event {
 
     public String getAdditionalPackage() {
         return additionalPackage;
+    }
+
+    public BigDecimal getAdditionalPackagePrice() {
+        return additionalPackagePrice;
     }
 };

@@ -1,6 +1,7 @@
 package com.ventry.Ventry.service;
 
 import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.persistence.BookingRepository;
 import com.ventry.Ventry.persistence.EventRepository;
 import com.ventry.Ventry.ui.form.EventForm;
 
@@ -21,6 +22,9 @@ public class EventServiceImpl implements EventService {
 
     @Autowired
     private EventRepository eventRepository;
+
+    @Autowired
+    BookingRepository bookingRepository;
 
     @Transactional
     public void saveEvent(EventForm eventForm) {
@@ -89,6 +93,18 @@ public class EventServiceImpl implements EventService {
         }
 
         return result.toString();
+    }
+
+    public int findAvailableEventPlaces(Long eventId) {
+
+        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        if (eventOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        }
+        Event event = eventOptional.get();
+
+        int takenPlaces = bookingRepository.sumParticipantsByEventId(event.getId());
+        return event.getMaxParticipants() - takenPlaces;
     }
 
 }
