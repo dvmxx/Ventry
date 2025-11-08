@@ -1,5 +1,5 @@
 <html th:fragment="layout (title, content)" lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -8,59 +8,59 @@
     <link rel="stylesheet" th:href="@{/css/output.css}" />
     <link rel="stylesheet" th:href="@{/css/animations.css}" />
     <link rel="stylesheet" th:href="@{/css/glitter.css}" />
-  </head>
+</head>
 
-  <body class="flex flex-col h-screen justify-between">
-    <header class="sticky top-0 bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 shadow-xl">
-      <nav class="relative w-full wrapper">
+<body class="flex flex-col h-screen justify-between">
+<header class="sticky top-0 bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 shadow-xl">
+    <nav class="relative w-full wrapper">
         <div class="mx-auto">
-          <div class="flex justify-between items-center h-16">
-            <div class="flex items-center">
-              <a href="/" class="mr-2 text-white font-bold text-lg">Ventry</a>
-              <ul class="flex">
-                <li>
-                  <a href="/event/list" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Events</a>
-                </li>
-                <li>
-                  <a href="bookings" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Bookings</a>
-                </li>
-                <li>
-                  <a href="check-in" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Check-in</a>
-                </li>
-              </ul>
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/home" class="mr-2 text-white font-bold text-lg">Ventry</a>
+                    <ul class="flex">
+                        <li>
+                            <a href="/event/list" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Events</a>
+                        </li>
+                        <li>
+                            <a href="bookings" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Bookings</a>
+                        </li>
+                        <li>
+                            <a href="check-in" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Check-in</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hover:bg-pink-300 rounded-md p-2 transition duration-300">
+                    <a href="/user" class="">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="size-7 text-white" stroke="currentColor">
+                            <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                        </svg>
+                    </a>
+                </div>
             </div>
-            <div class="hover:bg-pink-300 rounded-md p-2 transition duration-300">
-              <a href="/user" class="">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="size-7 text-white" stroke="currentColor">
-                  <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                </svg>
-              </a>
-            </div>
-          </div>
         </div>
-      </nav>
-    </header>
+    </nav>
+</header>
 
-    <main class="my-8 wrapper" th:insert="${content}">
-      <!-- main content here -->
-    </main>
+<main class="my-8 wrapper" th:insert="${content}">
+    <!-- main content here -->
+</main>
 
-    <footer class="mt-auto bg-gradient-to-r from-purple-400 to-pink-400">
-      <div class="flex justify-between items-center wrapper py-4 text-white">
+<footer class="mt-auto bg-gradient-to-r from-purple-400 to-pink-400">
+    <div class="flex justify-between items-center wrapper py-4 text-white">
         <p class="text-white">© 2025 Ventry Event Management</p>
         <a href="#" onClick="alert('No contact information available')" class="text-white hover:text-pink-200">Contact</a>
-      </div>
-    </footer>
-    <!-- Floating sparkles -->
-    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;">
-      <span class="particle">✨</span>
-      <span class="particle">💖</span>
-      <span class="particle">✨</span>
-      <span class="particle">💜</span>
-      <span class="particle">✨</span>
     </div>
-  </body>
+</footer>
+<!-- Floating sparkles -->
+<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;">
+    <span class="particle">✨</span>
+    <span class="particle">💖</span>
+    <span class="particle">✨</span>
+    <span class="particle">💜</span>
+    <span class="particle">✨</span>
+</div>
+</body>
 </html>

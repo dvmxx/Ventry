@@ -3,9 +3,28 @@
 
 <title>Home</title>
 
-<div th:fragment="content">
-    <h1>Home</h1>
-    <p>Hello, Ventry!</p>
+<div th:fragment="content" class="home-container">
+    <div class="left">
+        <h1>Home</h1>
+        <p>Hello, Ventry!!!</p>
+    </div>
+
+    <div class="right">
+        <div
+                class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl border-2 border-pink-200 p-4 w-80">
+            <h2 class="text-2xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text mb-4">
+                Upcoming events:
+            </h2>
+
+            <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <div th:each="event : ${events}"
+                     class="bg-white border border-pink-200 rounded-xl p-3 shadow hover:shadow-md transition">
+                    <span class="text-gray-800 font-semibold" th:text="${event.name}">Event name</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 </html>

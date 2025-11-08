@@ -74,3 +74,31 @@ button,
 .wrapper {
   @apply max-w-7xl mx-auto w-full px-4;
 }
+
+.home-container {
+    @apply flex justify-between items-start p-6;
+}
+
+.left {
+    @apply flex-1;
+}
+
+.right {
+    @apply w-80;
+}
+
+.event-box {
+    @apply border-2 border-gray-700 p-4 rounded-lg shadow-md bg-white;
+}
+
+.event-box h2 {
+    @apply text-2xl font-semibold mb-3 p-2 bg-white border border-black;
+}
+
+.event {
+    @apply border border-gray-500 p-2 mb-3 bg-white shadow-sm;
+}
+
+.event:last-child {
+    @apply mb-0;
+}
