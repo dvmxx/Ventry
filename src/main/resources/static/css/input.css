@@ -92,11 +92,11 @@ button,
 }
 
 .event-box h2 {
-    @apply text-2xl font-semibold mb-3 bg-gray-100 p-2 rounded-md shadow;
+    @apply text-2xl font-semibold mb-3 p-2 bg-white border border-black;
 }
 
 .event {
-    @apply border border-gray-500 p-2 mb-3 rounded-md bg-white shadow-sm;
+    @apply border border-gray-500 p-2 mb-3 bg-white shadow-sm;
 }
 
 .event:last-child {
