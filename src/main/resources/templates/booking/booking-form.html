@@ -163,7 +163,10 @@
                     function calculateTotal() {
                         // Get the values from the input fields
                         const participants = parseInt(document.getElementById('participants').value) || 0;
-                        const additionalPackageAmount = parseInt(document.getElementById('additionalPackageAmount').value) || 0;
+
+                        // Check if additional package elements exist
+                        const additionalPackageAmountInput = document.getElementById('additionalPackageAmount');
+                        const additionalPackageAmount = additionalPackageAmountInput ? parseInt(additionalPackageAmountInput.value) || 0 : 0;
 
                         // Get the prices from hidden inputs
                         const eventPrice = parseFloat(document.getElementById('eventPrice').value) || 0;
@@ -174,9 +177,16 @@
                         const packagePrice = (additionalPackageAmount * eventAdditionalPackagePrice);
                         const price = participantPrice + packagePrice;
 
-                        // Update the total price display
+                        // Update the participant price display
                         document.getElementById('participantPrice').textContent = participantPrice.toFixed(2) + '€';
-                        document.getElementById('packagePrice').textContent = packagePrice.toFixed(2) + '€';
+
+                        // Only update package price if the element exists
+                        const packagePriceElement = document.getElementById('packagePrice');
+                        if (packagePriceElement) {
+                            packagePriceElement.textContent = packagePrice.toFixed(2) + '€';
+                        }
+
+                        // Update the total price display
                         document.getElementById('price').textContent = price.toFixed(2) + '€';
                     }
                 </script>
