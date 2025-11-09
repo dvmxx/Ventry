@@ -10,7 +10,7 @@
             <a href="/event/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
                 ← Back to Events
             </a>
-            <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text leading-tight pb-1">
                 Create an Event
             </h1>
             <p class="text-gray-600 mt-2">Fill in the details to create a new outdoor activity event</p>
@@ -18,13 +18,14 @@
 
         <!-- Form Card -->
         <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-8 border-2 border-pink-200">
-            <form th:object="${eventForm}" method="post">
+            <form th:object="${eventForm}" method="post" class="needs-validation" novalidate>
 
                 <!-- Two Column Layout -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
                     <!-- Left Column -->
                     <div class="space-y-4">
+                        <!-- Event Name (Required) -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Event Name <span class="text-pink-500">*</span>
@@ -33,9 +34,11 @@
                                    th:field="*{name}"
                                    placeholder="e.g. Hike through the Rappenlochschlucht"
                                    required
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400 valid:border-green-400">
+                            <p class="text-red-500 text-sm mt-1 hidden peer-invalid:block">Please enter an event name</p>
                         </div>
 
+                        <!-- Event Location -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Event Location
@@ -46,6 +49,7 @@
                                    class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
                         </div>
 
+                        <!-- Event Category -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Event Category
@@ -59,15 +63,18 @@
                             </select>
                         </div>
 
+                        <!-- Event Organizer -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Event Organizer
                             </label>
                             <input type="text"
                                    th:field="*{organizer}"
+                                   placeholder="e.g. Adventure Tours GmbH"
                                    class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
                         </div>
 
+                        <!-- Requirements -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Requirements
@@ -81,6 +88,7 @@
 
                     <!-- Right Column -->
                     <div class="space-y-4">
+                        <!-- Dates -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-gray-700 font-semibold mb-2">
@@ -89,7 +97,7 @@
                                 <input type="date"
                                        th:field="*{startDate}"
                                        required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400">
                             </div>
                             <div>
                                 <label class="block text-gray-700 font-semibold mb-2">
@@ -120,6 +128,7 @@
                             </div>
                         </div>
 
+                        <!-- Participants -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-gray-700 font-semibold mb-2">
@@ -128,6 +137,7 @@
                                 <input type="number"
                                        th:field="*{minParticipants}"
                                        min="0"
+                                       placeholder="0"
                                        class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
                             </div>
                             <div>
@@ -137,10 +147,12 @@
                                 <input type="number"
                                        th:field="*{maxParticipants}"
                                        min="0"
+                                       placeholder="0"
                                        class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
                             </div>
                         </div>
 
+                        <!-- Price (Required) -->
                         <div>
                             <label class="block text-gray-700 font-semibold mb-2">
                                 Price (€) <span class="text-pink-500">*</span>
@@ -148,8 +160,20 @@
                             <input type="number"
                                    th:field="*{price}"
                                    min="0"
+                                   step="0.01"
                                    required
-                                   placeholder="0"
+                                   placeholder="0.00"
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400">
+                        </div>
+
+                        <!-- Equipment -->
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                Equipment
+                            </label>
+                            <input type="text"
+                                   th:field="*{equipment}"
+                                   placeholder="e.g. Hiking boots, backpack"
                                    class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
                         </div>
                     </div>
@@ -164,6 +188,14 @@
                               rows="6"
                               placeholder="Describe your event in detail..."
                               class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Validation Summary (Shows when form is invalid) -->
+                <div class="mb-6 p-4 bg-red-100 border-2 border-red-400 rounded-lg hidden" id="validation-summary">
+                    <p class="text-red-700 font-semibold mb-2">Please fix the following errors:</p>
+                    <ul class="list-disc list-inside text-red-600 text-sm">
+                        <li>Required fields must be filled in</li>
+                    </ul>
                 </div>
 
                 <!-- Submit Buttons -->
