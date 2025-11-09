@@ -8,6 +8,8 @@
     <link rel="stylesheet" th:href="@{/css/output.css}" />
     <link rel="stylesheet" th:href="@{/css/animations.css}" />
     <link rel="stylesheet" th:href="@{/css/glitter.css}" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 
 <body class="flex flex-col h-screen justify-between">
@@ -16,7 +18,10 @@
         <div class="mx-auto">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <a href="/home" class="mr-2 text-white font-bold text-lg">Ventry</a>
+                    <a href="/" class="flex items-center gap-2 mr-4">
+                        <img src="/images/ventry-logo.jpg" alt="Ventry Logo" class="h-12 w-auto">
+                        <span class="text-white font-bold text-lg">Ventry</span>
+                    </a>
                     <ul class="flex">
                         <li>
                             <a href="/event/list" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Events</a>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60">
+    <!-- Rainbow -->
+    <path d="M 10 50 A 50 50 0 0 1 110 50" fill="none" stroke="#90EE90" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 18 50 A 42 42 0 0 1 102 50" fill="none" stroke="#FFB6D9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 26 50 A 34 34 0 0 1 94 50" fill="none" stroke="#FFE5A3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 34 50 A 26 26 0 0 1 86 50" fill="none" stroke="#7FE5E5" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Text -->
+    <text x="60" y="20" font-family="'Comic Sans MS', cursive" font-size="14" font-weight="bold" text-anchor="middle" fill="#FF69B4">
+        VENTRY
+    </text>
+</svg>
