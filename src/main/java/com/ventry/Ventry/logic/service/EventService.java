@@ -1,7 +1,6 @@
-package com.ventry.Ventry.service;
+package com.ventry.Ventry.logic.service;
 
-import com.ventry.Ventry.domain.model.Event;
-import com.ventry.Ventry.ui.form.EventForm;
+import com.ventry.Ventry.infrastructure.entity.Event;
 
 import java.util.List;
 

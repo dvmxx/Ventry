@@ -1,6 +1,6 @@
 package com.ventry.Ventry.validation;
 
-import com.ventry.Ventry.ui.form.EventForm;
+import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 

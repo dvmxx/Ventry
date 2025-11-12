@@ -1,10 +1,9 @@
-package com.ventry.Ventry.ui;
+package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.service.EventServiceImpl;
-import com.ventry.Ventry.ui.form.EventForm;
+import com.ventry.Ventry.logic.service.EventServiceImpl;
+import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.Valid;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
