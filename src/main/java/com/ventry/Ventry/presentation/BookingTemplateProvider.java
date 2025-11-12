@@ -1,7 +1,7 @@
 package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.domain.dto.BookingConfirmationDTO;
-import com.ventry.Ventry.domain.dto.BookingDTO;
+import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
+import com.ventry.Ventry.presentation.form.BookingForm;
 import com.ventry.Ventry.application.service.BookingServiceImpl;
 
 import jakarta.validation.Valid;
@@ -19,29 +19,29 @@ public class BookingTemplateProvider {
     BookingServiceImpl bookingServiceImpl;
 
     @GetMapping("/create/{id}")
-    public String showBookigForm(@PathVariable Long id, BookingDTO bookingDTO) {
+    public String showBookigForm(@PathVariable Long id, BookingForm bookingForm) {
 
-        bookingDTO = bookingServiceImpl.getEventSummery(bookingDTO, id);
+        bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
         return "booking/booking-form";
     }
 
     @PostMapping("/create/{id}")
-    public String handleBookingForm(@PathVariable Long id, @Valid BookingDTO bookingDTO, BindingResult bindingResult, Model model) {
+    public String handleBookingForm(@PathVariable Long id, @Valid BookingForm bookingForm, BindingResult bindingResult, Model model) {
 
         if (bindingResult.hasErrors()) {
-            bookingDTO = bookingServiceImpl.getEventSummery(bookingDTO, id);
+            bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
             return "booking/booking-form";
         }
 
         System.out.print("Booking Received!\n");
 
         try {
-            Long bookingId = bookingServiceImpl.saveBooking(bookingDTO, id);
-            BookingConfirmationDTO bookingConfirmationDTO = bookingServiceImpl.getBookingSummery(bookingId);
+            Long bookingId = bookingServiceImpl.saveBooking(bookingForm, id);
+            BookingConfirmationForm bookingConfirmationForm = bookingServiceImpl.getBookingSummery(bookingId);
 
-            System.out.print("bookingConfirmationForm.getFirstName(): " + bookingConfirmationDTO.getFirstName());
+            System.out.print("bookingConfirmationForm.getFirstName(): " + bookingConfirmationForm.getFirstName());
 
-            model.addAttribute("bookingConfirmationForm", bookingConfirmationDTO);
+            model.addAttribute("bookingConfirmationForm", bookingConfirmationForm);
             return "/booking/booking-confirmation-success";
 
         } catch (RuntimeException e) {

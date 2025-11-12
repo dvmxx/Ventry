@@ -6,10 +6,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Customer {
+public class CustomerEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String customerNumber;
     private String firstName;
     private String lastName;
     private String email;
@@ -21,12 +22,13 @@ public class Customer {
     private String country;
     private Long userId;
 
-    public Customer() {
+    // Constructors
+    public CustomerEntity() {
 
     }
 
-    public Customer(String firstName, String lastName, String email, String phone, String address,
-                    String city, String state, String zip, String country, Long userId) {
+    public CustomerEntity(String customerNumber, String firstName, String lastName, String email, String phone, String address, String city, String state, String zip, String country, Long userId) {
+        this.customerNumber = customerNumber;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -39,21 +41,13 @@ public class Customer {
         this.userId = userId;
     }
 
-    public Customer(String firstName, String lastName, String email, String phone, String address,
-                    String city, String state, String zip, String country) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.phone = phone;
-        this.address = address;
-        this.city = city;
-        this.state = state;
-        this.zip = zip;
-        this.country = country;
-    }
-
+    // Getters
     public Long getId() {
         return id;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
     }
 
     public String getFirstName() {
@@ -94,5 +88,50 @@ public class Customer {
 
     public Long getUserId() {
         return userId;
+    }
+
+    // Setters
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public void setZip(String zip) {
+        this.zip = zip;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

@@ -20,14 +20,24 @@ repositories {
 }
 
 dependencies {
+    // Spring Boot
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
     implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // MapStruct
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    // DevTools & OpenAPI
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     developmentOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13'
+
+    // Database
     runtimeOnly 'org.postgresql:postgresql'
-    //runtimeOnly 'com.h2database:h2'
+
+    // Tests
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -50,3 +60,35 @@ tasks.named("bootRun") {
 }
 
 build.dependsOn(npmRunBuild)
+
+
+// 1. Annotation Processing for MapStruct (Gradle 8+)
+tasks.withType(JavaCompile).configureEach {
+    // MapStruct-specific Compiler-Arguments (optional)
+    options.compilerArgs += [
+            '-Amapstruct.defaultComponentModel=spring',
+            '-Amapstruct.unmappedTargetPolicy=ERROR'
+    ]
+
+    // generates source directory (new API)
+    options.getGeneratedSourceOutputDirectory().set(
+            layout.buildDirectory.dir("generated/sources/annotationProcessor/java/main")
+    )
+}
+
+// 2. add generated sources to SourceSet
+sourceSets {
+    main {
+        java {
+            srcDir layout.buildDirectory.dir("generated/sources/annotationProcessor/java/main")
+        }
+    }
+}
+
+// 3. Clean-Task modification (optional)
+tasks.register("cleanGeneratedSources", Delete) {
+    delete layout.buildDirectory.dir("generated/sources/annotationProcessor")
+}
+tasks.named("clean").configure {
+    dependsOn("cleanGeneratedSources")
+}

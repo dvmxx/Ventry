@@ -5,18 +5,20 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-public class Booking {
+public class BookingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String bookingNumber;
+
     @ManyToOne
     @JoinColumn(name = "event_id")
-    private Event event;
+    private EventEntity eventEntity;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private Customer customer;
+    private CustomerEntity customerEntity;
 
     private Long bookingDate;
     private String paymentMethod;
@@ -26,31 +28,37 @@ public class Booking {
     private BigDecimal participantsPrice;
     private BigDecimal packagesPrice;
 
-    public Booking() {
+    // Constructors
+    public BookingEntity() {
 
     }
 
-    public Booking(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice, BigDecimal packagesPrice, String paymentMethod, Long bookingDate, Customer customer, Event event) {
+    public BookingEntity(String bookingNumber, EventEntity eventEntity, CustomerEntity customerEntity, Long bookingDate,
+                         String paymentMethod, int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice,
+                         BigDecimal packagesPrice) {
+        this.bookingNumber = bookingNumber;
+        this.eventEntity = eventEntity;
+        this.customerEntity = customerEntity;
+        this.bookingDate = bookingDate;
+        this.paymentMethod = paymentMethod;
         this.numberOfParticipants = numberOfParticipants;
         this.numberOfPackages = numberOfPackages;
         this.participantsPrice = participantsPrice;
         this.packagesPrice = packagesPrice;
-        this.paymentMethod = paymentMethod;
-        this.bookingDate = bookingDate;
-        this.customer = customer;
-        this.event = event;
     }
 
-    public Long getId() {
-        return id;
+    // Getters
+
+    public String getBookingNumber() {
+        return bookingNumber;
     }
 
-    public Event getEvent() {
-        return event;
+    public EventEntity getEventEntity() {
+        return eventEntity;
     }
 
-    public Customer getCustomer() {
-        return customer;
+    public CustomerEntity getCustomerEntity() {
+        return customerEntity;
     }
 
     public Long getBookingDate() {
@@ -75,6 +83,10 @@ public class Booking {
 
     public BigDecimal getPackagesPrice() {
         return packagesPrice;
+    }
+
+    public Long getId() {
+        return id;
     }
 }
 

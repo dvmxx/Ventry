@@ -1,13 +1,13 @@
-package com.ventry.Ventry.domain.dto;
+package com.ventry.Ventry.presentation.form;
 
-import com.ventry.Ventry.infrastructure.entity.Booking;
-import com.ventry.Ventry.infrastructure.entity.Customer;
+import com.ventry.Ventry.infrastructure.entity.BookingEntity;
+import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class BookingConfirmationDTO {
+public class BookingConfirmationForm {
 
     //Display Information
     private String firstName;
@@ -205,12 +205,12 @@ public class BookingConfirmationDTO {
         this.participantPrice = participantPrice;
     }
 
-    public Customer toCustomer() {
-        return new Customer();
+    public CustomerEntity toCustomer() {
+        return new CustomerEntity();
     }
 
-    public Booking toBooking() {
-        return new Booking();
+    public BookingEntity toBooking() {
+        return new BookingEntity();
     }
 
     public Long getBookingId() {

@@ -15,7 +15,7 @@
                 <p class="text-gray-600 mt-2">Manage and organize your outdoor activity events</p>
             </div>
             <div>
-                <a href="/event/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl inline-block rainbow">
+                <a href="/eventEntity/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl inline-block rainbow">
                     + Create Event
                 </a>
             </div>
@@ -24,7 +24,7 @@
         <!-- Event Count -->
         <div th:if="${!#lists.isEmpty(events)}" class="mb-4">
             <p class="text-gray-600">
-                Showing <span class="font-semibold text-pink-600" th:text="${#lists.size(events)}">0</span> event(s)
+                Showing <span class="font-semibold text-pink-600" th:text="${#lists.size(events)}">0</span> eventEntity(s)
             </p>
         </div>
 
@@ -32,8 +32,8 @@
         <div th:if="${#lists.isEmpty(events)}" class="text-center py-16">
             <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-8 inline-block shadow-lg">
                 <p class="text-xl text-pink-600 mb-3">No events found</p>
-                <p class="text-gray-600 mb-4">Get started by creating your first event!</p>
-                <a href="/event/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-2 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 inline-block">
+                <p class="text-gray-600 mb-4">Get started by creating your first eventEntity!</p>
+                <a href="/eventEntity/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-2 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 inline-block">
                     + Create Event
                 </a>
             </div>
@@ -54,52 +54,52 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="event, iterStat : ${events}"
+                <tr th:each="eventEntity, iterStat : ${events}"
                     th:class="${iterStat.odd} ? 'bg-pink-50' : 'bg-white'"
                     class="hover:bg-purple-50 transition-colors duration-200 border-b border-pink-100">
 
                     <!-- Event Name & Description -->
                     <td class="px-6 py-4">
-                        <div class="font-semibold text-gray-800" th:text="${event.name}">Event Name</div>
-                        <div class="text-sm text-gray-500 line-clamp-1" th:text="${event.description}">Description</div>
+                        <div class="font-semibold text-gray-800" th:text="${eventEntity.name}">Event Name</div>
+                        <div class="text-sm text-gray-500 line-clamp-1" th:text="${eventEntity.description}">Description</div>
                     </td>
 
                     <!-- Category -->
                     <td class="px-6 py-4">
                             <span class="inline-block bg-gradient-to-r from-pink-300 to-purple-300 text-white px-3 py-1 rounded-full text-xs font-semibold"
-                                  th:text="${event.category}">Category</span>
+                                  th:text="${eventEntity.category}">Category</span>
                     </td>
 
                     <!-- Location -->
-                    <td class="px-6 py-4 text-gray-600" th:text="${event.location}">Location</td>
+                    <td class="px-6 py-4 text-gray-600" th:text="${eventEntity.location}">Location</td>
 
                     <!-- Date -->
                     <td class="px-6 py-4 text-gray-600">
-                        <div th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}">Date</div>
-                        <div th:if="${event.startDate != event.endDate}"
+                        <div th:text="${#temporals.format(eventEntity.startDate, 'dd.MM.yyyy')}">Date</div>
+                        <div th:if="${eventEntity.startDate != eventEntity.endDate}"
                              class="text-xs text-gray-400">
-                            to <span th:text="${#temporals.format(event.endDate, 'dd.MM.yyyy')}">End Date</span>
+                            to <span th:text="${#temporals.format(eventEntity.endDate, 'dd.MM.yyyy')}">End Date</span>
                         </div>
                     </td>
 
                     <!-- Time -->
                     <td class="px-6 py-4 text-gray-600 text-sm">
-                        <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">Start</span>
+                        <span th:text="${#temporals.format(eventEntity.startTime, 'HH:mm')}">Start</span>
                         -
-                        <span th:text="${#temporals.format(event.endTime, 'HH:mm')}">End</span>
+                        <span th:text="${#temporals.format(eventEntity.endTime, 'HH:mm')}">End</span>
                     </td>
 
                     <!-- Price -->
                     <td class="px-6 py-4">
                             <span class="font-bold text-pink-600">
-                                €<span th:text="${event.price}">0</span>
+                                €<span th:text="${eventEntity.price}">0</span>
                             </span>
                     </td>
 
                     <!-- Actions -->
                     <td class="px-6 py-4">
                         <div class="flex justify-center gap-2">
-                            <a th:href="@{/event/{id}(id=${event.id})}" class="bg-gradient-to-r from-blue-400 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-blue-500 hover:to-blue-600 transition-all duration-200">
+                            <a th:href="@{/eventEntity/{id}(id=${eventEntity.id})}" class="bg-gradient-to-r from-blue-400 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-blue-500 hover:to-blue-600 transition-all duration-200">
                                 View
                             </a>
                             <a href="#" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-200">

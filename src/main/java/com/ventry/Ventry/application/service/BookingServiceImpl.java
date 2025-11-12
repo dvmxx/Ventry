@@ -1,13 +1,13 @@
 package com.ventry.Ventry.application.service;
 
-import com.ventry.Ventry.infrastructure.entity.Booking;
-import com.ventry.Ventry.infrastructure.entity.Customer;
-import com.ventry.Ventry.infrastructure.entity.Event;
+import com.ventry.Ventry.infrastructure.entity.BookingEntity;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.presentation.form.BookingForm;
+import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
 import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
-import com.ventry.Ventry.domain.dto.BookingConfirmationDTO;
-import com.ventry.Ventry.domain.dto.BookingDTO;
+import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,106 +32,106 @@ public class BookingServiceImpl {
     private EventServiceImpl eventService;
 
     @Transactional
-    public BookingDTO getEventSummery(BookingDTO bookingDTO, Long eventId) {
+    public BookingForm getEventSummery(BookingForm bookingForm, Long eventId) {
 
-        Optional<Event> test = JPAEventRepository.findById(eventId);
-        Event event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
+        Optional<EventEntity> test = JPAEventRepository.findById(eventId);
+        EventEntity eventEntity = test.orElseThrow(() -> new RuntimeException("Event not found!"));
 
-        bookingDTO.setEventId(event.getId());
-        bookingDTO.setEventName(event.getName());
-        bookingDTO.setEventOrganizer(event.getOrganizer());
-        bookingDTO.setEventDescription(event.getDescription());
-        bookingDTO.setEventCategory(event.getCategory());
-        bookingDTO.setEventStartDate(event.getStartDate());
-        bookingDTO.setEventStartTime(event.getStartTime());
-        bookingDTO.setEventEndDate(event.getEndDate());
-        bookingDTO.setEventEndTime(event.getEndTime());
-        bookingDTO.setEventDuration(eventService.calculateEventDuration(eventId));
-        bookingDTO.setEventLocation(event.getLocation());
-        bookingDTO.setEventMaxParticipants(event.getMaxParticipants());
-        bookingDTO.setEventFreeParticipants(eventService.findAvailableEventPlaces(eventId));
-        bookingDTO.setEventPrice(event.getPrice());
-        bookingDTO.setEventRequirement(event.getRequirement());
-        bookingDTO.setEventEquipment(event.getEquipment());
-        bookingDTO.setEventAdditionalPackage(event.getAdditionalPackage());
+        bookingForm.setEventId(eventEntity.getId());
+        bookingForm.setEventName(eventEntity.getName());
+        bookingForm.setEventOrganizer(eventEntity.getOrganizer());
+        bookingForm.setEventDescription(eventEntity.getDescription());
+        bookingForm.setEventCategory(eventEntity.getCategory());
+        bookingForm.setEventStartDate(eventEntity.getStartDate());
+        bookingForm.setEventStartTime(eventEntity.getStartTime());
+        bookingForm.setEventEndDate(eventEntity.getEndDate());
+        bookingForm.setEventEndTime(eventEntity.getEndTime());
+        bookingForm.setEventDuration(eventService.calculateEventDuration(eventId));
+        bookingForm.setEventLocation(eventEntity.getLocation());
+        bookingForm.setEventMaxParticipants(eventEntity.getMaxParticipants());
+        bookingForm.setEventFreeParticipants(eventService.findAvailableEventPlaces(eventId));
+        bookingForm.setEventPrice(eventEntity.getPrice());
+        bookingForm.setEventRequirement(eventEntity.getRequirement());
+        bookingForm.setEventEquipment(eventEntity.getEquipment());
+        bookingForm.setEventAdditionalPackage(eventEntity.getAdditionalPackage());
 
-        bookingDTO.setParticipants(1);
-        bookingDTO.setAdditionalPackageAmount(0);
-        bookingDTO.setPrice(event.getPrice());
-        bookingDTO.setEventAdditionalPackagePrice(event.getAdditionalPackagePrice());
-        bookingDTO.setPackagePrice(new BigDecimal("0.0"));
-        bookingDTO.setParticipantPrice(event.getPrice());
+        bookingForm.setParticipants(1);
+        bookingForm.setAdditionalPackageAmount(0);
+        bookingForm.setPrice(eventEntity.getPrice());
+        bookingForm.setEventAdditionalPackagePrice(eventEntity.getAdditionalPackagePrice());
+        bookingForm.setPackagePrice(new BigDecimal("0.0"));
+        bookingForm.setParticipantPrice(eventEntity.getPrice());
 
 
-        return bookingDTO;
+        return bookingForm;
     }
 
     @Transactional
-    public Long saveBooking(BookingDTO bookingDTO, Long eventId) {
+    public Long saveBooking(BookingForm bookingForm, Long eventId) {
 
 
-        Customer customer = new Customer(bookingDTO.getFirstName(), bookingDTO.getLastName(), bookingDTO.getEmail(),
-                                         bookingDTO.getPhone(), bookingDTO.getAddress(), bookingDTO.getCity(),
-                                         bookingDTO.getState(), bookingDTO.getZip(), bookingDTO.getCountry());
+        CustomerEntity customerEntity = new CustomerEntity(bookingForm.getFirstName(), bookingForm.getLastName(), bookingForm.getEmail(),
+                                         bookingForm.getPhone(), bookingForm.getAddress(), bookingForm.getCity(),
+                                         bookingForm.getState(), bookingForm.getZip(), bookingForm.getCountry());
 
-        Optional<Event> test = JPAEventRepository.findById(eventId);
-        Event event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
+        Optional<EventEntity> test = JPAEventRepository.findById(eventId);
+        EventEntity eventEntity = test.orElseThrow(() -> new RuntimeException("Event not found!"));
 
-        int bookedParticipants = bookingRepository.sumParticipantsByEventId(event.getId());
+        int bookedParticipants = bookingRepository.sumParticipantsByEventId(eventEntity.getId());
 
-        if (bookedParticipants + bookingDTO.getParticipants() > event.getMaxParticipants()) {
+        if (bookedParticipants + bookingForm.getParticipants() > eventEntity.getMaxParticipants()) {
             throw new RuntimeException("Not enough free places...");
         }
 
-        Booking booking = new Booking(bookingDTO.getParticipants(), bookingDTO.getAdditionalPackageAmount(),
-                                      event.getPrice().multiply(new BigDecimal(bookingDTO.getParticipants())),
-                                      event.getAdditionalPackagePrice().multiply(new BigDecimal(bookingDTO.getAdditionalPackageAmount())),
-                        "Visa", LocalDate.now().toEpochDay(), customer, event);
+        BookingEntity bookingEntity = new BookingEntity(bookingForm.getParticipants(), bookingForm.getAdditionalPackageAmount(),
+                                      eventEntity.getPrice().multiply(new BigDecimal(bookingForm.getParticipants())),
+                                      eventEntity.getAdditionalPackagePrice().multiply(new BigDecimal(bookingForm.getAdditionalPackageAmount())),
+                        "Visa", LocalDate.now().toEpochDay(), customerEntity, eventEntity);
 
-        JPACustomerRepository.save(customer);
-        bookingRepository.save(booking);
+        JPACustomerRepository.save(customerEntity);
+        bookingRepository.save(bookingEntity);
 
-        System.out.println("Booking ID: " + booking.getId());
+        System.out.println("Booking ID: " + bookingEntity.getId());
 
 
-        return booking.getId();
+        return bookingEntity.getId();
     }
 
     @Transactional
-    public BookingConfirmationDTO getBookingSummery(Long bookingId) {
+    public BookingConfirmationForm getBookingSummery(Long bookingId) {
 
-        Optional<Booking> testBooking = bookingRepository.findById(bookingId);
-        Booking booking = testBooking.orElseThrow(() -> new RuntimeException("Booking not found!"));
+        Optional<BookingEntity> testBooking = bookingRepository.findById(bookingId);
+        BookingEntity bookingEntity = testBooking.orElseThrow(() -> new RuntimeException("Booking not found!"));
 
-        BookingConfirmationDTO bookingConfirmationDTO = new BookingConfirmationDTO();
+        BookingConfirmationForm bookingConfirmationForm = new BookingConfirmationForm();
 
-        bookingConfirmationDTO.setBookingId(booking.getId());
-        bookingConfirmationDTO.setParticipants(booking.getNumberOfParticipants());
-        bookingConfirmationDTO.setAdditionalPackageAmount(booking.getNumberOfPackages());
-        bookingConfirmationDTO.setParticipantPrice(booking.getParticipantsPrice());
-        bookingConfirmationDTO.setPackagePrice(booking.getPackagesPrice());
-        bookingConfirmationDTO.setPrice(booking.getParticipantsPrice().add(booking.getPackagesPrice()));
+        bookingConfirmationForm.setBookingId(bookingEntity.getId());
+        bookingConfirmationForm.setParticipants(bookingEntity.getNumberOfParticipants());
+        bookingConfirmationForm.setAdditionalPackageAmount(bookingEntity.getNumberOfPackages());
+        bookingConfirmationForm.setParticipantPrice(bookingEntity.getParticipantsPrice());
+        bookingConfirmationForm.setPackagePrice(bookingEntity.getPackagesPrice());
+        bookingConfirmationForm.setPrice(bookingEntity.getParticipantsPrice().add(bookingEntity.getPackagesPrice()));
 
-        bookingConfirmationDTO.setFirstName(booking.getCustomer().getFirstName());
-        bookingConfirmationDTO.setLastName(booking.getCustomer().getLastName());
-        bookingConfirmationDTO.setEmail(booking.getCustomer().getEmail());
-        bookingConfirmationDTO.setPhone(booking.getCustomer().getPhone());
-        bookingConfirmationDTO.setAddress(booking.getCustomer().getAddress());
-        bookingConfirmationDTO.setCity(booking.getCustomer().getCity());
-        bookingConfirmationDTO.setState(booking.getCustomer().getState());
-        bookingConfirmationDTO.setZip(booking.getCustomer().getZip());
-        bookingConfirmationDTO.setCountry(booking.getCustomer().getCountry());
+        bookingConfirmationForm.setFirstName(bookingEntity.getCustomer().getFirstName());
+        bookingConfirmationForm.setLastName(bookingEntity.getCustomer().getLastName());
+        bookingConfirmationForm.setEmail(bookingEntity.getCustomer().getEmail());
+        bookingConfirmationForm.setPhone(bookingEntity.getCustomer().getPhone());
+        bookingConfirmationForm.setAddress(bookingEntity.getCustomer().getAddress());
+        bookingConfirmationForm.setCity(bookingEntity.getCustomer().getCity());
+        bookingConfirmationForm.setState(bookingEntity.getCustomer().getState());
+        bookingConfirmationForm.setZip(bookingEntity.getCustomer().getZip());
+        bookingConfirmationForm.setCountry(bookingEntity.getCustomer().getCountry());
 
-        bookingConfirmationDTO.setEventName(booking.getEvent().getName());
-        bookingConfirmationDTO.setEventLocation(booking.getEvent().getLocation());
-        bookingConfirmationDTO.setEventOrganizer(booking.getEvent().getOrganizer());
-        bookingConfirmationDTO.setEventCategory(booking.getEvent().getCategory());
-        bookingConfirmationDTO.setEventStartDate(booking.getEvent().getStartDate());
-        bookingConfirmationDTO.setEventStartTime(booking.getEvent().getStartTime());
-        bookingConfirmationDTO.setEventDuration(eventService.calculateEventDuration(booking.getEvent().getId()));
-        bookingConfirmationDTO.setEventAdditionalPackage(booking.getEvent().getAdditionalPackage());
+        bookingConfirmationForm.setEventName(bookingEntity.getEvent().getName());
+        bookingConfirmationForm.setEventLocation(bookingEntity.getEvent().getLocation());
+        bookingConfirmationForm.setEventOrganizer(bookingEntity.getEvent().getOrganizer());
+        bookingConfirmationForm.setEventCategory(bookingEntity.getEvent().getCategory());
+        bookingConfirmationForm.setEventStartDate(bookingEntity.getEvent().getStartDate());
+        bookingConfirmationForm.setEventStartTime(bookingEntity.getEvent().getStartTime());
+        bookingConfirmationForm.setEventDuration(eventService.calculateEventDuration(bookingEntity.getEvent().getId()));
+        bookingConfirmationForm.setEventAdditionalPackage(bookingEntity.getEvent().getAdditionalPackage());
 
-        return bookingConfirmationDTO;
+        return bookingConfirmationForm;
     }
 }
 

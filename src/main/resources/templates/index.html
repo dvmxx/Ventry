@@ -17,10 +17,10 @@
             </h2>
 
             <div class="flex flex-col gap-4 max-h-80 overflow-y-auto pr-1">
-                <a th:each="event : ${events}"
-                   th:href="@{/event/{id}(id=${event.id})}"
+                <a th:each="eventEntity : ${events}"
+                   th:href="@{/eventEntity/{id}(id=${eventEntity.id})}"
                    class="block bg-white border border-pink-200 rounded-xl p-3 shadow hover:shadow-md hover:bg-pink-50 transition">
-                    <span class="text-gray-800 font-semibold" th:text="${event.name}">Event name</span>
+                    <span class="text-gray-800 font-semibold" th:text="${eventEntity.name}">Event name</span>
                 </a>
             </div>
         </div>
