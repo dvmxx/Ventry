@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation.form;
+package com.ventry.Ventry.domain.dto;
 
 import com.ventry.Ventry.infrastructure.entity.Event;
 import com.ventry.Ventry.infrastructure.entity.EventCategory;
@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @ValidDateRange
-public class EventForm {
+public class EventDTO {
 
     @NotBlank(message = "Name is required")
     @Size(max = 100, message = "Name must be less than 100 characters")

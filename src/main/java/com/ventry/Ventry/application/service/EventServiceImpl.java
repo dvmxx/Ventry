@@ -1,9 +1,9 @@
-package com.ventry.Ventry.logic.service;
+package com.ventry.Ventry.application.service;
 
 import com.ventry.Ventry.infrastructure.entity.Event;
-import com.ventry.Ventry.infrastructure.BookingRepository;
-import com.ventry.Ventry.infrastructure.EventRepository;
-import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
+import com.ventry.Ventry.domain.dto.EventDTO;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -21,14 +21,14 @@ import org.springframework.web.server.ResponseStatusException;
 public class EventServiceImpl implements EventService {
 
     @Autowired
-    private EventRepository eventRepository;
+    private JPAEventRepository JPAEventRepository;
 
     @Autowired
-    BookingRepository bookingRepository;
+    JPABookingRepository bookingRepository;
 
     @Transactional
-    public void saveEvent(EventForm eventForm) {
-        eventRepository.save(eventForm.toEvent());
+    public void saveEvent(EventDTO eventDTO) {
+        JPAEventRepository.save(eventDTO.toEvent());
     }
 
     @Override
@@ -38,7 +38,7 @@ public class EventServiceImpl implements EventService {
 
     @Transactional
     public Event findEventbyId(Long eventId){
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
@@ -46,7 +46,7 @@ public class EventServiceImpl implements EventService {
     }
 
     public List<Event> findAll() {
-        return eventRepository.findAll();
+        return JPAEventRepository.findAll();
     }
 
     @Transactional
@@ -55,7 +55,7 @@ public class EventServiceImpl implements EventService {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
         // Fetch the event data - check if event with the id is in the database
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
@@ -97,7 +97,7 @@ public class EventServiceImpl implements EventService {
 
     public int findAvailableEventPlaces(Long eventId) {
 
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }

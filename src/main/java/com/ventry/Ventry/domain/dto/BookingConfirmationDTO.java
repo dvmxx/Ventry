@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation.form;
+package com.ventry.Ventry.domain.dto;
 
 import com.ventry.Ventry.infrastructure.entity.Booking;
 import com.ventry.Ventry.infrastructure.entity.Customer;
@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class BookingConfirmationForm {
+public class BookingConfirmationDTO {
 
     //Display Information
     private String firstName;

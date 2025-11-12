@@ -1,4 +1,4 @@
-package com.ventry.Ventry.logic.service;
+package com.ventry.Ventry.application.service;
 
 import com.ventry.Ventry.infrastructure.entity.Event;
 

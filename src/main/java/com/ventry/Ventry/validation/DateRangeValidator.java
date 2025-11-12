@@ -1,25 +1,25 @@
 package com.ventry.Ventry.validation;
 
-import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.domain.dto.EventDTO;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
 
-public class DateRangeValidator implements ConstraintValidator<ValidDateRange, EventForm> {
+public class DateRangeValidator implements ConstraintValidator<ValidDateRange, EventDTO> {
 
     @Override
     public void initialize(ValidDateRange constraintAnnotation) {
     }
 
     @Override
-    public boolean isValid(EventForm eventForm, ConstraintValidatorContext context) {
-        if (eventForm == null) {
+    public boolean isValid(EventDTO eventDTO, ConstraintValidatorContext context) {
+        if (eventDTO == null) {
             return true;
         }
 
-        LocalDate startDate = eventForm.getStartDate();
-        LocalDate endDate = eventForm.getEndDate();
+        LocalDate startDate = eventDTO.getStartDate();
+        LocalDate endDate = eventDTO.getEndDate();
 
         // If either date is null, skip this validation (other validators will handle required fields)
         if (startDate == null || endDate == null) {

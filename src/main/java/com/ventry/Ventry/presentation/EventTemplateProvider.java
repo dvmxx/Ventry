@@ -1,7 +1,7 @@
 package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.logic.service.EventServiceImpl;
-import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.application.service.EventServiceImpl;
+import com.ventry.Ventry.domain.dto.EventDTO;
 import jakarta.validation.Valid;
 
 import org.springframework.stereotype.Controller;
@@ -29,16 +29,16 @@ public class EventTemplateProvider {
     }
 
     @GetMapping("/create")
-    public String createEvent(EventForm eventForm) {
+    public String createEvent(EventDTO eventDTO) {
         return "event/event-form";
     }
 
     @PostMapping("/create")
-    public String saveEvent(@Valid EventForm eventForm, BindingResult bindingResult) {
+    public String saveEvent(@Valid EventDTO eventDTO, BindingResult bindingResult) {
         if(bindingResult.hasErrors()) {
             return "event/event-form";
         }
-        eventServiceImpl.saveEvent(eventForm);
+        eventServiceImpl.saveEvent(eventDTO);
         return "redirect:/event/list";
     }
 
