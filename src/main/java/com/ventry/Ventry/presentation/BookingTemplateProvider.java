@@ -1,8 +1,8 @@
-package com.ventry.Ventry.ui;
+package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.ui.form.BookingConfirmationForm;
-import com.ventry.Ventry.ui.form.BookingForm;
-import com.ventry.Ventry.service.BookingServiceImpl;
+import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
+import com.ventry.Ventry.presentation.form.BookingForm;
+import com.ventry.Ventry.logic.service.BookingServiceImpl;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

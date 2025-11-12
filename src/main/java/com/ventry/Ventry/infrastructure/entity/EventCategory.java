@@ -1,4 +1,4 @@
-package com.ventry.Ventry.domain.model;
+package com.ventry.Ventry.infrastructure.entity;
 
 public enum EventCategory {
     HIKING("Hiking"),

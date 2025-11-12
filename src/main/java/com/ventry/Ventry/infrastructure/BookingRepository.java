@@ -1,6 +1,6 @@
-package com.ventry.Ventry.persistence;
+package com.ventry.Ventry.infrastructure;
 
-import com.ventry.Ventry.domain.model.Booking;
+import com.ventry.Ventry.infrastructure.entity.Booking;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

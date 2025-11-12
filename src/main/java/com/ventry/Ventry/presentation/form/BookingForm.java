@@ -1,7 +1,7 @@
-package com.ventry.Ventry.ui.form;
+package com.ventry.Ventry.presentation.form;
 
-import com.ventry.Ventry.domain.model.Booking;
-import com.ventry.Ventry.domain.model.Customer;
+import com.ventry.Ventry.infrastructure.entity.Booking;
+import com.ventry.Ventry.infrastructure.entity.Customer;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;

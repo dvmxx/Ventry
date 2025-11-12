@@ -1,7 +1,7 @@
-package com.ventry.Ventry.ui.form;
+package com.ventry.Ventry.presentation.form;
 
-import com.ventry.Ventry.domain.model.Event;
-import com.ventry.Ventry.domain.model.EventCategory;
+import com.ventry.Ventry.infrastructure.entity.Event;
+import com.ventry.Ventry.infrastructure.entity.EventCategory;
 import com.ventry.Ventry.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;

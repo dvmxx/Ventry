@@ -1,6 +1,6 @@
-package com.ventry.Ventry.ui;
+package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.service.EventServiceImpl;
+import com.ventry.Ventry.logic.service.EventServiceImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
