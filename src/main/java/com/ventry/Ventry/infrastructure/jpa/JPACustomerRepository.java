@@ -7,5 +7,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface JPACustomerRepository extends JpaRepository<CustomerEntity, Long> {
 
+    // JPA "Derived Query"
     CustomerEntity findByCustomerNumber (String customerNumber);
 }

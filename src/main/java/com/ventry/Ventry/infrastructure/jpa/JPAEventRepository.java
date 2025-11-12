@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
 
+    // JPA "Derived Query"
     EventEntity findByEventNumber (String eventNumber);
 
 }

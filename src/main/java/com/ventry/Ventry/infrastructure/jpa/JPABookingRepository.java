@@ -12,6 +12,7 @@ public interface JPABookingRepository extends JpaRepository<BookingEntity, Long>
     @Query("SELECT SUM(b.numberOfParticipants) FROM Booking b WHERE b.event.eventNumber = :eventNumber")
     int sumParticipantsByEventNumber(@Param("eventNumber") String eventNumber);
 
+    // JPA "Derived Query"
     BookingEntity findByBookingNumber(String bookingNumber);
 
 }
