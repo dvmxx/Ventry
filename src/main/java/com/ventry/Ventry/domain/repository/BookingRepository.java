@@ -1,6 +1,6 @@
 package com.ventry.Ventry.domain.repository;
 
-import com.ventry.Ventry.domain.model.Booking;
+import com.ventry.Ventry.domain.booking.Booking;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

@@ -1,7 +1,7 @@
 package com.ventry.Ventry.infrastructure.mapper;
 
 
-import com.ventry.Ventry.domain.model.Booking;
+import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

@@ -1,6 +1,6 @@
 package com.ventry.Ventry.infrastructure.adapter;
 
-import com.ventry.Ventry.domain.model.Booking;
+import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class BookingRepositoryAdapter implements BookingRepository {
+public class BookingRepositoryImplementation implements BookingRepository {
 
     @Autowired
     private JPABookingRepository jpaBookingRepository;

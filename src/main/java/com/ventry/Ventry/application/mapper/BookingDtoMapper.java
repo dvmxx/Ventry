@@ -2,7 +2,7 @@ package com.ventry.Ventry.application.mapper;
 
 
 import com.ventry.Ventry.domain.dto.BookingDTO;
-import com.ventry.Ventry.domain.model.Booking;
+import com.ventry.Ventry.domain.booking.Booking;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

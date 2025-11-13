@@ -2,7 +2,7 @@ package com.ventry.Ventry.application.service;
 
 import com.ventry.Ventry.application.mapper.EventDtoMapper;
 import com.ventry.Ventry.domain.dto.EventDTO;
-import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.domain.validation.EventValidationResult;
@@ -36,9 +36,16 @@ public class EventServiceImplementation implements EventService {
     EventDtoMapper eventDtoMapper;
 
     @Transactional
-    public void saveEvent(EventForm eventForm) {
+    public EventValidationResult saveEvent(EventForm eventForm) {
         eventRepository.save(eventForm.toEvent());
     }
+
+    @Override
+    public EventDTO getEmptyEventDTO() {
+
+        return eventDtoMapper.toDTO(new Event());
+    }
+
 
     @Override
     public EventValidationResult saveEvent(EventDTO dto) {
@@ -56,7 +63,8 @@ public class EventServiceImplementation implements EventService {
     }
 
     @Transactional
-    public EventDTO findEventbyNumber(String eventNumber){
+    @Override
+    public EventDTO findEventByEventNumber(String eventNumber){
         Event event = eventRepository.findByNumber(eventNumber);
         if (event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");

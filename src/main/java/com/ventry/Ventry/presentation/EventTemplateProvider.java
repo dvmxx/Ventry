@@ -2,12 +2,17 @@ package com.ventry.Ventry.presentation;
 
 import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.application.service.EventServiceImplementation;
+import com.ventry.Ventry.domain.dto.EventDTO;
+import com.ventry.Ventry.domain.validation.EventValidationResult;
 import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.Valid;
+import java.lang.Object;
 
+import org.springframework.orm.ObjectRetrievalFailureException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,22 +35,36 @@ public class EventTemplateProvider {
     }
 
     @GetMapping("/create")
-    public String createEvent(EventForm eventForm) {
+    public String createEvent(Model model) {
+
+        model.addAttribute("event", eventService.getEmptyEventDTO());
         return "event/event-form";
     }
 
     @PostMapping("/create")
-    public String saveEvent(@Valid EventForm eventForm, BindingResult bindingResult) {
-        if(bindingResult.hasErrors()) {
+    public String saveEvent(Model model) {
+
+        Object eventObjct= model.getAttribute("event");
+        EventDTO dto;
+        if(eventObjct instanceof EventDTO) {
+            dto = (EventDTO) eventObjct;
+
+            EventValidationResult validation = eventService.saveEvent(dto);
+            if(validation.isSuccess()) {
+                return "redirect:/event/list";
+            }
+
+            model.addAttribute("validation", validation);
             return "event/event-form";
         }
-        eventService.saveEvent(eventForm);
-        return "redirect:/event/list";
+        else {
+            throw new RuntimeException("Failed to retrieve EventDTO from model attribute 'event'");
+        }
     }
 
     @GetMapping("/{eventNumber}")
     public String eventDetails(@PathVariable("eventNumber") String eventNumber, Model model) {
-        model.addAttribute("event", eventService.findEventbyNumber(eventNumber));
+        model.addAttribute("event", eventService.f);
         model.addAttribute("eventDuration", eventService.calculateEventDuration(eventNumber));
         model.addAttribute("available", eventService.findAvailableEventPlaces(eventNumber));
         return "/event/event-detail-view";

@@ -1,13 +1,10 @@
-package com.ventry.Ventry.domain.model;
+package com.ventry.Ventry.domain.event;
 
-import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.domain.validation.EventValidationResult;
 
 import java.math.BigDecimal;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Optional;
 
 public class Event {
     private String eventNumber; //e.g. HIK-2025-3

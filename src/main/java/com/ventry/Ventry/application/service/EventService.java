@@ -8,9 +8,11 @@ import java.util.List;
 
 public interface EventService {
 
-    public EventValidationResult saveEvent(EventDTO);
+    public EventValidationResult saveEvent(EventDTO dto);
 
-    public EventDTO findEventbyId(Long eventId);
+    public EventDTO getEmptyEventDTO();
+
+    public EventDTO findEventByEventNumber(String eventNumber);
 
     public List<EventDTO> findAll();
 

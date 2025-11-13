@@ -1,4 +1,4 @@
-package com.ventry.Ventry.domain.model;
+package com.ventry.Ventry.domain.booking;
 
 public class Customer {
     private String customerNumber;

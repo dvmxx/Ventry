@@ -1,13 +1,12 @@
-package com.ventry.Ventry.domain.model;
+package com.ventry.Ventry.domain.booking;
 
-import com.ventry.Ventry.domain.model.Customer;
-import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.event.Event;
 
 import java.math.BigDecimal;
 
 public class Booking {
     private String bookingNumber;
-    private Event event;
+    private String eventNumber;
     private Customer customer;
     private Long bookingDate;
     private String paymentMethod;
@@ -17,10 +16,10 @@ public class Booking {
     private BigDecimal packagesPrice;
 
     // Constructors
-    public Booking(String bookingNumber, Event event, Customer customer, Long bookingDate, String paymentMethod,
+    public Booking(String bookingNumber, String eventNumber, Customer customer, Long bookingDate, String paymentMethod,
                    int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice, BigDecimal packagesPrice) {
         this.bookingNumber = bookingNumber;
-        this.event = event;
+        this.eventNumber = eventNumber;
         this.customer = customer;
         this.bookingDate = bookingDate;
         this.paymentMethod = paymentMethod;
@@ -39,8 +38,8 @@ public class Booking {
         return bookingNumber;
     }
 
-    public Event getEvent() {
-        return event;
+    public String getEventNumber() {
+        return eventNumber;
     }
 
     public Customer getCustomer() {

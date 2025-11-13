@@ -2,7 +2,7 @@ package com.ventry.Ventry.application.mapper;
 
 
 import com.ventry.Ventry.domain.dto.EventDTO;
-import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.event.Event;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

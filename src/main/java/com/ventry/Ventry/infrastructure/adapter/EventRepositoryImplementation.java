@@ -1,8 +1,6 @@
 package com.ventry.Ventry.infrastructure.adapter;
 
-import com.ventry.Ventry.domain.dto.EventDTO;
-import com.ventry.Ventry.domain.model.Event;
-import com.ventry.Ventry.infrastructure.entity.BookingEntity;
+import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
@@ -15,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class EventRepositoryAdapter implements EventRepository {
+public class EventRepositoryImplementation implements EventRepository {
 
     @Autowired
     private JPAEventRepository jpaEventRepository;
