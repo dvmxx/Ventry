@@ -1,6 +1,7 @@
 package com.ventry.Ventry.domain.model;
 
 import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.validation.EventValidationResult;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -49,6 +50,10 @@ public class Event {
         this.equipment = equipment;
         this.additionalPackage = additionalPackage;
         this.additionalPackagePrice = additionalPackagePrice;
+    }
+
+    public Event()  {
+        this.eventNumber = "";
     }
 
     // Getters
@@ -120,18 +125,20 @@ public class Event {
         return additionalPackagePrice;
     }
 
+    public boolean isEmpty() {
+        return eventNumber.isEmpty();
+    }
+
     // Business logic
-    public int getAvailableParticipants() {
-        return 1;
+    public EventValidationResult validate() {
+
+        EventValidationResult validation = new EventValidationResult();
+
+        if (eventNumber.length() < 3) {
+            validation.setSuccess(false);
+            validation.setEventNumber("Event Number must be more then 3 Characters");
+        }
+
+        return validation;
     }
-
-    public String getDuration() {
-        return Duration.between(startDate, endDate).toMinutes() + " minutes";   //#task-224
-    }
-
-    public static Optional<Event> findById(Long id) {
-
-        EventRepository.findById();
-    }
-
 }

@@ -30,6 +30,10 @@ public class Booking {
         this.packagesPrice = packagesPrice;
     }
 
+    public Booking(){
+        this.bookingNumber = "";
+    }
+
     // Getters
     public String getBookingNumber() {
         return bookingNumber;
@@ -68,4 +72,8 @@ public class Booking {
     }
 
     // Business logic
+
+    public boolean isEmpty() {
+        return bookingNumber.isEmpty();
+    }
 }

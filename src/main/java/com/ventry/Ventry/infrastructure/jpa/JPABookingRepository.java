@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface JPABookingRepository extends JpaRepository<BookingEntity, Long> {
 
@@ -13,6 +15,6 @@ public interface JPABookingRepository extends JpaRepository<BookingEntity, Long>
     int sumParticipantsByEventNumber(@Param("eventNumber") String eventNumber);
 
     // JPA "Derived Query"
-    BookingEntity findByBookingNumber(String bookingNumber);
+    Optional<BookingEntity> findByBookingNumber(String bookingNumber);
 
 }

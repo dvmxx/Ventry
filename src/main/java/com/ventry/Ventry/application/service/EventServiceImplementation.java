@@ -1,14 +1,19 @@
 package com.ventry.Ventry.application.service;
 
+import com.ventry.Ventry.application.mapper.EventDtoMapper;
+import com.ventry.Ventry.domain.dto.EventDTO;
+import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.validation.EventValidationResult;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
-import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
-import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
+
 import com.ventry.Ventry.presentation.form.EventForm;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,13 +24,16 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-public class EventServiceImpl implements EventService {
+public class EventServiceImplementation implements EventService {
 
     @Autowired
     private EventRepository eventRepository;
 
     @Autowired
-    JPABookingRepository bookingRepository;
+    BookingRepository bookingRepository;
+
+    @Autowired
+    EventDtoMapper eventDtoMapper;
 
     @Transactional
     public void saveEvent(EventForm eventForm) {
@@ -33,21 +41,38 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public void saveEvent() {
-        
+    public EventValidationResult saveEvent(EventDTO dto) {
+
+        Event event = eventDtoMapper.toDomainFromDTO(dto);
+        EventValidationResult validation = event.validate();
+
+        if(validation.isSuccess()) {
+            eventRepository.save(event);
+            return validation;
+        }
+        else {
+            return validation;
+        }
     }
 
     @Transactional
-    public EventEntity findEventbyId(Long eventId){
-        Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
-        if (eventOptional.isEmpty()) {
+    public EventDTO findEventbyNumber(String eventNumber){
+        Event event = eventRepository.findByNumber(eventNumber);
+        if (event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        return eventOptional.get();
+        return eventDtoMapper.toDTO(event);
     }
 
-    public List<EventEntity> findAll() {
-        return eventRepository.findAll();
+    public List<EventDTO> findAll() {
+        List<Event> eventList = eventRepository.findAll();
+        List<EventDTO> dtoList = new ArrayList<EventDTO>();
+
+        for (Event event : eventList) {
+            dtoList.add(eventDtoMapper.toDTO(event));
+        }
+
+        return dtoList;
     }
 
     @Transactional

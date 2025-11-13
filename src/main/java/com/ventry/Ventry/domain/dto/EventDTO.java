@@ -22,3 +22,5 @@ public record EventDTO(String eventNumber, //e.g. HIK-2025-3
                        String additionalPackage,
                        BigDecimal additionalPackagePrice) {
 }
+
+

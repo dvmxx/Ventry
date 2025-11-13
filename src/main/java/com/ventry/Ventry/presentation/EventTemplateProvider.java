@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.application.service.EventServiceImpl;
+import com.ventry.Ventry.application.service.EventService;
+import com.ventry.Ventry.application.service.EventServiceImplementation;
 import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.Valid;
 
@@ -16,15 +17,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/event")
 public class EventTemplateProvider {
 
-    private final EventServiceImpl eventServiceImpl;
+    private final EventService eventService;
 
-    public EventTemplateProvider(EventServiceImpl eventServiceImpl) {
-        this.eventServiceImpl = eventServiceImpl;
+    public EventTemplateProvider(EventServiceImplementation eventServiceImplementation) {
+        this.eventService = eventServiceImplementation;
     }
 
     @GetMapping("/list")
     public String listEvents(Model model) {
-        model.addAttribute("events", eventServiceImpl.findAll());
+        model.addAttribute("events", eventService.findAll());
         return "event/event-list";
     }
 
@@ -38,15 +39,15 @@ public class EventTemplateProvider {
         if(bindingResult.hasErrors()) {
             return "event/event-form";
         }
-        eventServiceImpl.saveEvent(eventForm);
+        eventService.saveEvent(eventForm);
         return "redirect:/event/list";
     }
 
-    @GetMapping("/{eventId}")
-    public String eventDetails(@PathVariable("eventId") Long eventId, Model model) {
-        model.addAttribute("event", eventServiceImpl.findEventbyId(eventId));
-        model.addAttribute("eventDuration", eventServiceImpl.calculateEventDuration(eventId));
-        model.addAttribute("available", eventServiceImpl.findAvailableEventPlaces(eventId));
+    @GetMapping("/{eventNumber}")
+    public String eventDetails(@PathVariable("eventNumber") String eventNumber, Model model) {
+        model.addAttribute("event", eventService.findEventbyNumber(eventNumber));
+        model.addAttribute("eventDuration", eventService.calculateEventDuration(eventNumber));
+        model.addAttribute("available", eventService.findAvailableEventPlaces(eventNumber));
         return "/event/event-detail-view";
     }
 }

@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class EventRepositoryAdapter implements EventRepository {
@@ -31,8 +32,15 @@ public class EventRepositoryAdapter implements EventRepository {
     @Override
     public Event findByNumber(String eventNumber) {
 
-        EventEntity entity = jpaEventRepository.findByEventNumber(eventNumber);
-        return eventEntityMapper.toDomain(entity);
+        Optional<EventEntity> entity = jpaEventRepository.findByEventNumber(eventNumber);
+
+        if (entity.isEmpty()) {
+            return new Event();
+        }
+        else {
+            return eventEntityMapper.toDomain(entity.get());
+
+        }
     }
 
     @Override

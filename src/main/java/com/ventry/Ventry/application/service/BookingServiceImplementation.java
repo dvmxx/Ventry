@@ -17,7 +17,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 @Service
-public class BookingServiceImpl {
+public class BookingServiceImplementation {
 
     @Autowired
     private JPABookingRepository bookingRepository;
@@ -29,7 +29,7 @@ public class BookingServiceImpl {
     private JPAEventRepository JPAEventRepository;
 
     @Autowired
-    private EventServiceImpl eventService;
+    private EventServiceImplementation eventService;
 
     @Transactional
     public BookingForm getEventSummery(BookingForm bookingForm, Long eventId) {

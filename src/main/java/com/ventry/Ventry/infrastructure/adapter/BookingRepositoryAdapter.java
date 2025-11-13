@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class BookingRepositoryAdapter implements BookingRepository {
 
@@ -25,8 +26,15 @@ public class BookingRepositoryAdapter implements BookingRepository {
     @Override
     public Booking findByNumber(String bookingNumber) {
 
-        BookingEntity entity = jpaBookingRepository.findByBookingNumber(bookingNumber);
-        return bookingEntityMapper.toDomain(entity);
+        Optional<BookingEntity> entity = jpaBookingRepository.findByBookingNumber(bookingNumber);
+
+        if (entity.isEmpty()) {
+            return new Booking();
+        }
+        else {
+            return bookingEntityMapper.toDomain(entity.get());
+
+        }
     }
 
     @Override
