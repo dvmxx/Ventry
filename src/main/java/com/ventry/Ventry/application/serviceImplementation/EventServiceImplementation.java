@@ -3,8 +3,8 @@ package com.ventry.Ventry.application.serviceImplementation;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
-import com.ventry.Ventry.presentation.form.EventForm;
 import com.ventry.Ventry.presentation.service.EventService;
+import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 import java.time.Duration;
 import java.time.LocalDateTime;

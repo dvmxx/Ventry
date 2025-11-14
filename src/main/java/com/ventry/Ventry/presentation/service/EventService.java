@@ -1,7 +1,7 @@
 package com.ventry.Ventry.presentation.service;
 
 import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 import java.util.List;
 

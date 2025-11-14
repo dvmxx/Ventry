@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation.form;
+package com.ventry.Ventry.presentation.ui.form;
 
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
@@ -10,7 +10,7 @@ import java.time.LocalTime;
 
 public class BookingForm {
 
-    //Display Information
+    // Display Information
     private Long eventId;
     private String eventName;
     private String eventLocation;
@@ -29,8 +29,6 @@ public class BookingForm {
     private String eventEquipment;
     private String eventAdditionalPackage;
     private BigDecimal eventAdditionalPackagePrice;
-
-
 
     @NotBlank(message = "Name is required")
     @Size(max = 100, message = "Name must be less than 100 characters")
@@ -67,7 +65,6 @@ public class BookingForm {
     @NotBlank(message = "Country is required")
     @Size(max = 100, message = "Country must be less than 100 characters")
     private String country;
-
 
     @Positive(message = "Number of participants is required")
     private int participants;

@@ -1,16 +1,11 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
-import com.ventry.Ventry.infrastructure.entity.BookingEntity;
-import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
-import com.ventry.Ventry.infrastructure.entity.EventEntity;
-import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
-import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
-import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
-import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
-import com.ventry.Ventry.presentation.form.BookingForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.ventry.Ventry.presentation.ui.form.BookingConfirmationForm;
+import com.ventry.Ventry.presentation.ui.form.BookingForm;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

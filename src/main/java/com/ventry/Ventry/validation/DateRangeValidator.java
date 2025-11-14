@@ -1,10 +1,11 @@
 package com.ventry.Ventry.validation;
 
-import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
+
+import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 public class DateRangeValidator implements ConstraintValidator<ValidDateRange, EventForm> {
 

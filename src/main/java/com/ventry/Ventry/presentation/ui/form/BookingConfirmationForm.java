@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation.form;
+package com.ventry.Ventry.presentation.ui.form;
 
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
@@ -9,7 +9,7 @@ import java.time.LocalTime;
 
 public class BookingConfirmationForm {
 
-    //Display Information
+    // Display Information
     private String firstName;
     private String lastName;
     private String email;
@@ -35,7 +35,6 @@ public class BookingConfirmationForm {
     private LocalTime eventStartTime;
     private String eventDuration;
     private String eventAdditionalPackage;
-
 
     public String getEventName() {
         return eventName;
