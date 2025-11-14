@@ -1,13 +1,19 @@
 package com.ventry.Ventry.application.service;
 
-import com.ventry.Ventry.infrastructure.entity.Event;
-import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
-import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
+import com.ventry.Ventry.application.mapper.EventDtoMapper;
 import com.ventry.Ventry.domain.dto.EventDTO;
+import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.repository.BookingRepository;
+import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.validation.EventValidationResult;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+
+import com.ventry.Ventry.presentation.form.EventForm;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,35 +24,63 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-public class EventServiceImpl implements EventService {
+public class EventServiceImplementation implements EventService {
 
     @Autowired
-    private JPAEventRepository JPAEventRepository;
+    private EventRepository eventRepository;
 
     @Autowired
-    JPABookingRepository bookingRepository;
+    BookingRepository bookingRepository;
+
+    @Autowired
+    EventDtoMapper eventDtoMapper;
 
     @Transactional
-    public void saveEvent(EventDTO eventDTO) {
-        JPAEventRepository.save(eventDTO.toEvent());
+    public EventValidationResult saveEvent(EventForm eventForm) {
+        eventRepository.save(eventForm.toEvent());
     }
 
     @Override
-    public void saveEvent() {
-        
+    public EventDTO getEmptyEventDTO() {
+
+        return eventDtoMapper.toDTO(new Event());
+    }
+
+
+    @Override
+    public EventValidationResult saveEvent(EventDTO dto) {
+
+        Event event = eventDtoMapper.toDomainFromDTO(dto);
+        EventValidationResult validation = event.validate();
+
+        if(validation.isSuccess()) {
+            eventRepository.save(event);
+            return validation;
+        }
+        else {
+            return validation;
+        }
     }
 
     @Transactional
-    public Event findEventbyId(Long eventId){
-        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
-        if (eventOptional.isEmpty()) {
+    @Override
+    public EventDTO findEventByEventNumber(String eventNumber){
+        Event event = eventRepository.findByNumber(eventNumber);
+        if (event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        return eventOptional.get();
+        return eventDtoMapper.toDTO(event);
     }
 
-    public List<Event> findAll() {
-        return JPAEventRepository.findAll();
+    public List<EventDTO> findAll() {
+        List<Event> eventList = eventRepository.findAll();
+        List<EventDTO> dtoList = new ArrayList<EventDTO>();
+
+        for (Event event : eventList) {
+            dtoList.add(eventDtoMapper.toDTO(event));
+        }
+
+        return dtoList;
     }
 
     @Transactional
@@ -55,15 +89,15 @@ public class EventServiceImpl implements EventService {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
         // Fetch the event data - check if event with the id is in the database
-        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
+        Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        Event event = eventOptional.get();
+        EventEntity eventEntity = eventOptional.get();
 
         // Parse sepperated dates and times into one variable for calculation
-        LocalDateTime startDateTime = LocalDateTime.of(event.getStartDate(), event.getStartTime());
-        LocalDateTime endDateTime = LocalDateTime.of(event.getEndDate(), event.getEndTime());
+        LocalDateTime startDateTime = LocalDateTime.of(eventEntity.getStartDate(), eventEntity.getStartTime());
+        LocalDateTime endDateTime = LocalDateTime.of(eventEntity.getEndDate(), eventEntity.getEndTime());
 
         // Calculate the duration using the java.time package
         Duration duration = Duration.between(startDateTime, endDateTime);
@@ -97,14 +131,14 @@ public class EventServiceImpl implements EventService {
 
     public int findAvailableEventPlaces(Long eventId) {
 
-        Optional<Event> eventOptional = JPAEventRepository.findById(eventId);
+        Optional<EventEntity> eventOptional = JPAEventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        Event event = eventOptional.get();
+        EventEntity eventEntity = eventOptional.get();
 
-        int takenPlaces = bookingRepository.sumParticipantsByEventId(event.getId());
-        return event.getMaxParticipants() - takenPlaces;
+        int takenPlaces = bookingRepository.sumParticipantsByEventId(eventEntity.getId());
+        return eventEntity.getMaxParticipants() - takenPlaces;
     }
 
 }

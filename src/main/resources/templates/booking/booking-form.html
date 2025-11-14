@@ -7,7 +7,7 @@
     <div class="wrapper">
         <!-- Header -->
         <div class="mb-8">
-            <a href="/event/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
+            <a href="/eventEntity/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
                 ← Back to Events
             </a>
             <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text leading-tight pb-1">
@@ -15,7 +15,7 @@
             </h1>
         </div>
 
-        <form th:object="${bookingDTO}" method="post">
+        <form th:object="${bookingForm}" method="post">
             <div class="grid grid-cols-2 gap-4 mb-8">
                 <!-- Customer Information Card -->
                 <div class="bg-gradient-to-br from-pink-50 to-purple-50 border-2 border-pink-200 rounded-2xl p-6 shadow-xl">
@@ -66,7 +66,7 @@
                 <div>
                     <!-- Event Details Card -->
                     <div class="row-span-5 bg-gradient-to-br from-pink-50 to-purple-50 border-2 border-pink-200 rounded-2xl p-6 shadow-xl mb-4">
-                        <div class="text-2xl font-bold text-pink-600 mb-4">About this event</div>
+                        <div class="text-2xl font-bold text-pink-600 mb-4">About this eventEntity</div>
                         <div class="flex py-2 items-center border-b border-pink-100" title="Category">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-pink-500">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
@@ -160,7 +160,7 @@
 
             <!-- Submit Buttons -->
             <div class="flex gap-4 justify-end">
-                <a href="/event/list" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                <a href="/eventEntity/list" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
                     Cancel
                 </a>
                 <button type="submit" class="px-8 py-3 bg-gradient-to-r from-pink-400 to-purple-400 text-white rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow">

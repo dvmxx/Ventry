@@ -1,16 +1,13 @@
-package com.ventry.Ventry.infrastructure.entity;
+package com.ventry.Ventry.domain.event;
 
-import jakarta.persistence.*;
+import com.ventry.Ventry.domain.validation.EventValidationResult;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-@Entity
 public class Event {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String eventNumber; //e.g. HIK-2025-3
     private String organizer;
     private String name;
     private String description;
@@ -28,12 +25,12 @@ public class Event {
     private String additionalPackage;
     private BigDecimal additionalPackagePrice;
 
-    public Event() {
-    };
-
-    public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
-                 String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-                 BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
+    // Constructors
+    public Event(String eventNumber, String organizer, String name, String description, int minParticipants,
+                 int maxParticipants, String location, LocalDate startDate, LocalDate endDate, LocalTime startTime,
+                 LocalTime endTime, BigDecimal price, String category, String requirement, String equipment,
+                 String additionalPackage, BigDecimal additionalPackagePrice) {
+        this.eventNumber = eventNumber;
         this.organizer = organizer;
         this.name = name;
         this.description = description;
@@ -49,11 +46,16 @@ public class Event {
         this.requirement = requirement;
         this.equipment = equipment;
         this.additionalPackage = additionalPackage;
-        this.additionalPackagePrice = new BigDecimal("0.0");
+        this.additionalPackagePrice = additionalPackagePrice;
     }
 
-    public Long getId() {
-        return id;
+    public Event()  {
+        this.eventNumber = "";
+    }
+
+    // Getters
+    public String getEventNumber() {
+        return eventNumber;
     }
 
     public String getOrganizer() {
@@ -119,4 +121,21 @@ public class Event {
     public BigDecimal getAdditionalPackagePrice() {
         return additionalPackagePrice;
     }
-};
+
+    public boolean isEmpty() {
+        return eventNumber.isEmpty();
+    }
+
+    // Business logic
+    public EventValidationResult validate() {
+
+        EventValidationResult validation = new EventValidationResult();
+
+        if (eventNumber.length() < 3) {
+            validation.setSuccess(false);
+            validation.setEventNumber("Event Number must be more then 3 Characters");
+        }
+
+        return validation;
+    }
+}
