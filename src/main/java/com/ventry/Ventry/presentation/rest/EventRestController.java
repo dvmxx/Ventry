@@ -1,4 +1,4 @@
-package com.ventry.Ventry.logic.rest;
+package com.ventry.Ventry.presentation.rest;
 
 import org.springframework.web.bind.annotation.*;
 
