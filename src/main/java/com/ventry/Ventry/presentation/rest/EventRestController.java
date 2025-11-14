@@ -12,14 +12,8 @@ import com.ventry.Ventry.domain.repository.EventRepository;
 @RequestMapping("/api/event")
 public class EventRestController {
 
-    private final EventRepository eventRepository;
-
-    public EventRestController(EventRepository eventRepository) {
-        this.eventRepository = eventRepository;
-    }
-
-    // @Autowired
-    // EventRepository eventRepository;
+    @Autowired
+    EventRepository eventRepository;
 
     @GetMapping("/getList")
     public List<Event> getEventList() {

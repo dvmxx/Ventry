@@ -1,11 +1,11 @@
 package com.ventry.Ventry.domain.event;
 
 import java.math.BigDecimal;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Event {
+    private Long id;
     private String eventNumber; // e.g. HIK-2025-3
     private String organizer;
     private String name;
@@ -24,15 +24,10 @@ public class Event {
     private String additionalPackage;
     private BigDecimal additionalPackagePrice;
 
-    public int getAvailableParticipants() {
-        return 1;
-    }
-
-    public String getDuration() {
-        return Duration.between(startDate, endDate).toMinutes() + " minutes"; // #task-224
-    }
-
     // Getters
+    public Long getId() {
+        return id;
+    }
 
     public String getEventNumber() {
         return eventNumber;
@@ -103,6 +98,9 @@ public class Event {
     }
 
     // Setters
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public void setEventNumber(String eventNumber) {
         this.eventNumber = eventNumber;
