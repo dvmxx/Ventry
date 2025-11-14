@@ -1,17 +1,20 @@
 package com.ventry.Ventry.presentation.service;
 
-import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.presentation.form.EventForm;
 
 import java.util.List;
 
 public interface EventService {
 
-    public void saveEvent();
+    public void saveEvent(EventForm eventForm);
 
-    public EventEntity findEventbyId(Long eventId);
+    public Event findEventbyId(Long eventId);
 
-    public List<EventEntity> findAll();
+    public List<Event> findAll();
 
-    public String calculateEventDuration(Long eventId);
+    public String getEventDuration(Long eventId);
+
+    public int findAvailableEventPlaces(Long eventId);
 
 }

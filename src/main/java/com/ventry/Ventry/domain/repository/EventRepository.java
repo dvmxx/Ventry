@@ -13,4 +13,6 @@ public interface EventRepository {
     public Event findEventById(Long eventId);
 
     public List<Event> listAllEvents();
+
+    public int getAvailableCapacityForEvent(Long eventD);
 }

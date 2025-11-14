@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
 import com.ventry.Ventry.infrastructure.mapper.EventEntityMapper;
 
@@ -19,6 +20,9 @@ public class EventRepositoryImplementation implements EventRepository {
 
     @Autowired
     EventEntityMapper eventEntityMapper;
+
+    @Autowired
+    JPABookingRepository jpaBookingRepository;
 
     @Override
     public Event saveEvent(Event event) {
@@ -50,5 +54,17 @@ public class EventRepositoryImplementation implements EventRepository {
 
         // eventList is empty if no events are found
         return eventList;
+    }
+
+    @Override
+    public int getAvailableCapacityForEvent(Long eventId) {
+        // Get booking count
+        int bookingCount = jpaBookingRepository.countByEventId(eventId);
+
+        // Get event
+        EventEntity entity = jpaEventRepository.findById(eventId).get();
+
+        // Return calculated capacity
+        return entity.getMaxParticipants() - bookingCount;
     }
 }

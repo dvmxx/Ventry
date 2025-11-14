@@ -1,6 +1,6 @@
 package com.ventry.Ventry.presentation.ui.template;
 
-import com.ventry.Ventry.application.service.BookingServiceImpl;
+import com.ventry.Ventry.application.serviceImplementation.BookingServiceImplementation;
 import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
 import com.ventry.Ventry.presentation.form.BookingForm;
 
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class BookingTemplateProvider {
 
     @Autowired
-    BookingServiceImpl bookingServiceImpl;
+    BookingServiceImplementation bookingServiceImpl;
 
     @GetMapping("/create/{id}")
     public String showBookigForm(@PathVariable Long id, BookingForm bookingForm) {

@@ -5,7 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.ventry.Ventry.application.service.EventServiceImpl;
+import com.ventry.Ventry.application.serviceImplementation.EventServiceImpl;
 
 @Controller
 @RequestMapping("/home")

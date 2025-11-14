@@ -8,7 +8,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface JPABookingRepository extends JpaRepository<BookingEntity, Long> {
+    int countByEventId(Long eventId);
 
-    @Query("SELECT COALESCE(SUM(b.numberOfParticipants), 0) FROM BookingEntity b WHERE b.event.id = :eventId")
-    int sumParticipantsByEventId(@Param("eventId") Long eventId);
+    // @Query("SELECT COALESCE(SUM(b.numberOfParticipants), 0) FROM BookingEntity b
+    // WHERE b.event.id = :eventId")
+    // int sumParticipantsByEventId(@Param("eventId") Long eventId);
 }

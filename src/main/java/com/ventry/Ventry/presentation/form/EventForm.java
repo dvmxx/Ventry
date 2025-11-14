@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation.form;
 
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.infrastructure.entity.EventCategoryEntity;
 import com.ventry.Ventry.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
@@ -170,15 +171,15 @@ public class EventForm {
 
     public String toString() {
         return "EventForm{name='" + name + "', location='" + location + "', description='" + description +
-               "', organizer='" + organizer + "', category='" + category + "', minParticipants=" + minParticipants +
-               ", maxParticipants=" + maxParticipants + ", startDate=" + startDate + ", endDate=" + endDate +
-               ", startTime=" + startTime + ", endTime=" + endTime + ", price=" + price +
-               ", requirement='" + requirement + "', equipment='" + equipment +
-               "', additionalPackage='" + additionalPackage + "'}";
+                "', organizer='" + organizer + "', category='" + category + "', minParticipants=" + minParticipants +
+                ", maxParticipants=" + maxParticipants + ", startDate=" + startDate + ", endDate=" + endDate +
+                ", startTime=" + startTime + ", endTime=" + endTime + ", price=" + price +
+                ", requirement='" + requirement + "', equipment='" + equipment +
+                "', additionalPackage='" + additionalPackage + "'}";
     }
 
-    public EventEntity toEvent() {
-        return new EventEntity(
+    public Event toEvent() {
+        return new Event(
                 this.organizer,
                 this.name,
                 this.description,
@@ -193,8 +194,7 @@ public class EventForm {
                 this.category,
                 this.requirement,
                 this.equipment,
-                this.additionalPackage
-        );
+                this.additionalPackage);
     }
 
     public EventCategoryEntity[] getEventCategories() {
