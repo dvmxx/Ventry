@@ -5,18 +5,18 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-public class Booking {
+public class BookingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne
     @JoinColumn(name = "event_id")
-    private Event event;
+    private EventEntity event;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
-    private Customer customer;
+    private CustomerEntity customer;
 
     private Long bookingDate;
     private String paymentMethod;
@@ -26,11 +26,13 @@ public class Booking {
     private BigDecimal participantsPrice;
     private BigDecimal packagesPrice;
 
-    public Booking() {
+    public BookingEntity() {
 
     }
 
-    public Booking(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice, BigDecimal packagesPrice, String paymentMethod, Long bookingDate, Customer customer, Event event) {
+    public BookingEntity(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice,
+            BigDecimal packagesPrice, String paymentMethod, Long bookingDate, CustomerEntity customer,
+            EventEntity event) {
         this.numberOfParticipants = numberOfParticipants;
         this.numberOfPackages = numberOfPackages;
         this.participantsPrice = participantsPrice;
@@ -45,11 +47,11 @@ public class Booking {
         return id;
     }
 
-    public Event getEvent() {
+    public EventEntity getEvent() {
         return event;
     }
 
-    public Customer getCustomer() {
+    public CustomerEntity getCustomer() {
         return customer;
     }
 
@@ -77,4 +79,3 @@ public class Booking {
         return packagesPrice;
     }
 }
-

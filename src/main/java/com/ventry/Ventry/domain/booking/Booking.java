@@ -1,7 +1,7 @@
-package com.ventry.Ventry.domain.model;
+package com.ventry.Ventry.domain.booking;
 
-import com.ventry.Ventry.domain.model.Customer;
-import com.ventry.Ventry.domain.model.Event;
+import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.event.Event;
 
 import java.math.BigDecimal;
 

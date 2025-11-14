@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Customer {
+public class CustomerEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,12 +21,12 @@ public class Customer {
     private String country;
     private Long userId;
 
-    public Customer() {
+    public CustomerEntity() {
 
     }
 
-    public Customer(String firstName, String lastName, String email, String phone, String address,
-                    String city, String state, String zip, String country, Long userId) {
+    public CustomerEntity(String firstName, String lastName, String email, String phone, String address,
+            String city, String state, String zip, String country, Long userId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -39,8 +39,8 @@ public class Customer {
         this.userId = userId;
     }
 
-    public Customer(String firstName, String lastName, String email, String phone, String address,
-                    String city, String state, String zip, String country) {
+    public CustomerEntity(String firstName, String lastName, String email, String phone, String address,
+            String city, String state, String zip, String country) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

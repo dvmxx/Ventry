@@ -1,11 +1,11 @@
-package com.ventry.Ventry.logic.service;
+package com.ventry.Ventry.application.service;
 
-import com.ventry.Ventry.infrastructure.entity.Booking;
-import com.ventry.Ventry.infrastructure.entity.Customer;
-import com.ventry.Ventry.infrastructure.entity.Event;
-import com.ventry.Ventry.infrastructure.BookingRepository;
-import com.ventry.Ventry.infrastructure.CustomerRepository;
-import com.ventry.Ventry.infrastructure.EventRepository;
+import com.ventry.Ventry.infrastructure.entity.BookingEntity;
+import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.infrastructure.jpa.BookingRepository;
+import com.ventry.Ventry.infrastructure.jpa.CustomerRepository;
+import com.ventry.Ventry.infrastructure.jpa.EventRepository;
 import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
 import com.ventry.Ventry.presentation.form.BookingForm;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,8 +34,8 @@ public class BookingServiceImpl {
     @Transactional
     public BookingForm getEventSummery(BookingForm bookingForm, Long eventId) {
 
-        Optional<Event> test = eventRepository.findById(eventId);
-        Event event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
+        Optional<EventEntity> test = eventRepository.findById(eventId);
+        EventEntity event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
 
         bookingForm.setEventId(event.getId());
         bookingForm.setEventName(event.getName());
@@ -62,20 +62,19 @@ public class BookingServiceImpl {
         bookingForm.setPackagePrice(new BigDecimal("0.0"));
         bookingForm.setParticipantPrice(event.getPrice());
 
-
         return bookingForm;
     }
 
     @Transactional
     public Long saveBooking(BookingForm bookingForm, Long eventId) {
 
+        CustomerEntity customer = new CustomerEntity(bookingForm.getFirstName(), bookingForm.getLastName(),
+                bookingForm.getEmail(),
+                bookingForm.getPhone(), bookingForm.getAddress(), bookingForm.getCity(),
+                bookingForm.getState(), bookingForm.getZip(), bookingForm.getCountry());
 
-        Customer customer = new Customer(bookingForm.getFirstName(), bookingForm.getLastName(), bookingForm.getEmail(),
-                                         bookingForm.getPhone(), bookingForm.getAddress(), bookingForm.getCity(),
-                                         bookingForm.getState(), bookingForm.getZip(), bookingForm.getCountry());
-
-        Optional<Event> test = eventRepository.findById(eventId);
-        Event event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
+        Optional<EventEntity> test = eventRepository.findById(eventId);
+        EventEntity event = test.orElseThrow(() -> new RuntimeException("Event not found!"));
 
         int bookedParticipants = bookingRepository.sumParticipantsByEventId(event.getId());
 
@@ -83,16 +82,16 @@ public class BookingServiceImpl {
             throw new RuntimeException("Not enough free places...");
         }
 
-        Booking booking = new Booking(bookingForm.getParticipants(), bookingForm.getAdditionalPackageAmount(),
-                                      event.getPrice().multiply(new BigDecimal(bookingForm.getParticipants())),
-                                      event.getAdditionalPackagePrice().multiply(new BigDecimal(bookingForm.getAdditionalPackageAmount())),
-                        "Visa", LocalDate.now().toEpochDay(), customer, event);
+        BookingEntity booking = new BookingEntity(bookingForm.getParticipants(),
+                bookingForm.getAdditionalPackageAmount(),
+                event.getPrice().multiply(new BigDecimal(bookingForm.getParticipants())),
+                event.getAdditionalPackagePrice().multiply(new BigDecimal(bookingForm.getAdditionalPackageAmount())),
+                "Visa", LocalDate.now().toEpochDay(), customer, event);
 
         customerRepository.save(customer);
         bookingRepository.save(booking);
 
         System.out.println("Booking ID: " + booking.getId());
-
 
         return booking.getId();
     }
@@ -100,8 +99,8 @@ public class BookingServiceImpl {
     @Transactional
     public BookingConfirmationForm getBookingSummery(Long bookingId) {
 
-        Optional<Booking> testBooking = bookingRepository.findById(bookingId);
-        Booking booking = testBooking.orElseThrow(() -> new RuntimeException("Booking not found!"));
+        Optional<BookingEntity> testBooking = bookingRepository.findById(bookingId);
+        BookingEntity booking = testBooking.orElseThrow(() -> new RuntimeException("Booking not found!"));
 
         BookingConfirmationForm bookingConfirmationForm = new BookingConfirmationForm();
 
@@ -134,4 +133,3 @@ public class BookingServiceImpl {
         return bookingConfirmationForm;
     }
 }
-

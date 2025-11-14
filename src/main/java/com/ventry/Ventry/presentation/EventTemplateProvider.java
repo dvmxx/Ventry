@@ -1,6 +1,6 @@
 package com.ventry.Ventry.presentation;
 
-import com.ventry.Ventry.logic.service.EventServiceImpl;
+import com.ventry.Ventry.application.service.EventServiceImpl;
 import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.Valid;
 
@@ -35,7 +35,7 @@ public class EventTemplateProvider {
 
     @PostMapping("/create")
     public String saveEvent(@Valid EventForm eventForm, BindingResult bindingResult) {
-        if(bindingResult.hasErrors()) {
+        if (bindingResult.hasErrors()) {
             return "event/event-form";
         }
         eventServiceImpl.saveEvent(eventForm);

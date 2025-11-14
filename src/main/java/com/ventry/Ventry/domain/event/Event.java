@@ -1,5 +1,4 @@
-package com.ventry.Ventry.domain.model;
-
+package com.ventry.Ventry.domain.event;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -7,7 +6,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Event {
-    private String eventNumber; //e.g. HIK-2025-3
+    private String eventNumber; // e.g. HIK-2025-3
     private String organizer;
     private String name;
     private String description;
@@ -30,6 +29,6 @@ public class Event {
     }
 
     public String getDuration() {
-        return Duration.between(startDate, endDate).toMinutes() + " minutes";   //#task-224
+        return Duration.between(startDate, endDate).toMinutes() + " minutes"; // #task-224
     }
 }

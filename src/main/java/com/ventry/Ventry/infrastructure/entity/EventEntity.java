@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
-public class Event {
+public class EventEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,12 +28,12 @@ public class Event {
     private String additionalPackage;
     private BigDecimal additionalPackagePrice;
 
-    public Event() {
+    public EventEntity() {
     };
 
-    public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
-                 String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-                 BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
+    public EventEntity(String organizer, String name, String description, int minParticipants, int maxParticipants,
+            String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
+            BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
         this.organizer = organizer;
         this.name = name;
         this.description = description;

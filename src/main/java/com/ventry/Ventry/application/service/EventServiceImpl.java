@@ -1,8 +1,8 @@
-package com.ventry.Ventry.logic.service;
+package com.ventry.Ventry.application.service;
 
-import com.ventry.Ventry.infrastructure.entity.Event;
-import com.ventry.Ventry.infrastructure.BookingRepository;
-import com.ventry.Ventry.infrastructure.EventRepository;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.infrastructure.jpa.BookingRepository;
+import com.ventry.Ventry.infrastructure.jpa.EventRepository;
 import com.ventry.Ventry.presentation.form.EventForm;
 
 import java.time.Duration;
@@ -37,15 +37,15 @@ public class EventServiceImpl implements EventService {
     }
 
     @Transactional
-    public Event findEventbyId(Long eventId){
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+    public EventEntity findEventbyId(Long eventId){
+        Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
         return eventOptional.get();
     }
 
-    public List<Event> findAll() {
+    public List<EventEntity> findAll() {
         return eventRepository.findAll();
     }
 
@@ -55,11 +55,11 @@ public class EventServiceImpl implements EventService {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
         // Fetch the event data - check if event with the id is in the database
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        Event event = eventOptional.get();
+        EventEntity event = eventOptional.get();
 
         // Parse sepperated dates and times into one variable for calculation
         LocalDateTime startDateTime = LocalDateTime.of(event.getStartDate(), event.getStartTime());
@@ -97,11 +97,11 @@ public class EventServiceImpl implements EventService {
 
     public int findAvailableEventPlaces(Long eventId) {
 
-        Optional<Event> eventOptional = eventRepository.findById(eventId);
+        Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
-        Event event = eventOptional.get();
+        EventEntity event = eventOptional.get();
 
         int takenPlaces = bookingRepository.sumParticipantsByEventId(event.getId());
         return event.getMaxParticipants() - takenPlaces;

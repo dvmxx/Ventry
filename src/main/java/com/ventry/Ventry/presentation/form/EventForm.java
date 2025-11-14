@@ -1,7 +1,7 @@
 package com.ventry.Ventry.presentation.form;
 
-import com.ventry.Ventry.infrastructure.entity.Event;
-import com.ventry.Ventry.infrastructure.entity.EventCategory;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.infrastructure.entity.EventCategoryEntity;
 import com.ventry.Ventry.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -177,8 +177,8 @@ public class EventForm {
                "', additionalPackage='" + additionalPackage + "'}";
     }
 
-    public Event toEvent() {
-        return new Event(
+    public EventEntity toEvent() {
+        return new EventEntity(
                 this.organizer,
                 this.name,
                 this.description,
@@ -197,7 +197,7 @@ public class EventForm {
         );
     }
 
-    public EventCategory[] getEventCategories() {
-        return EventCategory.values();
+    public EventCategoryEntity[] getEventCategories() {
+        return EventCategoryEntity.values();
     }
 }
