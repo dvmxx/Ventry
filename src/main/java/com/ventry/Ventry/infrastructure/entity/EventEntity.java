@@ -11,6 +11,7 @@ public class EventEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String eventNumber;
     private String organizer;
     private String name;
     private String description;

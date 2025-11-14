@@ -52,6 +52,8 @@ public class CustomerEntity {
         this.country = country;
     }
 
+    // Getters
+
     public Long getId() {
         return id;
     }
@@ -94,5 +96,50 @@ public class CustomerEntity {
 
     public Long getUserId() {
         return userId;
+    }
+
+    // Setters
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public void setZip(String zip) {
+        this.zip = zip;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

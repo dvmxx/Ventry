@@ -3,6 +3,7 @@ package com.ventry.Ventry.infrastructure.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 public class BookingEntity {
@@ -10,15 +11,13 @@ public class BookingEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "event_id")
-    private EventEntity event;
+    private Long eventId;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private CustomerEntity customer;
 
-    private Long bookingDate;
+    private LocalDateTime bookingDate;
     private String paymentMethod;
     private int numberOfParticipants;
     private int numberOfPackages;
@@ -31,8 +30,8 @@ public class BookingEntity {
     }
 
     public BookingEntity(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice,
-            BigDecimal packagesPrice, String paymentMethod, Long bookingDate, CustomerEntity customer,
-            EventEntity event) {
+            BigDecimal packagesPrice, String paymentMethod, LocalDateTime bookingDate, CustomerEntity customer,
+            Long eventId) {
         this.numberOfParticipants = numberOfParticipants;
         this.numberOfPackages = numberOfPackages;
         this.participantsPrice = participantsPrice;
@@ -40,22 +39,24 @@ public class BookingEntity {
         this.paymentMethod = paymentMethod;
         this.bookingDate = bookingDate;
         this.customer = customer;
-        this.event = event;
+        this.eventId = eventId;
     }
+
+    // Getters
 
     public Long getId() {
         return id;
     }
 
-    public EventEntity getEvent() {
-        return event;
+    public Long getEvent() {
+        return eventId;
     }
 
     public CustomerEntity getCustomer() {
         return customer;
     }
 
-    public Long getBookingDate() {
+    public LocalDateTime getBookingDate() {
         return bookingDate;
     }
 
@@ -77,5 +78,43 @@ public class BookingEntity {
 
     public BigDecimal getPackagesPrice() {
         return packagesPrice;
+    }
+
+    // Setters
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setEventId(Long eventId) {
+        this.eventId = eventId;
+    }
+
+    public void setCustomer(CustomerEntity customer) {
+        this.customer = customer;
+    }
+
+    public void setBookingDate(LocalDateTime bookingDate) {
+        this.bookingDate = bookingDate;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public void setNumberOfParticipants(int numberOfParticipants) {
+        this.numberOfParticipants = numberOfParticipants;
+    }
+
+    public void setNumberOfPackages(int numberOfPackages) {
+        this.numberOfPackages = numberOfPackages;
+    }
+
+    public void setParticipantsPrice(BigDecimal participantsPrice) {
+        this.participantsPrice = participantsPrice;
+    }
+
+    public void setPackagesPrice(BigDecimal packagesPrice) {
+        this.packagesPrice = packagesPrice;
     }
 }
