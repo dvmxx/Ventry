@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation;
+package com.ventry.Ventry.presentation.ui.template;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

@@ -4,6 +4,7 @@ import com.ventry.Ventry.infrastructure.entity.EventEntity;
 import com.ventry.Ventry.infrastructure.jpa.BookingRepository;
 import com.ventry.Ventry.infrastructure.jpa.EventRepository;
 import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.presentation.service.EventService;
 
 import java.time.Duration;
 import java.time.LocalDateTime;

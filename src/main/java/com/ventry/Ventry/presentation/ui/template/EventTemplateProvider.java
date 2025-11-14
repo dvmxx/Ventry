@@ -1,4 +1,4 @@
-package com.ventry.Ventry.presentation;
+package com.ventry.Ventry.presentation.ui.template;
 
 import com.ventry.Ventry.application.service.EventServiceImpl;
 import com.ventry.Ventry.presentation.form.EventForm;
