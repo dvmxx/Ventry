@@ -1,9 +1,11 @@
 package com.ventry.Ventry.presentation.ui.template;
 
-import com.ventry.Ventry.application.serviceImplementation.EventServiceImpl;
 import com.ventry.Ventry.presentation.form.EventForm;
+import com.ventry.Ventry.presentation.service.EventService;
+
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,15 +18,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/event")
 public class EventTemplateProvider {
 
-    private final EventServiceImpl eventServiceImpl;
-
-    public EventTemplateProvider(EventServiceImpl eventServiceImpl) {
-        this.eventServiceImpl = eventServiceImpl;
-    }
+    @Autowired
+    EventService eventService;
 
     @GetMapping("/list")
     public String listEvents(Model model) {
-        model.addAttribute("events", eventServiceImpl.findAll());
+        model.addAttribute("events", eventService.findAll());
         return "event/event-list";
     }
 
@@ -38,15 +37,15 @@ public class EventTemplateProvider {
         if (bindingResult.hasErrors()) {
             return "event/event-form";
         }
-        eventServiceImpl.saveEvent(eventForm);
+        eventService.saveEvent(eventForm);
         return "redirect:/event/list";
     }
 
     @GetMapping("/{eventId}")
     public String eventDetails(@PathVariable("eventId") Long eventId, Model model) {
-        model.addAttribute("event", eventServiceImpl.findEventbyId(eventId));
-        model.addAttribute("eventDuration", eventServiceImpl.calculateEventDuration(eventId));
-        model.addAttribute("available", eventServiceImpl.findAvailableEventPlaces(eventId));
+        model.addAttribute("event", eventService.findEventbyId(eventId));
+        model.addAttribute("eventDuration", eventService.getEventDuration(eventId));
+        model.addAttribute("available", eventService.findAvailableEventPlaces(eventId));
         return "/event/event-detail-view";
     }
 }
