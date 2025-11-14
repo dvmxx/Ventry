@@ -1,6 +1,5 @@
 package com.ventry.Ventry.domain.booking;
 
-import com.ventry.Ventry.domain.booking.Customer;
 import com.ventry.Ventry.domain.event.Event;
 
 import java.math.BigDecimal;

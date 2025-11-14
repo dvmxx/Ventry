@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
 
 @Repository
-public interface EventRepository extends JpaRepository<EventEntity, Long> {
+public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
 
 }

@@ -1,8 +1,8 @@
 package com.ventry.Ventry.application.service;
 
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
-import com.ventry.Ventry.infrastructure.jpa.BookingRepository;
-import com.ventry.Ventry.infrastructure.jpa.EventRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
 import com.ventry.Ventry.presentation.form.EventForm;
 import com.ventry.Ventry.presentation.service.EventService;
 
@@ -22,10 +22,10 @@ import org.springframework.web.server.ResponseStatusException;
 public class EventServiceImpl implements EventService {
 
     @Autowired
-    private EventRepository eventRepository;
+    private JPAEventRepository eventRepository;
 
     @Autowired
-    BookingRepository bookingRepository;
+    JPABookingRepository bookingRepository;
 
     @Transactional
     public void saveEvent(EventForm eventForm) {
@@ -34,11 +34,11 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public void saveEvent() {
-        
+
     }
 
     @Transactional
-    public EventEntity findEventbyId(Long eventId){
+    public EventEntity findEventbyId(Long eventId) {
         Optional<EventEntity> eventOptional = eventRepository.findById(eventId);
         if (eventOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
@@ -51,7 +51,7 @@ public class EventServiceImpl implements EventService {
     }
 
     @Transactional
-    public String calculateEventDuration(Long eventId){
+    public String calculateEventDuration(Long eventId) {
         // Formatter for the calculation
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
@@ -85,11 +85,13 @@ public class EventServiceImpl implements EventService {
             result.append(days).append(days == 1 ? " day" : " days");
         }
         if (hours > 0) {
-            if (result.length() > 0) result.append(", ");
+            if (result.length() > 0)
+                result.append(", ");
             result.append(hours).append(hours == 1 ? " hour" : " hours");
         }
         if (minutes > 0) {
-            if (result.length() > 0) result.append(", ");
+            if (result.length() > 0)
+                result.append(", ");
             result.append(minutes).append(minutes == 1 ? " minute" : " minutes");
         }
 
@@ -107,5 +109,4 @@ public class EventServiceImpl implements EventService {
         int takenPlaces = bookingRepository.sumParticipantsByEventId(event.getId());
         return event.getMaxParticipants() - takenPlaces;
     }
-
 }

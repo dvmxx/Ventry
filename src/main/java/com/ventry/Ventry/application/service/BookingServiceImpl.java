@@ -3,9 +3,9 @@ package com.ventry.Ventry.application.service;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
-import com.ventry.Ventry.infrastructure.jpa.BookingRepository;
-import com.ventry.Ventry.infrastructure.jpa.CustomerRepository;
-import com.ventry.Ventry.infrastructure.jpa.EventRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
 import com.ventry.Ventry.presentation.form.BookingConfirmationForm;
 import com.ventry.Ventry.presentation.form.BookingForm;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,13 +20,13 @@ import java.util.Optional;
 public class BookingServiceImpl {
 
     @Autowired
-    private BookingRepository bookingRepository;
+    private JPABookingRepository bookingRepository;
 
     @Autowired
-    private CustomerRepository customerRepository;
+    private JPACustomerRepository customerRepository;
 
     @Autowired
-    private EventRepository eventRepository;
+    private JPAEventRepository eventRepository;
 
     @Autowired
     private EventServiceImpl eventService;

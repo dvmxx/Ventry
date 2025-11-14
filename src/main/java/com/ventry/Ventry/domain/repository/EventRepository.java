@@ -1,5 +1,13 @@
 package com.ventry.Ventry.domain.repository;
 
-public interface EventRepository {
+import java.util.List;
 
+import com.ventry.Ventry.domain.event.Event;
+
+public interface EventRepository {
+    public Event saveEvent(Event event);
+
+    public Event findEventById(Long eventId);
+
+    public List<Event> listAllEvents();
 }
