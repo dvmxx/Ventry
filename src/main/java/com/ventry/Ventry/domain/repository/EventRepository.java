@@ -2,8 +2,11 @@ package com.ventry.Ventry.domain.repository;
 
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import com.ventry.Ventry.domain.event.Event;
 
+@Repository
 public interface EventRepository {
     public Event saveEvent(Event event);
 

@@ -2,31 +2,53 @@ package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
 import java.util.*;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.infrastructure.entity.EventEntity;
+import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
+import com.ventry.Ventry.infrastructure.mapper.EventEntityMapper;
 
+@Repository
 public class EventRepositoryImplementation implements EventRepository {
+
+    @Autowired
+    JPAEventRepository jpaEventRepository;
+
+    @Autowired
+    EventEntityMapper eventEntityMapper;
 
     @Override
     public Event saveEvent(Event event) {
-        // Save event
-        // Add mapping
-
-        return event;
+        // Save mapped event with the jpa repository
+        EventEntity entity = jpaEventRepository.save(eventEntityMapper.toEntity(event));
+        // return the newly created entity as a domain object
+        return eventEntityMapper.toDomain(entity);
     }
 
     @Override
     public Event findEventById(Long eventId) {
-        // Add mapping to domain class
+        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId);
+
+        // Checking if event is present
+        if (entityOptional.isPresent()) {
+            return eventEntityMapper.toDomain(entityOptional.get());
+        }
+
+        // Returns an empty object if the event does not exist
         return new Event();
     }
 
     @Override
     public List<Event> listAllEvents() {
+        List<EventEntity> entityList = jpaEventRepository.findAll();
 
-        // Add mapping for events
-        List<Event> eventList = new ArrayList<Event>();
-        eventList.add(new Event());
+        // List mapping method from mapper to map all events
+        List<Event> eventList = eventEntityMapper.toDomainList(entityList);
+
+        // eventList is empty if no events are found
         return eventList;
     }
 }

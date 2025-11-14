@@ -52,6 +52,8 @@ public class EventEntity {
         this.additionalPackagePrice = new BigDecimal("0.0");
     }
 
+    // Getters
+
     public Long getId() {
         return id;
     }
@@ -118,5 +120,75 @@ public class EventEntity {
 
     public BigDecimal getAdditionalPackagePrice() {
         return additionalPackagePrice;
+    }
+
+    // Setters
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setOrganizer(String organizer) {
+        this.organizer = organizer;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setMinParticipants(int minParticipants) {
+        this.minParticipants = minParticipants;
+    }
+
+    public void setMaxParticipants(int maxParticipants) {
+        this.maxParticipants = maxParticipants;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public void setStartTime(LocalTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public void setEndTime(LocalTime endTime) {
+        this.endTime = endTime;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setRequirement(String requirement) {
+        this.requirement = requirement;
+    }
+
+    public void setEquipment(String equipment) {
+        this.equipment = equipment;
+    }
+
+    public void setAdditionalPackage(String additionalPackage) {
+        this.additionalPackage = additionalPackage;
+    }
+
+    public void setAdditionalPackagePrice(BigDecimal additionalPackagePrice) {
+        this.additionalPackagePrice = additionalPackagePrice;
     }
 };
