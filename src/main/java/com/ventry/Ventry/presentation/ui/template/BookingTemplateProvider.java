@@ -21,7 +21,7 @@ public class BookingTemplateProvider {
     @GetMapping("/create/{id}")
     public String showBookigForm(@PathVariable Long id, BookingForm bookingForm) {
 
-        bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
+        bookingForm = bookingServiceImpl.getEventSummary(bookingForm, id);
         return "booking/booking-form";
     }
 
@@ -30,7 +30,7 @@ public class BookingTemplateProvider {
             Model model) {
 
         if (bindingResult.hasErrors()) {
-            bookingForm = bookingServiceImpl.getEventSummery(bookingForm, id);
+            bookingForm = bookingServiceImpl.getEventSummary(bookingForm, id);
             return "booking/booking-form";
         }
 

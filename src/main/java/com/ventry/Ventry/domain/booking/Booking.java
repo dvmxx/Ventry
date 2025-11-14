@@ -20,9 +20,8 @@ public class Booking {
     public Booking() {
     }
 
-    public Booking(Long id, Long eventId, Customer customer, LocalDateTime bookingDate, String paymentMethod,
+    public Booking(Long eventId, Customer customer, LocalDateTime bookingDate, String paymentMethod,
             int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice, BigDecimal packagesPrice) {
-        this.id = id;
         this.eventId = eventId;
         this.customer = customer;
         this.bookingDate = bookingDate;
@@ -33,13 +32,17 @@ public class Booking {
         this.packagesPrice = packagesPrice;
     }
 
+    public boolean isEmpty() {
+        return customer.getFirstName().isEmpty();
+    }
+
     // Getters
 
     public Long getId() {
         return id;
     }
 
-    public Long getEvent() {
+    public Long getEventId() {
         return eventId;
     }
 
@@ -77,7 +80,7 @@ public class Booking {
         this.id = id;
     }
 
-    public void setEvent(Long eventId) {
+    public void setEventId(Long eventId) {
         this.eventId = eventId;
     }
 

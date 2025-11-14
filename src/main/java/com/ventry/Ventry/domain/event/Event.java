@@ -231,4 +231,8 @@ public class Event {
 
         return result.toString();
     }
+
+    public boolean isEmpty() {
+        return name.isEmpty();
+    }
 }
