@@ -1,6 +1,6 @@
 package com.ventry.Ventry.presentation.ui.template;
 
-import com.ventry.Ventry.presentation.service.EventService;
+import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 import jakarta.validation.Valid;
