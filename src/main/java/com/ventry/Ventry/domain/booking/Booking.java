@@ -76,7 +76,7 @@ public class Booking {
 
     // Setters
 
-    public void setBookingNumber(Long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

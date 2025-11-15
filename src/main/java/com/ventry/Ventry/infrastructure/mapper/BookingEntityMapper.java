@@ -13,6 +13,5 @@ public interface BookingEntityMapper {
     // @Mapping(source = "eventId", target = "eventId")
     BookingEntity toEntity(Booking domain);
 
-    @Mapping(source = "id", target = "bookingNumber")
     Booking toDomain(BookingEntity entity);
 }

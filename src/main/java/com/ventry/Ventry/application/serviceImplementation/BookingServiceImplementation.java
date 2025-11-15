@@ -86,8 +86,8 @@ public class BookingServiceImplementation {
         }
 
         // Check if event capacity is enough
-        int eventBookingCount = eventRepository.getAvailableCapacityForEvent(eventId);
-        if (eventBookingCount + bookingForm.getParticipants() > event.getMaxParticipants()) {
+        int eventCurrentCapacity = eventRepository.getAvailableCapacityForEvent(eventId);
+        if (eventCurrentCapacity - bookingForm.getParticipants() < 0) {
             throw new RuntimeException("The event does not have enough capacity!");
         }
 
@@ -113,6 +113,14 @@ public class BookingServiceImplementation {
         if (booking.isEmpty()) {
             throw new RuntimeException("Booking not found!");
         }
+
+        System.out.println("-----------------");
+        System.out.println("-----------------");
+        System.out.println("-----------------");
+        System.out.println("-----------------");
+        System.out.println("-----------------");
+        System.out.println("-----------------");
+        System.out.println("Booking Event Id:" + booking.getEventId());
 
         // Get event for booking
         Event event = eventRepository.findEventById(booking.getEventId());

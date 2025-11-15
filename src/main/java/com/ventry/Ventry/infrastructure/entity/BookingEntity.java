@@ -48,7 +48,7 @@ public class BookingEntity {
         return id;
     }
 
-    public Long getEvent() {
+    public Long getEventId() {
         return eventId;
     }
 
