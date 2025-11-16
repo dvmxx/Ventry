@@ -2,8 +2,6 @@ package com.ventry.Ventry.application.service;
 
 import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
-import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 import java.util.List;
 
