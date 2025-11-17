@@ -1,10 +1,11 @@
 package com.ventry.Ventry.validation;
 
-import com.ventry.Ventry.presentation.form.EventForm;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
+
+import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 public class DateRangeValidator implements ConstraintValidator<ValidDateRange, EventForm> {
 
@@ -21,7 +22,8 @@ public class DateRangeValidator implements ConstraintValidator<ValidDateRange, E
         LocalDate startDate = eventForm.getStartDate();
         LocalDate endDate = eventForm.getEndDate();
 
-        // If either date is null, skip this validation (other validators will handle required fields)
+        // If either date is null, skip this validation (other validators will handle
+        // required fields)
         if (startDate == null || endDate == null) {
             return true;
         }
