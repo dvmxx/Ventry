@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 import com.ventry.Ventry.domain.event.Event;
@@ -47,7 +48,7 @@ public class EventRepositoryImplementation implements EventRepository {
     }
 
     public List<Event> findEventByStartDate(LocalDate startDate) {
-        List<EventEntity> entityList = jpaEventRepository.findEventByStartDate(startDate);
+        List<EventEntity> entityList = jpaEventRepository.findEventByStartDate(startDate, Sort.by("startTime").ascending());
 
         // List mapping method from mapper to map all events
         List<Event> eventList = eventEntityMapper.toDomainList(entityList);
