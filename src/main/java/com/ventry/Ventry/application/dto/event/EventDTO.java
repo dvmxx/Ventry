@@ -20,5 +20,9 @@ public record EventDTO(
         int minParticipants,
         int maxParticipants,
         int availablePlaces,
-        String duration
+        String duration,
+        String requirement,
+        String equipment,
+        String additionalPackage,
+        BigDecimal additionalPackagePrice
 ) {};

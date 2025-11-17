@@ -100,7 +100,11 @@ public class EventServiceImplementation implements EventService {
                 dto.minParticipants(),
                 dto.maxParticipants(),
                 eventRepository.getAvailableCapacityForEvent(event.getId()),
-                event.calculateEventDuration()
+                event.calculateEventDuration(),
+                dto.requirement(),
+                dto.equipment(),
+                dto.additionalPackage(),
+                dto.additionalPackagePrice()
         );
     }
 }
