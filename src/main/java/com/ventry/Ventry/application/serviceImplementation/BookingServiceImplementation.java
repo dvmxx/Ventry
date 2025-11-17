@@ -1,5 +1,7 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
+import com.ventry.Ventry.application.dto.booking.BookingDTO;
+import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +27,7 @@ public class BookingServiceImplementation {
     private EventRepository eventRepository;
 
     @Autowired
-    private EventServiceImplementation eventService;
+    private BookingDtoMapper bookingDtoMapper;
 
     @Transactional
     public BookingForm getEventSummary(BookingForm bookingForm, Long eventId) {
@@ -160,5 +162,23 @@ public class BookingServiceImplementation {
         bookingConfirmationForm.setEventAdditionalPackage(event.getAdditionalPackage());
 
         return bookingConfirmationForm;
+    }
+
+    //helper
+    private BookingDTO enrichBookingDto(Booking booking, BookingDTO dto) {
+        BigDecimal totalPrice = booking.getParticipantsPrice().add(booking.getPackagesPrice());
+
+        return new BookingDTO(
+                dto.id(),
+                dto.eventId(),
+                dto.customer(),
+                dto.bookingDate(),
+                dto.paymentMethod(),
+                dto.numberOfParticipants(),
+                dto.numberOfPackages(),
+                dto.participantsPrice(),
+                dto.packagesPrice(),
+                totalPrice
+        );
     }
 }

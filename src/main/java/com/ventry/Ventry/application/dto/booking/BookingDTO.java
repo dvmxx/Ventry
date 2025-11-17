@@ -1,4 +1,17 @@
 package com.ventry.Ventry.application.dto.booking;
 
-public record BookingDTO() {
-}
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record BookingDTO(
+        Long id,
+        Long eventId,
+        CustomerDTO customer,
+        LocalDateTime bookingDate,
+        String paymentMethod,
+        int numberOfParticipants,
+        int numberOfPackages,
+        BigDecimal participantsPrice,
+        BigDecimal packagesPrice,
+        BigDecimal totalPrice
+) {}
