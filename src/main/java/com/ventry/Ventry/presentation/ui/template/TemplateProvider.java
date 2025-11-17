@@ -9,6 +9,6 @@ public class TemplateProvider {
 
     @GetMapping("/")
     public String index(Model model) {
-        return "index";
+        return "redirect:/home";
     }
 }
