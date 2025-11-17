@@ -12,3 +12,4 @@ public class TemplateProvider {
         return "redirect:/home";
     }
 }
+
