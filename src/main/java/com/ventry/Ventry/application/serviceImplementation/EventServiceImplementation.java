@@ -7,6 +7,7 @@ import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.application.service.EventService;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -52,6 +53,19 @@ public class EventServiceImplementation implements EventService {
         //enriched pre-calced fields
         return enrichEventDto(event, dto);
 
+
+    }
+
+    @Transactional
+    @Override
+    public List<EventDTO> findEventByStartDate(LocalDate date) {
+        List<Event> events = eventRepository.findEventByStartDate(date);
+
+        // TODO mapper using "Constructor"
+        // Map all events given, enrich them and put back in list
+        return events.stream()
+                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
+                .collect(Collectors.toList());
 
     }
 

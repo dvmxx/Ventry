@@ -1,5 +1,6 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
+import java.time.LocalDate;
 import java.util.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,6 +45,17 @@ public class EventRepositoryImplementation implements EventRepository {
         // Returns an empty object if the event does not exist
         return new Event();
     }
+
+    public List<Event> findEventByStartDate(LocalDate startDate) {
+        List<EventEntity> entityList = jpaEventRepository.findEventByStartDate(startDate);
+
+        // List mapping method from mapper to map all events
+        List<Event> eventList = eventEntityMapper.toDomainList(entityList);
+
+        // eventList is empty if no events are found
+        return eventList;
+    }
+
 
     @Override
     public List<Event> listAllEvents() {

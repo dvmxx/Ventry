@@ -5,7 +5,11 @@ import org.springframework.stereotype.Repository;
 
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
 
+import java.time.LocalDate;
+import java.util.List;
+
 @Repository
 public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
 
+    public List<EventEntity> findEventByStartDate(LocalDate startDate);
 }

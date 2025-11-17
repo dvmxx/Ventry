@@ -1,5 +1,6 @@
 package com.ventry.Ventry.domain.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
@@ -11,6 +12,8 @@ public interface EventRepository {
     public Event saveEvent(Event event);
 
     public Event findEventById(Long eventId);
+
+    public List<Event> findEventByStartDate(LocalDate startDate);
 
     public List<Event> listAllEvents();
 
