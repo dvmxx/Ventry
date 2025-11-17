@@ -5,106 +5,98 @@
 <title>Events</title>
 
 <div th:fragment="content">
-    <div class="wrapper">
+    <div class="event-page-wrapper">
         <!-- Header with Create Button -->
-        <div class="flex justify-between items-center mb-8">
+        <div class="event-page-header">
             <div>
-                <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text pb-1">
+                <h1 class="event-page-title">
                     Events Management
                 </h1>
-                <p class="text-gray-600 mt-2">Manage and organize your outdoor activity events</p>
+                <p class="event-page-subtitle">Manage and organize your outdoor activity events</p>
             </div>
             <div>
-                <a href="/event/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl inline-block rainbow">
-                    + Create Event
-                </a>
+                <a href="/event/create" class="button-base gradient-two-colors-with-hover big-button">+ Create Event</a>
             </div>
         </div>
 
         <!-- Event Count -->
-        <div th:if="${!#lists.isEmpty(events)}" class="mb-4">
-            <p class="text-gray-600">
-                Showing <span class="font-semibold text-pink-600" th:text="${#lists.size(events)}">0</span> event(s)
+        <div th:if="${!#lists.isEmpty(events)}" class="event-count-wrapper">
+            <p class="event-count-text">
+                Showing <span class="event-count-number" th:text="${#lists.size(events)}">0</span> event(s)
             </p>
         </div>
 
         <!-- No Events Message -->
-        <div th:if="${#lists.isEmpty(events)}" class="text-center py-16">
-            <div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-8 inline-block shadow-lg">
-                <p class="text-xl text-pink-600 mb-3">No events found</p>
-                <p class="text-gray-600 mb-4">Get started by creating your first event!</p>
-                <a href="/event/create" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white px-6 py-2 rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 inline-block">
-                    + Create Event
-                </a>
+        <div th:if="${#lists.isEmpty(events)}" class="event-empty-wrapper">
+            <div class="event-empty-box">
+                <p class="event-empty-title">No events found</p>
+                <p class="event-empty-subtitle">Get started by creating your first event!</p>
+                <a href="/event/create" class="button-base gradient-two-colors-with-hover big-button">+ Create Event</a>
             </div>
         </div>
 
         <!-- Events Table -->
-        <div th:if="${!#lists.isEmpty(events)}" class="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-pink-200">
-            <table class="w-full">
+        <div th:if="${!#lists.isEmpty(events)}" class="event-table-container">
+            <table class="event-table">
                 <thead>
-                <tr class="bg-gradient-to-r from-pink-400 to-purple-400 text-white">
-                    <th class="px-6 py-4 text-left font-semibold">Event Name</th>
-                    <th class="px-6 py-4 text-left font-semibold">Category</th>
-                    <th class="px-6 py-4 text-left font-semibold">Location</th>
-                    <th class="px-6 py-4 text-left font-semibold">Date</th>
-                    <th class="px-6 py-4 text-left font-semibold">Time</th>
-                    <th class="px-6 py-4 text-left font-semibold">Price</th>
-                    <th class="px-6 py-4 text-center font-semibold">Actions</th>
+                <tr class="event-table-head">
+                    <th class="event-th">Event Name</th>
+                    <th class="event-th">Category</th>
+                    <th class="event-th">Location</th>
+                    <th class="event-th">Date</th>
+                    <th class="event-th">Time</th>
+                    <th class="event-th">Price</th>
+                    <th class="event-th">Actions</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="event, iterStat : ${events}"
-                    th:class="${iterStat.odd} ? 'bg-pink-50' : 'bg-white'"
-                    class="hover:bg-purple-50 transition-colors duration-200 border-b border-pink-100">
+                    th:class="${iterStat.odd} ? 'event-tr-odd' : 'event-tr-even'"
+                    class="event-tr">
 
                     <!-- Event Name & Description -->
-                    <td class="px-6 py-4">
-                        <div class="font-semibold text-gray-800" th:text="${event.name}">Event Name</div>
-                        <div class="text-sm text-gray-500 line-clamp-1" th:text="${event.description}">Description</div>
+                    <td class="event-td">
+                        <div class="event-name-title" th:text="${event.name}">Event Name</div>
+                        <div class="event-name-description" th:text="${event.description}">Description</div>
                     </td>
 
                     <!-- Category -->
-                    <td class="px-6 py-4">
-                            <span class="inline-block bg-gradient-to-r from-pink-300 to-purple-300 text-white px-3 py-1 rounded-full text-xs font-semibold"
+                    <td class="event-td">
+                            <span class="event-category-badge"
                                   th:text="${event.category}">Category</span>
                     </td>
 
                     <!-- Location -->
-                    <td class="px-6 py-4 text-gray-600" th:text="${event.location}">Location</td>
+                    <td class="event-td event-cell-gray" th:text="${event.location}">Location</td>
 
                     <!-- Date -->
-                    <td class="px-6 py-4 text-gray-600">
+                    <td class="event-td event-cell-gray">
                         <div th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}">Date</div>
                         <div th:if="${event.startDate != event.endDate}"
-                             class="text-xs text-gray-400">
+                             class="event-date-sub">
                             to <span th:text="${#temporals.format(event.endDate, 'dd.MM.yyyy')}">End Date</span>
                         </div>
                     </td>
 
                     <!-- Time -->
-                    <td class="px-6 py-4 text-gray-600 text-sm">
+                    <td class="event-td event-time-cell">
                         <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">Start</span>
                         -
                         <span th:text="${#temporals.format(event.endTime, 'HH:mm')}">End</span>
                     </td>
 
                     <!-- Price -->
-                    <td class="px-6 py-4">
-                            <span class="font-bold text-pink-600">
+                    <td class="event-td">
+                            <span class="event-price">
                                 €<span th:text="${event.price}">0</span>
                             </span>
                     </td>
 
                     <!-- Actions -->
-                    <td class="px-6 py-4">
-                        <div class="flex justify-center gap-2">
-                            <a th:href="@{/event/{id}(id=${event.id})}" class="bg-gradient-to-r from-blue-400 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-blue-500 hover:to-blue-600 transition-all duration-200">
-                                View
-                            </a>
-                            <a href="#" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-200">
-                                Edit
-                            </a>
+                    <td class="event-td">
+                        <div class="event-actions-wrapper">
+                            <a th:href="@{/event/{id}(id=${event.id})}" class="button-base small-button event-button-view">View</a>
+                            <a href="#" class="event-button-edit">Edit</a>
                         </div>
                     </td>
                 </tr>

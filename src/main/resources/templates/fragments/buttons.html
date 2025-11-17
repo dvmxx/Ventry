@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- button create-event, edit-event -->
+<a th:fragment="rainbow-button(text, url)"
+   th:href="${url}"
+   class="button-base gradient-two-colors-with-hover big-button">
+    <span th:text="${text}"></span>
+</a>
+
+</body>
+</html>
