@@ -3,6 +3,7 @@ package com.ventry.Ventry.presentation.rest;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.service.BookingService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +27,7 @@ public class BookingRestController {
     }
 
     @PostMapping
-    public BookingDTO createBooking(@RequestBody CreateBookingDTO dto) {
+    public BookingDTO createBooking(@Valid @RequestBody CreateBookingDTO dto) {
         return bookingService.createBooking(dto);
     }
 }
