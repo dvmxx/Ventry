@@ -1,7 +1,7 @@
-<html th:fragment="layout (title, content)" lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" th:fragment="layout (title, content)" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 
     <title th:replace="${title}">Layout Title</title>
 
@@ -11,34 +11,29 @@
     <link href="/favicon.svg" media="(prefers-color-scheme: dark)" rel="icon" type="image/svg+xml">
 </head>
 
-<body class="layout-body">
-<header class="header gradient-three-colors">
-    <nav class="nav-full wrapper">
-        <div class="nav-inner">
-            <div class="nav-bar">
-                <div class="nav-left">
-                    <a href="/" class="logo-link">
-                        <span class="logo-text text-invert">Ventry</span>
+<body class="flex flex-col h-screen justify-between">
+<header class="bg-forest sticky top-0 z-50" id="header">
+    <nav class="relative w-full wrapper">
+        <div class="mx-auto">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center h-full">
+                    <a class="flex items-center gap-2 mr-4" href="/">
+                        <span class="text-leaf font-bold text-lg">Ventry</span>
                     </a>
-                    <ul class="nav-list">
-                        <li>
-                            <a href="/event/list" class="nav-link text-invert">Events</a>
-                        </li>
-                        <li>
-                            <a href="bookings" class="nav-link text-invert">Bookings</a>
-                        </li>
-                        <li>
-                            <a href="/check-in/list" class="nav-link text-invert">Check-in</a>
+
+                    <ul class="flex h-full items-center" id="menu">
+                        <li class="h-full table">
+                            <a class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-leaf" th:classappend="${item.active} ? 'bg-dark'" th:each="item : ${menu}" th:href="${item.url}" th:text="${item.name}"></a>
                         </li>
                     </ul>
                 </div>
-                <div class="user-icon-wrapper">
-                    <a href="/user" class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="user-icon text-invert" stroke="currentColor">
+                <div class="py-2">
+                    <a class="" href="/user">
+                        <svg class="size-7 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path
+                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
                                     stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                    stroke-linejoin="round"/>
                         </svg>
                     </a>
                 </div>
@@ -51,10 +46,10 @@
     <!-- main content here -->
 </main>
 
-<footer class="footer-gradient gradient-three-colors">
-    <div class="footer-inner text-invert wrapper">
-        <p class="text-invert">© 2025 Ventry Event Management</p>
-        <a href="#" onClick="alert('No contact information available')" class="footer-link text-invert">Contact</a>
+<footer class="mt-auto" id="footer">
+    <div class="flex justify-between items-center wrapper py-4 text-white">
+        <p class="text-white">© 2025 Ventry Event Management</p>
+        <a class="text-white" href="#" onClick="alert('No contact information available')">Contact</a>
     </div>
 </footer>
 
