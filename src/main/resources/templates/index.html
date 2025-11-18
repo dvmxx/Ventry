@@ -1,31 +1,29 @@
 <!DOCTYPE html>
 <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
 
-<title>Home</title>
+<title>Ventry</title>
 
-<div th:fragment="content" class="home-container">
-    <div class="left">
-        <h1>Home</h1>
-        <p>Hello, Ventry!!!</p>
-    </div>
+<div th:fragment="content">
+    <div class="relative w-full h-[66vh] overflow-clip">
+        <video autoplay class="w-full h-auto object-cover" loop muted playsinline>
+            <source th:src="@{/intro.mp4}" type="video/mp4">
+        </video>
+        <div class="absolute h-full w-full bg-forest top-0 left-0 opacity-80"></div>
+        <div class="absolute z-10 h-full w-full top-0 left-0">
+            <div class="wrapper h-full">
+                <div class="flex items-center justify-center h-full flex-col gap-8">
+                    <div class="w-[8rem]" th:insert="~{fragments/layout :: logo}"></div>
+                    <h1 class="text-center text-white leading-tight">People, places<br>possibilities.</h1>
 
-    <div class="right">
-        <div
-                class="event-box-wrapper">
-            <h2 class="headline-rainbow headline-size-medium">
-                Upcoming events:
-            </h2>
+                    <div>
+                        <!-- call-to-action button -->
+                        <a class="button button-cta" href="/events">Browse events</a>
+                    </div>
 
-            <div class="event-list-scroll">
-                <a th:each="event : ${events}"
-                   th:href="@{/event/{id}(id=${event.id})}"
-                   class="event-list-item">
-                    <span class="event-list-item-title" th:text="${event.name}">Event name</span>
-                </a>
+                </div>
             </div>
         </div>
     </div>
-
 </div>
 
 </html>
