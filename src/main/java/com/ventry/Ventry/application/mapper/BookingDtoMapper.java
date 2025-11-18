@@ -8,7 +8,7 @@ import org.mapstruct.Mapping;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {CustomerDtoMapper.class})
 public interface BookingDtoMapper {
 
     //Domain to DTO
@@ -18,5 +18,8 @@ public interface BookingDtoMapper {
 
     //DTO to domain
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "bookingDate", ignore = true)
+    @Mapping(target = "participantsPrice", ignore = true)
+    @Mapping(target = "packagesPrice", ignore = true)
     Booking toDomain(CreateBookingDTO dto);
 }

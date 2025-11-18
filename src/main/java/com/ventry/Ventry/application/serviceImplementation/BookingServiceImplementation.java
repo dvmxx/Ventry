@@ -3,6 +3,7 @@ package com.ventry.Ventry.application.serviceImplementation;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
+import com.ventry.Ventry.application.service.BookingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -23,7 +24,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class BookingServiceImplementation {
+public class BookingServiceImplementation implements BookingService {
 
     @Autowired
     private BookingRepository bookingRepository;

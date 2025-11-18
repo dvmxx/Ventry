@@ -11,4 +11,9 @@ public interface BookingService {
     BookingDTO createBooking(CreateBookingDTO dto);
     BookingDTO findBookingById(Long bookingId);
     List<BookingDTO> findAll();
+
+    //old ones
+    BookingForm getEventSummary(BookingForm bookingForm, Long eventId);
+    Long saveBooking(BookingForm bookingForm, Long eventId);
+    BookingConfirmationForm getBookingSummery(Long bookingId);
 }
