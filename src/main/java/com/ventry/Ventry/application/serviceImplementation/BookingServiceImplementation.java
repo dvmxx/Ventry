@@ -1,8 +1,10 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
+import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,9 +15,12 @@ import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingConfirmationForm;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingServiceImplementation {
@@ -30,138 +35,70 @@ public class BookingServiceImplementation {
     private BookingDtoMapper bookingDtoMapper;
 
     @Transactional
-    public BookingForm getEventSummary(BookingForm bookingForm, Long eventId) {
-
-        Event event = eventRepository.findEventById(eventId);
-        if (event.isEmpty()) {
-            throw new RuntimeException("Booking not found!");
+    @Override
+    public BookingDTO createBooking(CreateBookingDTO dto) {
+        Event event = eventRepository.findEventById(dto.eventId());
+        if (event.getId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
-        // Event display information
-        bookingForm.setEventId(event.getId());
-        bookingForm.setEventName(event.getName());
-        bookingForm.setEventOrganizer(event.getOrganizer());
-        bookingForm.setEventDescription(event.getDescription());
-        bookingForm.setEventCategory(event.getCategory());
-        bookingForm.setEventStartDate(event.getStartDate());
-        bookingForm.setEventStartTime(event.getStartTime());
-        bookingForm.setEventEndDate(event.getEndDate());
-        bookingForm.setEventEndTime(event.getEndTime());
-        bookingForm.setEventDuration(event.calculateEventDuration());
-        bookingForm.setEventLocation(event.getLocation());
-        bookingForm.setEventMaxParticipants(event.getMaxParticipants());
-        bookingForm.setEventFreeParticipants(eventService.findAvailableEventPlaces(eventId));
-        bookingForm.setEventPrice(event.getPrice());
-        bookingForm.setEventRequirement(event.getRequirement());
-        bookingForm.setEventEquipment(event.getEquipment());
-        bookingForm.setEventAdditionalPackage(event.getAdditionalPackage());
+        //check cap
+        int availableCapacity = eventRepository.getAvailableCapacityForEvent(dto.eventId());
+        if (availableCapacity - dto.numberOfParticipants() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough capacity for event: " + availableCapacity);
+        }
 
-        // Default values for inputs
-        bookingForm.setParticipants(1);
-        bookingForm.setAdditionalPackageAmount(0);
-        bookingForm.setPrice(event.getPrice());
-        bookingForm.setEventAdditionalPackagePrice(event.getAdditionalPackagePrice());
-        bookingForm.setPackagePrice(new BigDecimal("0.0"));
-        bookingForm.setParticipantPrice(event.getPrice());
+        //calc price
+        BigDecimal participantsPrice = event.getPrice().multiply(new BigDecimal(dto.numberOfParticipants()));
+        BigDecimal packagesPrice = event.getAdditionalPackagePrice().multiply(new BigDecimal(dto.numberOfPackages()));
 
-        return bookingForm;
-    }
-
-    @Transactional
-    public Long saveBooking(BookingForm bookingForm, Long eventId) {
-
+        //domain booking
         Customer customer = new Customer(
-                bookingForm.getFirstName(),
-                bookingForm.getLastName(),
-                bookingForm.getEmail(),
-                bookingForm.getPhone(),
-                bookingForm.getAddress(),
-                bookingForm.getCity(),
-                bookingForm.getState(),
-                bookingForm.getZip(),
-                bookingForm.getCountry());
+                dto.customer().firstName(),
+                dto.customer().lastName(),
+                dto.customer().email(),
+                dto.customer().phone(),
+                dto.customer().address(),
+                dto.customer().city(),
+                dto.customer().state(),
+                dto.customer().zip(),
+                dto.customer().country()
+        );
 
-        // Check if event exists
-        Event event = eventRepository.findEventById(eventId);
-        if (event.isEmpty()) {
-            throw new RuntimeException("Event not found!");
-        }
-
-        // Check if event capacity is enough
-        int eventCurrentCapacity = eventRepository.getAvailableCapacityForEvent(eventId);
-        if (eventCurrentCapacity - bookingForm.getParticipants() < 0) {
-            throw new RuntimeException("The event does not have enough capacity!");
-        }
-
-        // Create and save new booking object
-        Booking booking = new Booking(eventId,
+        Booking booking = new Booking(
+                dto.eventId(),
                 customer,
                 LocalDateTime.now(),
-                "Visa",
-                bookingForm.getParticipants(),
-                bookingForm.getAdditionalPackageAmount(),
-                event.getPrice().multiply(new BigDecimal(bookingForm.getParticipants())),
-                event.getAdditionalPackagePrice().multiply(new BigDecimal(bookingForm.getAdditionalPackageAmount())));
+                dto.paymentMethod(),
+                dto.numberOfParticipants(),
+                dto.numberOfPackages(),
+                participantsPrice,
+                packagesPrice
+        );
 
-        booking = bookingRepository.saveBooking(booking);
-        return booking.getId();
+        //save
+        Booking savedBooking = bookingRepository.saveBooking(booking);
+
+        //to dto and enrich
+        return enrichBookingDto(savedBooking, bookingDtoMapper.toDto(savedBooking));
     }
 
     @Transactional
-    public BookingConfirmationForm getBookingSummery(Long bookingId) {
-
-        // Get booking and check if it exists
+    @Override
+    public BookingDTO findBookingById(Long bookingId) {
         Booking booking = bookingRepository.findBookingById(bookingId);
-        if (booking.isEmpty()) {
-            throw new RuntimeException("Booking not found!");
+        if (booking.getId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }
+        return enrichBookingDto(booking, bookingDtoMapper.toDto(booking));
+    }
 
-        System.out.println("-----------------");
-        System.out.println("-----------------");
-        System.out.println("-----------------");
-        System.out.println("-----------------");
-        System.out.println("-----------------");
-        System.out.println("-----------------");
-        System.out.println("Booking Event Id:" + booking.getEventId());
+    @Transactional
+    @Override
+    public List<BookingDTO> findAll() {
+        List<Booking> bookings = bookingRepository.findAllBookings();
 
-        // Get event for booking
-        Event event = eventRepository.findEventById(booking.getEventId());
-        if (event.isEmpty()) {
-            throw new RuntimeException("Event for the booking does not exist!");
-        }
-
-        BookingConfirmationForm bookingConfirmationForm = new BookingConfirmationForm();
-
-        // Set booking information
-        bookingConfirmationForm.setBookingId(booking.getId());
-        bookingConfirmationForm.setParticipants(booking.getNumberOfParticipants());
-        bookingConfirmationForm.setAdditionalPackageAmount(booking.getNumberOfPackages());
-        bookingConfirmationForm.setParticipantPrice(booking.getParticipantsPrice());
-        bookingConfirmationForm.setPackagePrice(booking.getPackagesPrice());
-        bookingConfirmationForm.setPrice(booking.getParticipantsPrice().add(booking.getPackagesPrice()));
-
-        // Set customer information
-        bookingConfirmationForm.setFirstName(booking.getCustomer().getFirstName());
-        bookingConfirmationForm.setLastName(booking.getCustomer().getLastName());
-        bookingConfirmationForm.setEmail(booking.getCustomer().getEmail());
-        bookingConfirmationForm.setPhone(booking.getCustomer().getPhone());
-        bookingConfirmationForm.setAddress(booking.getCustomer().getAddress());
-        bookingConfirmationForm.setCity(booking.getCustomer().getCity());
-        bookingConfirmationForm.setState(booking.getCustomer().getState());
-        bookingConfirmationForm.setZip(booking.getCustomer().getZip());
-        bookingConfirmationForm.setCountry(booking.getCustomer().getCountry());
-
-        // Set event information
-        bookingConfirmationForm.setEventName(event.getName());
-        bookingConfirmationForm.setEventLocation(event.getLocation());
-        bookingConfirmationForm.setEventOrganizer(event.getOrganizer());
-        bookingConfirmationForm.setEventCategory(event.getCategory());
-        bookingConfirmationForm.setEventStartDate(event.getStartDate());
-        bookingConfirmationForm.setEventStartTime(event.getStartTime());
-        bookingConfirmationForm.setEventDuration(event.calculateEventDuration());
-        bookingConfirmationForm.setEventAdditionalPackage(event.getAdditionalPackage());
-
-        return bookingConfirmationForm;
+        return bookings.stream().map(booking -> enrichBookingDto(booking, bookingDtoMapper.toDto(booking))).collect(Collectors.toList());
     }
 
     //helper
