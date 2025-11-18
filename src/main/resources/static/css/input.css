@@ -2,6 +2,34 @@
 
 @plugin "@tailwindcss/forms";
 
+@font-face {
+    font-family: "Buenos Aires Text";
+    src: url("/fonts/BuenosAiresText-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Buenos Aires Text";
+    src: url("/fonts/BuenosAiresText-SemiBold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Buenos Aires Display";
+    src: url("/fonts/BuenosAiresDisplay-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Buenos Aires Display";
+    src: url("/fonts/BuenosAiresDisplay-SemiBold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+}
+
 @theme {
     --color-text-white: rgb(255, 255, 255);
     --color-text-black: rgb(0, 0, 0);
