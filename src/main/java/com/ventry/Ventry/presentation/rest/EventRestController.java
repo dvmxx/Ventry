@@ -8,9 +8,6 @@ import com.ventry.Ventry.application.service.EventService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.domain.repository.EventRepository;
-
 @RestController
 @RequestMapping("/api/event")
 public class EventRestController {

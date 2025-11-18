@@ -20,5 +20,6 @@ public interface EventDtoMapper {
     //DTO to Domain
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "eventNumber", ignore = true)
+    @Mapping(target = "additionalPackagePrice", ignore = true)
     Event toDomain(CreateEventDTO dto);
 }

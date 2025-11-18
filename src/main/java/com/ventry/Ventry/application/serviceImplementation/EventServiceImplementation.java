@@ -4,10 +4,8 @@ import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
 import com.ventry.Ventry.application.mapper.EventDtoMapper;
 import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.application.service.EventService;
-import com.ventry.Ventry.presentation.ui.form.EventForm;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -66,20 +64,6 @@ public class EventServiceImplementation implements EventService {
         return events.stream()
                 .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
                 .collect(Collectors.toList());
-    }
-
-    @Override
-    public String getEventDuration(Long eventId) {
-        Event event = eventRepository.findEventById(eventId);
-        if (event.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
-        }
-        return event.calculateEventDuration(); //domain meth
-    }
-
-    @Override
-    public int findAvailableEventPlaces(Long eventId) {
-        return eventRepository.getAvailableCapacityForEvent(eventId);
     }
 
     //helper
