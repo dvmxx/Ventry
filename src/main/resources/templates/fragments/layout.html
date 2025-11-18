@@ -5,10 +5,10 @@
 
     <title th:replace="${title}">Layout Title</title>
 
-    <link rel="stylesheet" th:href="@{/css/output.css}" />
+    <link rel="stylesheet" th:href="@{/css/output.css}"/>
+    <link media="(prefers-color-scheme: dark)" rel="stylesheet" th:href="@{/css/kitty.css}"/>
 
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link href="/favicon.svg" media="(prefers-color-scheme: dark)" rel="icon" type="image/svg+xml">
 </head>
 
 <body class="layout-body">
@@ -59,12 +59,13 @@
 </footer>
 
 <!-- Floating sparkles -->
-<div class="particle-container">
+<div class="particle-container" data-kitty-show>
     <span class="particle">✨</span>
     <span class="particle">💖</span>
     <span class="particle">✨</span>
     <span class="particle">💜</span>
     <span class="particle">✨</span>
 </div>
+
 </body>
 </html>
