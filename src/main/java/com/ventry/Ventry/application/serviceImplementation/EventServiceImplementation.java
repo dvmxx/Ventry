@@ -1,21 +1,20 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
-import com.ventry.Ventry.application.dto.event.CreateEventDTO;
-import com.ventry.Ventry.application.dto.event.EventDTO;
-import com.ventry.Ventry.application.mapper.EventDtoMapper;
-import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.domain.repository.EventRepository;
-import com.ventry.Ventry.application.service.EventService;
-
 import java.time.LocalDate;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.ventry.Ventry.application.dto.event.CreateEventDTO;
+import com.ventry.Ventry.application.dto.event.EventDTO;
+import com.ventry.Ventry.application.mapper.EventDtoMapper;
+import com.ventry.Ventry.application.service.EventService;
+import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.repository.EventRepository;
 
 @Service
 public class EventServiceImplementation implements EventService {

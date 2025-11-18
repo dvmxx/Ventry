@@ -3,6 +3,7 @@ package com.ventry.Ventry.application.dto.event;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public record EventDTO(
         Long id,
@@ -24,5 +25,6 @@ public record EventDTO(
         String requirement,
         String equipment,
         String additionalPackage,
-        BigDecimal additionalPackagePrice
+        BigDecimal additionalPackagePrice,
+        List<String> images
 ) {};

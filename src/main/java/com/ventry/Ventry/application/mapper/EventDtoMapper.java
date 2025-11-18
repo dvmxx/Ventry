@@ -20,6 +20,7 @@ public abstract class EventDtoMapper {
     //Domain to DTO
     @Mapping(target = "duration", expression = "java(domain.calculateEventDuration())")
     @Mapping(target = "availablePlaces", source = "domain", qualifiedByName = "getAvailablePlaces")
+    @Mapping(target = "images", ignore = true)
     public abstract EventDTO toDto(Event domain);
     public abstract List<EventDTO> toDtoList(List<Event> domain);
 
