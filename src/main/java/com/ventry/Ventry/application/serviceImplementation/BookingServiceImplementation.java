@@ -4,6 +4,11 @@ import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.service.BookingService;
+import com.ventry.Ventry.application.dto.booking.BookingDTO;
+import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
+import com.ventry.Ventry.application.service.BookingService;
+import com.ventry.Ventry.application.service.EventService;
+import com.ventry.Ventry.domain.booking.Participant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -22,6 +27,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class BookingServiceImplementation implements BookingService {
@@ -256,4 +263,17 @@ public class BookingServiceImplementation implements BookingService {
 
         return bookingConfirmationForm;
     }
+
+    @Transactional
+    public List<ParticipantDTO> findParticipantByBookingId(Long bookingId) {
+
+        return new ArrayList<ParticipantDTO>();
+    }
+
+    @Transactional
+    public List<BookingDTO> findBookingByEventId(Long eventId) {
+
+        return new ArrayList<BookingDTO>();
+    }
+
 }

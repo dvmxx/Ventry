@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.ventry.Ventry.domain.booking.Participant;
+import com.ventry.Ventry.infrastructure.entity.ParticipantEntity;
+import com.ventry.Ventry.infrastructure.jpa.JPAParticipantRepository;
+import com.ventry.Ventry.infrastructure.mapper.ParticipantEntityMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -27,10 +31,16 @@ public class BookingRepositoryImplementation implements BookingRepository {
     JPACustomerRepository jpaCustomerRepository;
 
     @Autowired
+    JPAParticipantRepository jpaParticipantRepository;
+
+    @Autowired
     BookingEntityMapper bookingEntityMapper;
 
     @Autowired
     CustomerEntityMapper customerEntityMapper;
+
+    @Autowired
+    ParticipantEntityMapper participantEntityMapper;
 
     @Override
     public Booking saveBooking(Booking booking) {
@@ -68,4 +78,19 @@ public class BookingRepositoryImplementation implements BookingRepository {
 
         return entityList.stream().map(entity -> bookingEntityMapper.toDomain(entity)).collect(Collectors.toList());
     }
+
+    @Override
+    public List<Booking> findBookingByEventId(Long eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findBookingByEventId(eventId);
+
+        return  bookingEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public List<Participant> findParticipantByBookingId(Long bookingId) {
+        List<ParticipantEntity> entityList = jpaParticipantRepository.findParticipantByBookingId(bookingId);
+
+        return participantEntityMapper.toDomainList(entityList);
+    }
+
 }

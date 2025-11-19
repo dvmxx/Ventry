@@ -6,6 +6,8 @@ import org.mapstruct.Mapping;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring", uses = { CustomerEntityMapper.class })
 public interface BookingEntityMapper {
 
@@ -14,4 +16,6 @@ public interface BookingEntityMapper {
     BookingEntity toEntity(Booking domain);
 
     Booking toDomain(BookingEntity entity);
+
+    List<Booking> toDomainList(List<BookingEntity> entityList);
 }
