@@ -1,6 +1,8 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -58,5 +60,12 @@ public class BookingRepositoryImplementation implements BookingRepository {
 
         // Returns an empty object if the booking does not exist
         return new Booking();
+    }
+
+    @Override
+    public List<Booking> findAllBookings() {
+        List<BookingEntity> entityList = jpaBookingRepository.findAll();
+
+        return entityList.stream().map(entity -> bookingEntityMapper.toDomain(entity)).collect(Collectors.toList());
     }
 }
