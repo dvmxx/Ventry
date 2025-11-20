@@ -13,17 +13,127 @@
             <div class="wrapper h-full">
                 <div class="flex items-center justify-center h-full flex-col gap-8">
                     <div class="w-[8rem]" th:insert="~{fragments/layout :: logo}"></div>
-                    <h1 class="text-center text-white leading-tight">People, places<br>possibilities.</h1>
+                    <h1 class="text-center text-white leading-tight text-4xl font-bold">People, places<br>possibilities.
+                    </h1>
 
                     <div>
                         <!-- call-to-action button -->
-                        <a class="button button-cta" href="/events">Browse events</a>
+                        <a class="button button-cta" href="#events">Browse events</a>
                     </div>
 
                 </div>
             </div>
         </div>
     </div>
-</div>
 
+    <div class="wrapper pt-32 pb-16" id="events">
+        <h1 class="text-forest text-center mb-16 text-5xl font-bold">Upcoming Events, <span class="text-pine">down to explore</span>
+        </h1>
+        <p class="max-w-[70ch] text-center text-xl leading-relaxed mx-auto">Discover what’s waiting for you in <b>Vorarlberg’s
+            great
+            outdoors</b>.
+            From
+            mountain trails
+            and lakeside
+            gatherings to local outdoor festivals, our upcoming events connect you with the region’s most beautiful
+            places. Explore what’s next, <b>plan your adventure</b>, and enjoy unforgettable moments in nature.</p>
+    </div>
+
+    <div class="wrapper -mx-32 pb-32">
+        <div class="grid grid-cols-3 gap-8">
+            <a class="group" th:each="event : ${events}" th:href="@{/events/{id}(id=${event.id})}">
+                <article class="bg-white rounded overflow-hidden border-graphite border group-hover:bg-aqua">
+                    <header class="overflow-hidden aspect-video">
+                        <img class="object-cover aspect-video w-auto" loading="lazy" th:if="${!event.images.isEmpty()}" th:src="${event.images[0]}">
+                    </header>
+
+                    <div class="p-8">
+                        <h3 class="line-clamp-1 font-bold text-forest group-hover:text-pine" th:text="${event.name}"></h3>
+                        <time class="text-xs mb-4 block" th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"></time>
+
+                        <p class="line-clamp-3 text-sm text-steel" th:text="${event.description}"></p>
+                    </div>
+                </article>
+            </a>
+        </div>
+
+        <div class="flex justify-center my-16 text-xl">
+            <a th:replace="~{fragments/components :: more('/events', 'See more events')}"></a>
+        </div>
+    </div>
+
+    <div class="border-t border-graphite py-32">
+        <div class="wrapper">
+            <h2 class="text-forest text-center mb-16 text-5xl font-bold">Where adventure <span class="text-pine">meets numbers</span>
+            </h2>
+
+            <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">
+                Every great adventure starts with insight. At Ventry, <b>our data tells the story of a growing
+                community</b>
+                across Vorarlberg.
+                From the number of events curated to the bookings made and customers served. These numbers reflect real
+                moments, real connections, and the people who trust Ventry to guide their next adventure.
+            </p>
+
+            <div>
+                <div class="flex justify-center gap-32 mt-16 text-center">
+                    <div>
+                        <div class="text-5xl font-bold text-pine" id="counter-events"></div>
+                        <div class="mt-2 text-xl text-forest">Events hosted</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-pine" id="counter-bookings"></div>
+                        <div class="mt-2 text-xl text-forest">Bookings accomplished</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-pine" id="counter-customers"></div>
+                        <div class="mt-2 text-xl text-forest">Customers satisfied</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-aqua">
+        <div class="wrapper py-32">
+            <h2 class="text-forest text-center mb-16 text-5xl font-bold">
+                The team <span class="text-pine">behind Ventry</span></h2>
+            <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">Ventry is built by <b>a small team of
+                outdoor enthusiasts</b>,
+                developers, and designers who love exploring
+                Vorarlberg just as much as you do. We’re passionate about creating a simple, intuitive way for people to
+                discover local adventures without the hassle. </p>
+
+            <div class="grid grid-cols-3 gap-8 mt-16 mx-auto w-fit">
+                <th:block th:replace="~{fragments/components :: avatar('🦊', 'Dominik')}"></th:block>
+                <th:block th:replace="~{fragments/components :: avatar('🐰', 'Mirjam')}"></th:block>
+                <th:block th:replace="~{fragments/components :: avatar('🐻', 'Lukas')}"></th:block>
+            </div>
+            <div class="grid grid-cols-2 gap-8 mt-8 mx-auto w-fit">
+                <th:block th:replace="~{fragments/components :: avatar('🐺', 'Laurin')}"></th:block>
+                <th:block th:replace="~{fragments/components :: avatar('🐸', 'Manuel')}"></th:block>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import {CountUp} from '/js/countUp.min.js';
+
+        window.onload = function () {
+            const options = {
+                suffix: "+",
+                duration: 5,
+                enableScrollSpy: true
+            };
+
+            const counterEvents = new CountUp('counter-events', 2000, options);
+            const counterBookings = new CountUp('counter-bookings', 500000, options);
+            const counterCustomers = new CountUp('counter-customers', 300000, options);
+
+            counterEvents.start();
+            counterBookings.start();
+            counterCustomers.start();
+        }
+    </script>
+</div>
 </html>
