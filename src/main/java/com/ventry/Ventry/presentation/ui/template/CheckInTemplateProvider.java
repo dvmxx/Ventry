@@ -14,7 +14,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Controller
-@RequestMapping("/check-in")
+@RequestMapping("/checkins")
 public class CheckInTemplateProvider {
 
     @Autowired
@@ -23,7 +23,7 @@ public class CheckInTemplateProvider {
     @Autowired
     BookingService bookingService;
 
-    @GetMapping("/list")
+    @GetMapping()
     public String listTodaysEvents(Model model) {
 
         LocalDate date = LocalDate.now();
