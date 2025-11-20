@@ -87,8 +87,8 @@ public class BookingServiceImplementation implements BookingService {
         //save
         Booking savedBooking = bookingRepository.saveBooking(booking);
 
-        //to dto and enrich
-        return enrichBookingDto(savedBooking, bookingDtoMapper.toDto(savedBooking));
+        //to dto
+        return bookingDtoMapper.toDto(savedBooking);
     }
 
     @Transactional
@@ -98,7 +98,7 @@ public class BookingServiceImplementation implements BookingService {
         if (booking.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }
-        return enrichBookingDto(booking, bookingDtoMapper.toDto(booking));
+        return bookingDtoMapper.toDto(booking);
     }
 
     @Transactional
@@ -106,26 +106,26 @@ public class BookingServiceImplementation implements BookingService {
     public List<BookingDTO> findAll() {
         List<Booking> bookings = bookingRepository.findAllBookings();
 
-        return bookings.stream().map(booking -> enrichBookingDto(booking, bookingDtoMapper.toDto(booking))).collect(Collectors.toList());
+        return bookingDtoMapper.toDtoList(bookings);
     }
 
-    //helper
-    private BookingDTO enrichBookingDto(Booking booking, BookingDTO dto) {
-        BigDecimal totalPrice = booking.getParticipantsPrice().add(booking.getPackagesPrice());
-
-        return new BookingDTO(
-                dto.id(),
-                dto.eventId(),
-                dto.customer(),
-                dto.bookingDate(),
-                dto.paymentMethod(),
-                dto.numberOfParticipants(),
-                dto.numberOfPackages(),
-                dto.participantsPrice(),
-                dto.packagesPrice(),
-                totalPrice
-        );
-    }
+//    //helper
+//    private BookingDTO enrichBookingDto(Booking booking, BookingDTO dto) {
+//        BigDecimal totalPrice = booking.getParticipantsPrice().add(booking.getPackagesPrice());
+//
+//        return new BookingDTO(
+//                dto.id(),
+//                dto.eventId(),
+//                dto.customer(),
+//                dto.bookingDate(),
+//                dto.paymentMethod(),
+//                dto.numberOfParticipants(),
+//                dto.numberOfPackages(),
+//                dto.participantsPrice(),
+//                dto.packagesPrice(),
+//                totalPrice
+//        );
+//    }
 
     //old
     @Transactional

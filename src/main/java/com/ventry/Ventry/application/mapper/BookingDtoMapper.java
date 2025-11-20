@@ -9,17 +9,17 @@ import org.mapstruct.Mapping;
 import java.util.List;
 
 @Mapper(componentModel = "spring", uses = {CustomerDtoMapper.class})
-public interface BookingDtoMapper {
+public abstract class BookingDtoMapper {
 
     //Domain to DTO
-    @Mapping(target = "totalPrice", ignore = true)
-    BookingDTO toDto(Booking domain);
-    List<BookingDTO> toDtoList(List<Booking> domain);
+    @Mapping(target = "totalPrice", expression = "java(domain.getParticipantsPrice().add(domain.getPackagesPrice()))")
+    public abstract BookingDTO toDto(Booking domain);
+    public abstract List<BookingDTO> toDtoList(List<Booking> domain);
 
     //DTO to domain
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "bookingDate", ignore = true)
     @Mapping(target = "participantsPrice", ignore = true)
     @Mapping(target = "packagesPrice", ignore = true)
-    Booking toDomain(CreateBookingDTO dto);
+    public abstract Booking toDomain(CreateBookingDTO dto);
 }
