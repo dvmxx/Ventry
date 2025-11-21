@@ -16,7 +16,6 @@ public interface JPABookingRepository extends JpaRepository<BookingEntity, Long>
     List<BookingEntity> findBookingByEventId(Long eventId);
 
 
-    // @Query("SELECT COALESCE(SUM(b.numberOfParticipants), 0) FROM BookingEntity b
-    // WHERE b.event.id = :eventId")
-    // int sumParticipantsByEventId(@Param("eventId") Long eventId);
+    @Query("SELECT COALESCE(SUM(b.numberOfParticipants), 0) FROM BookingEntity b WHERE b.eventId = :eventId")
+    int sumParticipantsByEventId(@Param("eventId") Long eventId);
 }

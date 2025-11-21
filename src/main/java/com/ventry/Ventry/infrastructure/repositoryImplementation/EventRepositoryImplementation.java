@@ -3,6 +3,7 @@ package com.ventry.Ventry.infrastructure.repositoryImplementation;
 import java.time.LocalDate;
 import java.util.*;
 
+import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
@@ -72,12 +73,14 @@ public class EventRepositoryImplementation implements EventRepository {
     @Override
     public int getAvailableCapacityForEvent(Long eventId) {
         // Get booking count
-        int bookingCount = jpaBookingRepository.countByEventId(eventId);
+        int bookingCount = jpaBookingRepository.sumParticipantsByEventId(eventId);
 
         // Get event
-        EventEntity entity = jpaEventRepository.findById(eventId).get();
-
-        // Return calculated capacity
-        return entity.getMaxParticipants() - bookingCount;
+        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId);
+        if (entityOptional.isPresent()) {
+            EventEntity entity = entityOptional.get();
+            return entity.getMaxParticipants() - bookingCount;
+        }
+        return 0; //maybe work on it later? -1? Coalesce? event not present vs. no capacity
     }
 }

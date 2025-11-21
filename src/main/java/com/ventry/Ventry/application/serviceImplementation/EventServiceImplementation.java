@@ -36,7 +36,7 @@ public class EventServiceImplementation implements EventService {
         Event savedEvent = eventRepository.saveEvent(event);
 
         //Domain to DTO with fields
-        return enrichEventDto(savedEvent, eventDtoMapper.toDto(savedEvent));
+        return eventDtoMapper.toDto(savedEvent);
 
     }
 
@@ -48,12 +48,7 @@ public class EventServiceImplementation implements EventService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
-        EventDTO dto = eventDtoMapper.toDto(event);
-
-        //enriched pre-calced fields
-        return enrichEventDto(event, dto);
-
-
+        return eventDtoMapper.toDto(event);
     }
 
     @Transactional
@@ -61,11 +56,11 @@ public class EventServiceImplementation implements EventService {
     public List<EventDTO> findEventByStartDate(LocalDate date) {
         List<Event> events = eventRepository.findEventByStartDate(date);
 
-        // TODO mapper using "Constructor"
-        // Map all events given, enrich them and put back in list
-        return events.stream()
-                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
-                .collect(Collectors.toList());
+        return eventDtoMapper.toDtoList(events);
+//        Map all events given, enrich them and put back in list
+//        return events.stream()
+//                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
+//                .collect(Collectors.toList());
 
     }
 
@@ -74,35 +69,36 @@ public class EventServiceImplementation implements EventService {
     public List<EventDTO> findAll() {
         List<Event> events = eventRepository.listAllEvents();
 
-        // Map all events given, enrich them and put back in list
-        return events.stream()
-                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
-                .collect(Collectors.toList());
+        return eventDtoMapper.toDtoList(events);
+
+//        Map all events given, enrich them and put back in list
+//        return events.stream()
+//                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
+//                .collect(Collectors.toList());
     }
 
     //helper
-    private EventDTO enrichEventDto(Event event, EventDTO dto) {
-        return new EventDTO(
-                dto.id(),
-                dto.eventNumber(),
-                dto.name(),
-                dto.description(),
-                dto.organizer(),
-                dto.location(),
-                dto.startDate(),
-                dto.endDate(),
-                dto.startTime(),
-                dto.endTime(),
-                dto.price(),
-                dto.category(),
-                dto.minParticipants(),
-                dto.maxParticipants(),
-                eventRepository.getAvailableCapacityForEvent(event.getId()),
-                event.calculateEventDuration(),
-                dto.requirement(),
-                dto.equipment(),
-                dto.additionalPackage(),
-                dto.additionalPackagePrice()
-        );
-    }
+//    private EventDTO enrichEventDto(Event event, EventDTO dto) {
+//        return new EventDTO(
+//                dto.id(),
+//                dto.eventNumber(),
+//                dto.name(),
+//                dto.description(),
+//                dto.organizer(),
+//                dto.location(),
+//                dto.startDate(),
+//                dto.endDate(),
+//                dto.startTime(),
+//                dto.endTime(),
+//                dto.price(),
+//                dto.category(),
+//                dto.minParticipants(),
+//                dto.maxParticipants(),
+//                eventRepository.getAvailableCapacityForEvent(event.getId()),
+//                dto.duration(),
+//                dto.requirement(),
+//                dto.equipment(),
+//                dto.additionalPackage(),
+//                dto.additionalPackagePrice()
+//        );
 }
