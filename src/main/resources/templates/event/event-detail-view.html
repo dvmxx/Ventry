@@ -80,7 +80,7 @@
             </svg>
             <div class="px-3">
               <div class="text-gray-500 text-sm">Duration</div>
-              <div class="font-semibold text-gray-800" th:text="${eventDuration}">Duration</div>
+              <div class="font-semibold text-gray-800" th:text="${event.duration}">Duration</div>
             </div>
           </div>
 
@@ -169,7 +169,7 @@
             </div>
               <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Still available:</span>
-                  <span class="font-semibold text-gray-800" th:text="${available}">0</span>
+                  <span class="font-semibold text-gray-800" th:text="${event.availablePlaces}">0</span>
               </div>
           </div>
         </div>

@@ -7,55 +7,55 @@
     <div class="wrapper">
         <!-- Header -->
         <div class="mb-8">
-            <a href="/event/list" class="text-pink-500 hover:text-pink-600 font-semibold mb-2 inline-block">
+            <a href="/event/list" class="event-form-back-link">
                 ← Back to Events
             </a>
-            <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 text-transparent bg-clip-text leading-tight pb-1">
+            <h1 class="event-form-title">
                 Create an Event
             </h1>
-            <p class="text-gray-600 mt-2">Fill in the details to create a new outdoor activity event</p>
+            <p class="event-form-subtitle">Fill in the details to create a new outdoor activity event</p>
         </div>
 
         <!-- Form Card -->
-        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl shadow-xl p-8 border-2 border-pink-200">
+        <div class="event-form-card">
             <form th:object="${eventForm}" method="post" class="needs-validation" novalidate>
 
                 <!-- Two Column Layout -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="event-form-grid-2">
 
                     <!-- Left Column -->
-                    <div class="space-y-4">
+                    <div class="event-form-space-y-4">
                         <!-- Event Name (Required) -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Event Name <span class="text-pink-500">*</span>
+                            <label class="event-form-label">
+                                Event Name <span class="event-form-label-required">*</span>
                             </label>
                             <input type="text"
                                    th:field="*{name}"
                                    placeholder="e.g. Hike through the Rappenlochschlucht"
                                    required
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400 valid:border-green-400">
-                            <p class="text-red-500 text-sm mt-1 hidden peer-invalid:block">Please enter an event name</p>
+                                   class="event-form-input event-form-input-invalid event-form-input-valid">
+                            <p class="event-form-error-text">Please enter an event name</p>
                         </div>
 
                         <!-- Event Location -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Event Location
+                            <label class="event-form-label">
+                                Event Location <span class="event-form-label-required">*</span>
                             </label>
                             <input type="text"
                                    th:field="*{location}"
                                    placeholder="e.g. Dornbirn"
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                   class="event-form-input">
                         </div>
 
                         <!-- Event Category -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Event Category
+                            <label class="event-form-label">
+                                Event Category <span class="event-form-label-required">*</span>
                             </label>
                             <select th:field="*{category}"
-                                    class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                    class="event-form-input">
                                 <option value="">Select a category</option>
                                 <option th:each="cat : *{eventCategories}"
                                         th:value="${cat}"
@@ -65,97 +65,97 @@
 
                         <!-- Event Organizer -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Event Organizer
+                            <label class="event-form-label">
+                                Event Organizer <span class="event-form-label-required">*</span>
                             </label>
                             <input type="text"
                                    th:field="*{organizer}"
                                    placeholder="e.g. Adventure Tours GmbH"
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                   class="event-form-input">
                         </div>
 
                         <!-- Requirements -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Requirements
+                            <label class="event-form-label">
+                                Requirements <span class="event-form-label-required">*</span>
                             </label>
                             <input type="text"
                                    th:field="*{requirement}"
                                    placeholder="e.g. Good physical condition"
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                   class="event-form-input">
                         </div>
                     </div>
 
                     <!-- Right Column -->
-                    <div class="space-y-4">
+                    <div class="event-form-space-y-4">
                         <!-- Dates -->
-                        <div class="grid grid-cols-2 gap-4">
+                        <div class="event-form-grid-2-small">
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    Start Date <span class="text-pink-500">*</span>
+                                <label class="event-form-label">
+                                    Start Date <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="date"
                                        th:field="*{startDate}"
                                        required
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400">
+                                       class="event-form-input event-form-input-invalid">
                             </div>
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    Start Time
+                                <label class="event-form-label">
+                                    Start Time <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="time"
                                        th:field="*{startTime}"
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="event-form-input">
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4">
+                        <div class="event-form-grid-2-small">
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    End Date
+                                <label class="event-form-label">
+                                    End Date <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="date"
                                        th:field="*{endDate}"
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="event-form-input">
                             </div>
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    End Time
+                                <label class="event-form-label">
+                                    End Time <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="time"
                                        th:field="*{endTime}"
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="event-form-input">
                             </div>
                         </div>
 
                         <!-- Participants -->
-                        <div class="grid grid-cols-2 gap-4">
+                        <div class="event-form-grid-2-small">
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    Min. Participants
+                                <label class="event-form-label">
+                                    Min. Participants <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="number"
                                        th:field="*{minParticipants}"
                                        min="0"
                                        placeholder="0"
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="event-form-input">
                             </div>
                             <div>
-                                <label class="block text-gray-700 font-semibold mb-2">
-                                    Max. Participants
+                                <label class="event-form-label">
+                                    Max. Participants <span class="event-form-label-required">*</span>
                                 </label>
                                 <input type="number"
                                        th:field="*{maxParticipants}"
                                        min="0"
                                        placeholder="0"
-                                       class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                       class="event-form-input">
                             </div>
                         </div>
 
                         <!-- Price (Required) -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Price (€) <span class="text-pink-500">*</span>
+                            <label class="event-form-label">
+                                Price (€) <span class="event-form-label-required">*</span>
                             </label>
                             <input type="number"
                                    th:field="*{price}"
@@ -163,49 +163,49 @@
                                    step="0.01"
                                    required
                                    placeholder="0.00"
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors invalid:border-red-400">
+                                   class="event-form-input event-form-input-invalid">
                         </div>
 
                         <!-- Equipment -->
                         <div>
-                            <label class="block text-gray-700 font-semibold mb-2">
-                                Equipment
+                            <label class="event-form-label">
+                                Equipment <span class="event-form-label-required">*</span>
                             </label>
                             <input type="text"
                                    th:field="*{equipment}"
                                    placeholder="e.g. Hiking boots, backpack"
-                                   class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors">
+                                   class="event-form-input">
                         </div>
                     </div>
                 </div>
 
                 <!-- Description (Full Width) -->
                 <div class="mb-6">
-                    <label class="block text-gray-700 font-semibold mb-2">
-                        Event Description
+                    <label class="event-form-label">
+                        Event Description <span class="event-form-label-required">*</span>
                     </label>
                     <textarea th:field="*{description}"
                               rows="6"
                               placeholder="Describe your event in detail..."
-                              class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-colors resize-none"></textarea>
+                              class="event-form-input event-form-textarea"></textarea>
                 </div>
 
                 <!-- Validation Summary (Shows when form is invalid) -->
-                <div class="mb-6 p-4 bg-red-100 border-2 border-red-400 rounded-lg hidden" id="validation-summary">
-                    <p class="text-red-700 font-semibold mb-2">Please fix the following errors:</p>
-                    <ul class="list-disc list-inside text-red-600 text-sm">
+                <div class="event-form-validation-box" id="validation-summary">
+                    <p class="event-form-validation-title">Please fix the following errors:</p>
+                    <ul class="event-form-validation-list">
                         <li>Required fields must be filled in</li>
                     </ul>
                 </div>
 
                 <!-- Submit Buttons -->
-                <div class="flex gap-4 justify-end">
+                <div class="event-form-buttons">
                     <a href="/event/list"
-                       class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                       class="event-form-cancel">
                         Cancel
                     </a>
                     <button type="submit"
-                            class="px-8 py-3 bg-gradient-to-r from-pink-400 to-purple-400 text-white rounded-lg font-semibold hover:from-pink-500 hover:to-purple-500 transition-all duration-300 shadow-lg hover:shadow-xl pulse-glow">
+                            class="event-form-submit">
                         Save Event
                     </button>
                 </div>

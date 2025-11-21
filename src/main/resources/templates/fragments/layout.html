@@ -6,37 +6,35 @@
     <title th:replace="${title}">Layout Title</title>
 
     <link rel="stylesheet" th:href="@{/css/output.css}" />
-    <link rel="stylesheet" th:href="@{/css/animations.css}" />
-    <link rel="stylesheet" th:href="@{/css/glitter.css}" />
+
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 
-<body class="flex flex-col h-screen justify-between">
-<header class="sticky top-0 bg-gradient-to-r from-pink-400 via-purple-400 to-pink-400 shadow-xl z-50">
-    <nav class="relative w-full wrapper">
-        <div class="mx-auto">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <a href="/" class="flex items-center gap-2 mr-4">
-                        <img src="/images/ventry-logo.jpg" alt="Ventry Logo" class="h-12 w-auto">
-                        <span class="text-white font-bold text-lg">Ventry</span>
+<body class="layout-body">
+<header class="header gradient-three-colors">
+    <nav class="nav-full wrapper">
+        <div class="nav-inner">
+            <div class="nav-bar">
+                <div class="nav-left">
+                    <a href="/" class="logo-link">
+                        <span class="logo-text text-invert">Ventry</span>
                     </a>
-                    <ul class="flex">
+                    <ul class="nav-list">
                         <li>
-                            <a href="/event/list" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Events</a>
+                            <a href="/event/list" class="nav-link text-invert">Events</a>
                         </li>
                         <li>
-                            <a href="bookings" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Bookings</a>
+                            <a href="bookings" class="nav-link text-invert">Bookings</a>
                         </li>
                         <li>
-                            <a href="check-in" class="px-3 py-2 text-sm font-medium text-white hover:bg-pink-300 rounded-md transition duration-300">Check-in</a>
+                            <a href="/check-in/list" class="nav-link text-invert">Check-in</a>
                         </li>
                     </ul>
                 </div>
-                <div class="hover:bg-pink-300 rounded-md p-2 transition duration-300">
+                <div class="user-icon-wrapper">
                     <a href="/user" class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="size-7 text-white" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="user-icon text-invert" stroke="currentColor">
                             <path
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -53,14 +51,15 @@
     <!-- main content here -->
 </main>
 
-<footer class="mt-auto bg-gradient-to-r from-purple-400 to-pink-400">
-    <div class="flex justify-between items-center wrapper py-4 text-white">
-        <p class="text-white">© 2025 Ventry Event Management</p>
-        <a href="#" onClick="alert('No contact information available')" class="text-white hover:text-pink-200">Contact</a>
+<footer class="footer-gradient gradient-three-colors">
+    <div class="footer-inner text-invert wrapper">
+        <p class="text-invert">© 2025 Ventry Event Management</p>
+        <a href="#" onClick="alert('No contact information available')" class="footer-link text-invert">Contact</a>
     </div>
 </footer>
+
 <!-- Floating sparkles -->
-<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;">
+<div class="particle-container">
     <span class="particle">✨</span>
     <span class="particle">💖</span>
     <span class="particle">✨</span>

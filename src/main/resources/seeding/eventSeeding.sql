@@ -1,4 +1,4 @@
-INSERT INTO public.event (
+INSERT INTO public.event_entity (
     name, description, organizer, min_participants, max_participants, location,
     start_date, end_date, start_time, end_time, price, category, requirement,
     equipment, additional_package, additional_package_price
