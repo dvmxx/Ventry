@@ -26,6 +26,11 @@
             <th:block th:insert="~{fragments/content :: createButton('/events/create', 'Create Event')}"></th:block>
         </div>
 
+        <div th:replace="~{fragments/content :: list(${events}, '/events',
+            ${ {'Event', 'Category', 'Location', 'Date', 'Price'} },
+            ${ {'name', 'category', 'location', 'startDate', 'price'} },
+            null)}">
+        </div>
 
         <table class="w-full text-left border-collapse" th:if="${!#lists.isEmpty(events)}">
             <thead>
