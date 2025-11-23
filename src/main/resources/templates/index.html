@@ -1,34 +1,14 @@
 <!DOCTYPE html>
 <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
 
-<title>Ventry</title>
+<title>Adventure Time</title>
 
 <div th:fragment="content">
-    <div class="relative w-full h-[66vh] overflow-clip">
-        <video autoplay class="w-full h-auto object-cover" loop muted playsinline>
-            <source th:src="@{/intro.mp4}" type="video/mp4">
-        </video>
-        <div class="absolute h-full w-full bg-forest top-0 left-0 opacity-80"></div>
-        <div class="absolute z-10 h-full w-full top-0 left-0">
-            <div class="wrapper h-full">
-                <div class="flex items-center justify-center h-full flex-col gap-8">
-                    <div class="w-[8rem]" th:insert="~{fragments/layout :: logo}"></div>
-                    <h1 class="text-center text-white leading-tight text-4xl font-bold">People, places<br>possibilities.
-                    </h1>
 
-                    <div>
-                        <!-- call-to-action button -->
-                        <a class="button button-cta" href="#events">Browse events</a>
-                    </div>
+    <section class="wrapper pt-32 pb-16" id="events">
+        <div class="w-[24rem] mx-auto" th:insert="~{fragments/layout :: logo}"></div>
 
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="wrapper pt-32 pb-16" id="events">
-        <h1 class="text-forest text-center mb-16 text-5xl font-bold">Upcoming Events, <span class="text-pine">down to explore</span>
-        </h1>
+        <h1 class="text-center block mb-8">Upcoming Events, down to explore</h1>
         <p class="max-w-[70ch] text-center text-xl leading-relaxed mx-auto">Discover what’s waiting for you in <b>Vorarlberg’s
             great
             outdoors</b>.
@@ -37,36 +17,36 @@
             and lakeside
             gatherings to local outdoor festivals, our upcoming events connect you with the region’s most beautiful
             places. Explore what’s next, <b>plan your adventure</b>, and enjoy unforgettable moments in nature.</p>
-    </div>
+    </section>
 
-    <div class="wrapper -mx-32 pb-32">
+    <section class="wrapper pb-32 px-4">
         <div class="grid grid-cols-3 gap-8">
             <a class="group" th:each="event : ${events}" th:href="@{/events/{id}(id=${event.id})}">
-                <article class="bg-white rounded overflow-hidden border-graphite border group-hover:bg-aqua">
-                    <header class="overflow-hidden aspect-video">
+                <article class="gradient-pink rounded overflow-hidden border border-pink-200">
+                    <header class="overflow-hidden aspect-video relative">
                         <img class="object-cover aspect-video w-auto" loading="lazy" th:if="${!event.images.isEmpty()}" th:src="${event.images[0]}">
+                        <div class="absolute top-0 left-0 bg-linear-to-r from-pink-500 via-purple-500 to-pink-500 w-full h-full opacity-50"></div>
                     </header>
 
                     <div class="p-8">
-                        <h3 class="line-clamp-1 font-bold text-forest group-hover:text-pine" th:text="${event.name}"></h3>
-                        <time class="text-xs mb-4 block" th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"></time>
+                        <h3 class="line-clamp-1" th:text="${event.name}"></h3>
+                        <time class="text-lg text-gray-600 font-medium mb-4 -mt-1 block" th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"></time>
 
-                        <p class="line-clamp-3 text-sm text-steel" th:text="${event.description}"></p>
+                        <p class="line-clamp-4 " th:text="${event.description}"></p>
                     </div>
                 </article>
             </a>
         </div>
 
         <div class="flex justify-center my-16 text-xl">
-            <a th:replace="~{fragments/components :: more('/events', 'See more events')}"></a>
+            <a th:replace="~{fragments/content :: more('/events', 'See more events')}"></a>
         </div>
-    </div>
+    </section>
 
-    <div class="border-t border-graphite py-32">
+
+    <section class="border-t border-gray-300 py-32">
         <div class="wrapper">
-            <h2 class="text-forest text-center mb-16 text-5xl font-bold">Where adventure <span class="text-pine">meets numbers</span>
-            </h2>
-
+            <h1 class="text-center mb-16">Where adventure meets numbers</h1>
             <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">
                 Every great adventure starts with insight. At Ventry, <b>our data tells the story of a growing
                 community</b>
@@ -78,26 +58,25 @@
             <div>
                 <div class="flex justify-center gap-32 mt-16 text-center">
                     <div>
-                        <div class="text-5xl font-bold text-pine" id="counter-events"></div>
-                        <div class="mt-2 text-xl text-forest">Events hosted</div>
+                        <h1 class="text-5xl!" id="counter-events"></h1>
+                        <div class="mt-2 text-xl">Events hosted</div>
                     </div>
                     <div>
-                        <div class="text-5xl font-bold text-pine" id="counter-bookings"></div>
-                        <div class="mt-2 text-xl text-forest">Bookings accomplished</div>
+                        <h1 class="text-5xl!" id="counter-bookings"></h1>
+                        <div class="mt-2 text-xl">Bookings accomplished</div>
                     </div>
                     <div>
-                        <div class="text-5xl font-bold text-pine" id="counter-customers"></div>
-                        <div class="mt-2 text-xl text-forest">Customers satisfied</div>
+                        <h1 class="text-5xl!" id="counter-customers"></h1>
+                        <div class="mt-2 text-xl">Customers satisfied</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="bg-aqua">
+    <section class="gradient-pink">
         <div class="wrapper py-32">
-            <h2 class="text-forest text-center mb-16 text-5xl font-bold">
-                The team <span class="text-pine">behind Ventry</span></h2>
+            <h1 class="text-center mb-16 text-5xl font-bold">The team behind Ventry</h1>
             <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">Ventry is built by <b>a small team of
                 outdoor enthusiasts</b>,
                 developers, and designers who love exploring
@@ -105,16 +84,16 @@
                 discover local adventures without the hassle. </p>
 
             <div class="grid grid-cols-3 gap-8 mt-16 mx-auto w-fit">
-                <th:block th:replace="~{fragments/components :: avatar('🦊', 'Dominik')}"></th:block>
-                <th:block th:replace="~{fragments/components :: avatar('🐰', 'Mirjam')}"></th:block>
-                <th:block th:replace="~{fragments/components :: avatar('🐻', 'Lukas')}"></th:block>
+                <th:block th:replace="~{fragments/content :: avatar('🦊', 'Dominik')}"></th:block>
+                <th:block th:replace="~{fragments/content :: avatar('🐰', 'Mirjam')}"></th:block>
+                <th:block th:replace="~{fragments/content :: avatar('🐻', 'Lukas')}"></th:block>
             </div>
             <div class="grid grid-cols-2 gap-8 mt-8 mx-auto w-fit">
-                <th:block th:replace="~{fragments/components :: avatar('🐺', 'Laurin')}"></th:block>
-                <th:block th:replace="~{fragments/components :: avatar('🐸', 'Manuel')}"></th:block>
+                <th:block th:replace="~{fragments/content :: avatar('🐺', 'Laurin')}"></th:block>
+                <th:block th:replace="~{fragments/content :: avatar('🐹', 'Manuel')}"></th:block>
             </div>
         </div>
-    </div>
+    </section>
 
     <script type="module">
         import {CountUp} from '/js/countUp.min.js';
@@ -133,6 +112,27 @@
             counterEvents.start();
             counterBookings.start();
             counterCustomers.start();
+
+            const swiper = new Swiper('.swiper', {
+                slidesPerView: 'auto',
+                spaceBetween: 32,
+                centeredSlides: true,
+                autoHeight: true,
+                initialSlide: 1,
+                // autoplay: {
+                //     delay: 3000,
+                //     disableOnInteraction: true
+                // },
+
+                pagination: {
+                    el: '.swiper-pagination',
+                },
+
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
         }
     </script>
 </div>

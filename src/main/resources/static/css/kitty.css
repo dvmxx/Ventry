@@ -1,9 +1,0 @@
-[data-kitty-hide] {
-    display: none !important;
-}
-
-[data-kitty-show] {
-    display: block !important;
-}
-
-/* hello kitty, vanilla css, no tailwind here */

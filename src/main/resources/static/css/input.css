@@ -2,59 +2,32 @@
 
 @plugin "@tailwindcss/forms";
 
-@font-face {
-    font-family: "Buenos Aires Text";
-    src: url("/fonts/BuenosAiresText-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
+/* ----------------------------------------------------------------------------
+ * General styles
+ */
+
+h1, h2, h3 {
+    @apply font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text pb-1;
 }
 
-@font-face {
-    font-family: "Buenos Aires Text";
-    src: url("/fonts/BuenosAiresText-SemiBold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
+h1 {
+    @apply text-4xl;
 }
 
-@font-face {
-    font-family: "Buenos Aires Display";
-    src: url("/fonts/BuenosAiresDisplay-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
+h2 {
+    @apply text-3xl;
 }
 
-@font-face {
-    font-family: "Buenos Aires Display";
-    src: url("/fonts/BuenosAiresDisplay-SemiBold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
+h3 {
+    @apply text-2xl;
 }
 
-@theme {
-    --font-sans: "Buenos Aires Text", sans-serif;
-    --font-display: "Buenos Aires Display", sans-serif;
-    --default-font-family: var(--font-sans);
-    --color-forest: var(--color-green-800);
-    --color-dark: var(--color-green-900);
-    --color-leaf: var(--color-lime-400);
-    --color-pine: var(--color-green-600);
-    --color-aqua: var(--color-emerald-50);
-    --color-graphite: var(--color-slate-300);
-    --color-steel: var(--color-slate-500);
-    --color-sun: var(--color-yellow-50);
-    --color-sand: var(--color-stone-100);
-}
-
-[data-kitty-hide] {
-    @apply block;
-}
-
-[data-kitty-show] {
-    @apply hidden;
+hgroup p {
+    @apply text-lg text-gray-600 leading-tight;
 }
 
 strong, b {
-    @apply text-forest;
+    @apply font-bold text-pink-500;
 }
 
 svg, img {
@@ -62,6 +35,92 @@ svg, img {
     max-width: 100%;
     height: auto;
 }
+
+
+/* ----------------------------------------------------------------------------
+ * Layout & Utilities
+ */
+
+.wrapper {
+    @apply max-w-[100rem] mx-auto w-full px-4;
+}
+
+.gradient-pink {
+    @apply bg-gradient-to-br from-pink-50 to-purple-50;
+}
+
+.button-primary {
+    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-lg hover:shadow-xl w-fit;
+}
+
+.actions {
+    @apply flex justify-end;
+
+    & a {
+        @apply py-4 p-1;
+    }
+
+    & a[href*='edit'] svg {
+        @apply stroke-yellow-500;
+    }
+
+    & a[href*='create'] svg {
+        @apply stroke-purple-500;
+    }
+
+    & a[href*='delete'] svg {
+        @apply stroke-red-500;
+    }
+
+    & a[href*='cancel'] svg {
+        @apply stroke-orange-500;
+    }
+}
+
+/* ----------------------------------------------------------------------------
+ * Tables
+ */
+
+table {
+    @apply w-full border-collapse mb-8 border border-gray-300;
+}
+
+thead {
+    @apply border-b border-gray-300 bg-gray-50;
+}
+
+thead th {
+    @apply p-4 text-sm font-semibold ;
+}
+
+tbody {
+
+}
+
+tbody tr:nth-child(even) {
+    @apply bg-gray-50;
+}
+
+tbody tr:hover {
+    @apply bg-pink-100;
+}
+
+tbody td > :not(a),
+tbody td > a {
+    @apply px-4 py-3 block;
+}
+
+table a {
+    @apply text-pink-500 hover:underline;
+}
+
+table .actions {
+    @apply p-0;
+}
+
+/* ----------------------------------------------------------------------------
+ * Forms
+ */
 
 fieldset {
     @apply mb-4;
@@ -99,38 +158,14 @@ input[type='radio'] {
 }
 
 input[type='submit'],
-button,
-.button {
+button {
     @apply cursor-pointer py-2 px-4 rounded w-fit ml-auto text-lg font-bold flex gap-1 items-center;
     background-color: var(--color-green);
     color: var(--color-text-white);
 }
 
 input[type='submit']:hover,
-button:hover,
-.button:hover {
+button:hover {
     /*background-color: var(--color-green);*/
     /*color: var(--color-text-white);*/
-}
-
-.button {
-    @apply bg-white text-forest rounded block bg-linear-to-r from-leaf to-leaf hover:bg-size-[0_100%] bg-size-[100%_100%] transition-all duration-300 bg-no-repeat border-2 border-leaf;
-}
-
-.button-cta {
-
-}
-
-.button-error {
-    @apply bg-red-700 text-white hover:bg-red-500!;
-}
-
-.wrapper {
-    @apply max-w-7xl mx-auto w-full px-4;
-}
-
-.logo {
-    & path {
-        fill: var(--color-leaf);
-    }
 }

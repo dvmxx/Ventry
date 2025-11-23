@@ -17,7 +17,7 @@ public class MenuAdvice {
 
         List<MenuItem> items = List.of(
                 new MenuItem("Events", "/events", false),
-                new MenuItem("Bookings", "/", false),
+                new MenuItem("Bookings", "/bookings", false),
                 new MenuItem("Checkins", "/checkins", false)
         );
 
