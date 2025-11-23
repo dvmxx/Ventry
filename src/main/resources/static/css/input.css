@@ -50,7 +50,7 @@ svg, img {
 }
 
 .button-primary {
-    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-lg hover:shadow-xl w-fit;
+    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-lg hover:shadow-xl w-fit cursor-pointer;
 }
 
 .actions {
@@ -93,10 +93,6 @@ thead th {
     @apply p-4 text-sm font-semibold ;
 }
 
-tbody {
-
-}
-
 tbody tr:nth-child(even) {
     @apply bg-gray-50;
 }
@@ -122,14 +118,6 @@ table .actions {
  * Forms
  */
 
-fieldset {
-    @apply mb-4;
-}
-
-legend {
-    @apply text-xl font-bold mb-4;
-}
-
 label {
     @apply cursor-pointer block select-none mb-4;
 }
@@ -139,33 +127,17 @@ label:has(input[type='checkbox'], input[type='radio']) {
 }
 
 label:has([required]) > span:after {
+    @apply ml-1 text-pink-500;
     content: '*';
-    @apply ml-1;
-    color: var(--color-text-pink);
 }
 
 input,
 select,
 textarea {
-    @apply block w-full mt-1 rounded-md shadow-sm p-2;
-    color: var(--color-border-grey);
-
+    @apply block w-full mt-1 p-2 border border-gray-300;
 }
 
 input[type='checkbox'],
 input[type='radio'] {
-    @apply inline rounded-none w-auto mr-2 mt-0;
-}
-
-input[type='submit'],
-button {
-    @apply cursor-pointer py-2 px-4 rounded w-fit ml-auto text-lg font-bold flex gap-1 items-center;
-    background-color: var(--color-green);
-    color: var(--color-text-white);
-}
-
-input[type='submit']:hover,
-button:hover {
-    /*background-color: var(--color-green);*/
-    /*color: var(--color-text-white);*/
+    @apply inline w-auto mr-2 mt-0;
 }

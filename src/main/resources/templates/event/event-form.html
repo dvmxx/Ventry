@@ -4,102 +4,96 @@
 <title>Create Event</title>
 
 <div th:fragment="content">
-    <div class="wrapper">
-        <!-- Header -->
-        <div class="mb-8">
-            <a class="event-form-back-link" href="/event/list">
-                ← Back to Events
-            </a>
-            <h1 class="event-form-title">
-                Create an Event
-            </h1>
-            <p class="event-form-subtitle">Fill in the details to create a new outdoor activity event</p>
-        </div>
+    <div class="wrapper py-10">
+        <header class="flex justify-between items-start mb-8">
+            <hgroup>
+                <h1>Create an Event</h1>
+                <p>Fill in the details to create a new outdoor activity event</p>
+            </hgroup>
+        </header>
 
-        <div>
-            <form method="post" th:insert="~{fragments/form :: form(~{::fields}, 'Save event')}" th:object="${eventForm}">
+        <form method="post" th:insert="~{fragments/content :: form(~{::fields}, 'Save event')}" th:object="${eventForm}">
 
-                <th:block th:fragment="fields">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label>
-                                <span>Event name</span>
-                                <input placeholder="e.g. Hike through the Rappenlochschlucht" required
-                                       th:field="*{name}" type="text">
-                            </label>
-                            <label>
-                                <span>Event location</span>
-                                <input placeholder="e.g. Dornbirn" th:field="*{location}" type="text">
-                            </label>
-                            <label>
-                                <span>Event category</span>
-                                <select th:field="*{category}">
-                                    <option value="">-</option>
-                                    <option th:each="cat : *{eventCategories}"
-                                            th:text="${cat.displayName}"
-                                            th:value="${cat}">
-                                    </option>
-                                </select>
-                            </label>
-                            <label>
-                                <span>Event organizer</span>
-                                <input th:field="*{organizer}" type="text">
-                            </label>
-                            <label>
-                                <span>Event requirement</span>
-                                <input th:field="*{requirement}" type="text">
-                            </label>
+            <th:block th:fragment="fields">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label>
+                            <span>Event name</span>
+                            <input placeholder="e.g. Hike through the Rappenlochschlucht" required
+                                   th:field="*{name}" type="text">
+                        </label>
+                        <label>
+                            <span>Event location</span>
+                            <input placeholder="e.g. Dornbirn" required th:field="*{location}" type="text">
+                        </label>
+                        <label>
+                            <span>Event category</span>
+                            <select required th:field="*{category}">
+                                <option value="">-</option>
+                                <option th:each="cat : *{eventCategories}"
+                                        th:text="${cat.displayName}"
+                                        th:value="${cat}">
+                                </option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Event organizer</span>
+                            <input required th:field="*{organizer}" type="text">
+                        </label>
+                        <label>
+                            <span>Event requirement</span>
+                            <input th:field="*{requirement}" type="text">
+                        </label>
 
-                        </div>
-
-                        <div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <label>
-                                    <span>Start date</span>
-                                    <input required th:field="*{startDate}" type="date">
-                                </label>
-                                <label>
-                                    <span>Start time</span>
-                                    <input th:field="*{startTime}" type="time">
-                                </label>
-                            </div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <label>
-                                    <span>End date</span>
-                                    <input th:field="*{endDate}" type="date">
-                                </label>
-                                <label>
-                                    <span>End time</span>
-                                    <input th:field="*{endTime}" type="time">
-                                </label>
-                            </div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <label>
-                                    <span>Minimum participants</span>
-                                    <input min="0" th:field="*{minParticipants}" type="number">
-                                </label>
-                                <label>
-                                    <span>Maximum participants</span>
-                                    <input min="0" th:field="*{maxParticipants}" type="number">
-                                </label>
-                            </div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <label>
-                                    <span>Price</span>
-                                    <input min="0" required th:field="*{price}" type="number">
-                                </label>
-                            </div>
-                        </div>
                     </div>
 
-                    <label>
-                        <span>Event description</span>
-                        <textarea rows="10" th:field="*{description}"></textarea>
-                    </label>
-                </th:block>
+                    <div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Start date</span>
+                                <input required th:field="*{startDate}" type="date">
+                            </label>
+                            <label>
+                                <span>Start time</span>
+                                <input required th:field="*{startTime}" type="time">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>End date</span>
+                                <input required th:field="*{endDate}" type="date">
+                            </label>
+                            <label>
+                                <span>End time</span>
+                                <input required th:field="*{endTime}" type="time">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Minimum participants</span>
+                                <input min="0" th:field="*{minParticipants}" type="number">
+                            </label>
+                            <label>
+                                <span>Maximum participants</span>
+                                <input min="0" th:field="*{maxParticipants}" type="number">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Price</span>
+                                <input min="0" required th:field="*{price}" type="number">
+                            </label>
+                        </div>
+                    </div>
+                </div>
 
-            </form>
-        </div>
+                <label>
+                    <span>Event description</span>
+                    <textarea rows="10" th:field="*{description}"></textarea>
+                </label>
+            </th:block>
+
+        </form>
     </div>
 </div>
 

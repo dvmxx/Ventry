@@ -13,7 +13,7 @@
                 </hgroup>
 
                 <div class="shrink-0">
-                    <th:block th:insert="~{fragments/content :: createButton('/events/edit/asdf', 'Edit Event')}"></th:block>
+                    <a class="button-primary" th:href="@{|/events/edit/${event.id}|}">Edit Event</a>
                 </div>
             </header>
         </div>
