@@ -16,7 +16,7 @@ public class LandingPageProvider {
 
     @GetMapping()
     public String index(Model model) {
-        model.addAttribute("events", eventService.findAll());
+        model.addAttribute("events", eventService.findAll().stream().limit(9).toList());
         return "index";
     }
 }
