@@ -1,7 +1,11 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
+import java.io.File;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -74,6 +78,32 @@ public class EventServiceImplementation implements EventService {
 //        return events.stream()
 //                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
 //                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> getEventImages(Long eventId) {
+        File uploadsDir = new File("uploads/events/" + eventId);
+
+        if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
+            return new ArrayList<>();
+        }
+
+        File[] files = uploadsDir.listFiles((dir, name) -> {
+            String lowerName = name.toLowerCase();
+            return lowerName.endsWith(".jpg") ||
+                    lowerName.endsWith(".jpeg") ||
+                    lowerName.endsWith(".png") ||
+                    lowerName.endsWith(".gif") ||
+                    lowerName.endsWith(".webp");
+        });
+
+        if (files == null || files.length == 0) {
+            return new ArrayList<>();
+        }
+
+        return Arrays.stream(files)
+                .map(file -> "/events/" + eventId + "/" + file.getName())
+                .collect(Collectors.toList());
     }
 
     //helper
