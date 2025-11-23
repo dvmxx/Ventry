@@ -23,7 +23,7 @@ h3 {
 }
 
 hgroup p {
-    @apply text-lg text-gray-600 leading-tight;
+    @apply text-lg text-gray-600;
 }
 
 strong, b {
