@@ -4,213 +4,96 @@
 <title>Create Event</title>
 
 <div th:fragment="content">
-    <div class="wrapper">
-        <!-- Header -->
-        <div class="mb-8">
-            <a href="/event/list" class="event-form-back-link">
-                ← Back to Events
-            </a>
-            <h1 class="event-form-title">
-                Create an Event
-            </h1>
-            <p class="event-form-subtitle">Fill in the details to create a new outdoor activity event</p>
-        </div>
+    <div class="wrapper py-10">
+        <header class="flex justify-between items-start mb-8">
+            <hgroup>
+                <h1>Create an Event</h1>
+                <p>Fill in the details to create a new outdoor activity event</p>
+            </hgroup>
+        </header>
 
-        <!-- Form Card -->
-        <div class="event-form-card">
-            <form th:object="${eventForm}" method="post" class="needs-validation" novalidate>
+        <form method="post" th:insert="~{fragments/content :: form(~{::fields}, 'Save event')}" th:object="${eventForm}">
 
-                <!-- Two Column Layout -->
-                <div class="event-form-grid-2">
-
-                    <!-- Left Column -->
-                    <div class="event-form-space-y-4">
-                        <!-- Event Name (Required) -->
-                        <div>
-                            <label class="event-form-label">
-                                Event Name <span class="event-form-label-required">*</span>
-                            </label>
-                            <input type="text"
-                                   th:field="*{name}"
-                                   placeholder="e.g. Hike through the Rappenlochschlucht"
-                                   required
-                                   class="event-form-input event-form-input-invalid event-form-input-valid">
-                            <p class="event-form-error-text">Please enter an event name</p>
-                        </div>
-
-                        <!-- Event Location -->
-                        <div>
-                            <label class="event-form-label">
-                                Event Location <span class="event-form-label-required">*</span>
-                            </label>
-                            <input type="text"
-                                   th:field="*{location}"
-                                   placeholder="e.g. Dornbirn"
-                                   class="event-form-input">
-                        </div>
-
-                        <!-- Event Category -->
-                        <div>
-                            <label class="event-form-label">
-                                Event Category <span class="event-form-label-required">*</span>
-                            </label>
-                            <select th:field="*{category}"
-                                    class="event-form-input">
-                                <option value="">Select a category</option>
+            <th:block th:fragment="fields">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label>
+                            <span>Event name</span>
+                            <input placeholder="e.g. Hike through the Rappenlochschlucht" required
+                                   th:field="*{name}" type="text">
+                        </label>
+                        <label>
+                            <span>Event location</span>
+                            <input placeholder="e.g. Dornbirn" required th:field="*{location}" type="text">
+                        </label>
+                        <label>
+                            <span>Event category</span>
+                            <select required th:field="*{category}">
+                                <option value="">-</option>
                                 <option th:each="cat : *{eventCategories}"
-                                        th:value="${cat}"
-                                        th:text="${cat.displayName}">Category</option>
+                                        th:text="${cat.displayName}"
+                                        th:value="${cat}">
+                                </option>
                             </select>
-                        </div>
+                        </label>
+                        <label>
+                            <span>Event organizer</span>
+                            <input required th:field="*{organizer}" type="text">
+                        </label>
+                        <label>
+                            <span>Event requirement</span>
+                            <input th:field="*{requirement}" type="text">
+                        </label>
 
-                        <!-- Event Organizer -->
-                        <div>
-                            <label class="event-form-label">
-                                Event Organizer <span class="event-form-label-required">*</span>
-                            </label>
-                            <input type="text"
-                                   th:field="*{organizer}"
-                                   placeholder="e.g. Adventure Tours GmbH"
-                                   class="event-form-input">
-                        </div>
-
-                        <!-- Requirements -->
-                        <div>
-                            <label class="event-form-label">
-                                Requirements <span class="event-form-label-required">*</span>
-                            </label>
-                            <input type="text"
-                                   th:field="*{requirement}"
-                                   placeholder="e.g. Good physical condition"
-                                   class="event-form-input">
-                        </div>
                     </div>
 
-                    <!-- Right Column -->
-                    <div class="event-form-space-y-4">
-                        <!-- Dates -->
-                        <div class="event-form-grid-2-small">
-                            <div>
-                                <label class="event-form-label">
-                                    Start Date <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="date"
-                                       th:field="*{startDate}"
-                                       required
-                                       class="event-form-input event-form-input-invalid">
-                            </div>
-                            <div>
-                                <label class="event-form-label">
-                                    Start Time <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="time"
-                                       th:field="*{startTime}"
-                                       class="event-form-input">
-                            </div>
-                        </div>
-
-                        <div class="event-form-grid-2-small">
-                            <div>
-                                <label class="event-form-label">
-                                    End Date <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="date"
-                                       th:field="*{endDate}"
-                                       class="event-form-input">
-                            </div>
-                            <div>
-                                <label class="event-form-label">
-                                    End Time <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="time"
-                                       th:field="*{endTime}"
-                                       class="event-form-input">
-                            </div>
-                        </div>
-
-                        <!-- Participants -->
-                        <div class="event-form-grid-2-small">
-                            <div>
-                                <label class="event-form-label">
-                                    Min. Participants <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="number"
-                                       th:field="*{minParticipants}"
-                                       min="0"
-                                       placeholder="0"
-                                       class="event-form-input">
-                            </div>
-                            <div>
-                                <label class="event-form-label">
-                                    Max. Participants <span class="event-form-label-required">*</span>
-                                </label>
-                                <input type="number"
-                                       th:field="*{maxParticipants}"
-                                       min="0"
-                                       placeholder="0"
-                                       class="event-form-input">
-                            </div>
-                        </div>
-
-                        <!-- Price (Required) -->
-                        <div>
-                            <label class="event-form-label">
-                                Price (€) <span class="event-form-label-required">*</span>
+                    <div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Start date</span>
+                                <input required th:field="*{startDate}" type="date">
                             </label>
-                            <input type="number"
-                                   th:field="*{price}"
-                                   min="0"
-                                   step="0.01"
-                                   required
-                                   placeholder="0.00"
-                                   class="event-form-input event-form-input-invalid">
-                        </div>
-
-                        <!-- Equipment -->
-                        <div>
-                            <label class="event-form-label">
-                                Equipment <span class="event-form-label-required">*</span>
+                            <label>
+                                <span>Start time</span>
+                                <input required th:field="*{startTime}" type="time">
                             </label>
-                            <input type="text"
-                                   th:field="*{equipment}"
-                                   placeholder="e.g. Hiking boots, backpack"
-                                   class="event-form-input">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>End date</span>
+                                <input required th:field="*{endDate}" type="date">
+                            </label>
+                            <label>
+                                <span>End time</span>
+                                <input required th:field="*{endTime}" type="time">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Minimum participants</span>
+                                <input min="0" th:field="*{minParticipants}" type="number">
+                            </label>
+                            <label>
+                                <span>Maximum participants</span>
+                                <input min="0" th:field="*{maxParticipants}" type="number">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label>
+                                <span>Price</span>
+                                <input min="0" required th:field="*{price}" type="number">
+                            </label>
                         </div>
                     </div>
                 </div>
 
-                <!-- Description (Full Width) -->
-                <div class="mb-6">
-                    <label class="event-form-label">
-                        Event Description <span class="event-form-label-required">*</span>
-                    </label>
-                    <textarea th:field="*{description}"
-                              rows="6"
-                              placeholder="Describe your event in detail..."
-                              class="event-form-input event-form-textarea"></textarea>
-                </div>
+                <label>
+                    <span>Event description</span>
+                    <textarea rows="10" th:field="*{description}"></textarea>
+                </label>
+            </th:block>
 
-                <!-- Validation Summary (Shows when form is invalid) -->
-                <div class="event-form-validation-box" id="validation-summary">
-                    <p class="event-form-validation-title">Please fix the following errors:</p>
-                    <ul class="event-form-validation-list">
-                        <li>Required fields must be filled in</li>
-                    </ul>
-                </div>
-
-                <!-- Submit Buttons -->
-                <div class="event-form-buttons">
-                    <a href="/event/list"
-                       class="event-form-cancel">
-                        Cancel
-                    </a>
-                    <button type="submit"
-                            class="event-form-submit">
-                        Save Event
-                    </button>
-                </div>
-            </form>
-        </div>
+        </form>
     </div>
 </div>
 

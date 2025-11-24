@@ -8,7 +8,12 @@ import java.util.List;
 
 public interface EventService {
     EventDTO createEvent(CreateEventDTO dto);
+
     EventDTO findEventById(Long eventId);
+
     List<EventDTO> findEventByStartDate(LocalDate date);
+
     List<EventDTO> findAll();
+
+    List<String> getEventImages(Long eventId);
 }
