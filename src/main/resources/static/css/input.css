@@ -54,7 +54,7 @@ svg, img {
 }
 
 .widget {
-    @apply bg-linear-to-br from-pink-50 to-purple-50 rounded p-16 border-2 border-pink-200;
+    @apply bg-linear-to-br from-pink-50 to-purple-50 rounded p-16 border-2 border-pink-200 shadow-lg;
 }
 
 .button-primary {
