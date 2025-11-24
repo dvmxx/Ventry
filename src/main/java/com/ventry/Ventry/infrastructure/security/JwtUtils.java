@@ -15,7 +15,7 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 
 @Component
-class JwtUtils {
+public class JwtUtils {
 
     // Get values from application.properties
     @Value("${jwt.secret}")
