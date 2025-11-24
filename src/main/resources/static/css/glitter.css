@@ -83,6 +83,7 @@
     bottom: -10px;
     font-size: 20px;
     animation: float-particle 6s linear infinite;
+    z-index: -1;
 }
 
 .particle:nth-child(1) {
@@ -115,10 +116,11 @@
 }
 
 .particle-container {
-    position: fixed;
+    position: absolute;
     z-index: 1;
     width: 100%;
     height: 100%;
     user-select: none;
     pointer-events: none;
+    bottom: 0;
 }
