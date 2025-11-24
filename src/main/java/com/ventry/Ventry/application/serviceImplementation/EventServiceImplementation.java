@@ -32,13 +32,13 @@ public class EventServiceImplementation implements EventService {
     @Transactional
     @Override
     public EventDTO createEvent(CreateEventDTO dto) {
-        //DTO to Domain
+        // DTO to Domain
         Event event = eventDtoMapper.toDomain(dto);
 
-        //Save
+        // Save
         Event savedEvent = eventRepository.saveEvent(event);
 
-        //Domain to DTO with fields
+        // Domain to DTO with fields
         return eventDtoMapper.toDto(savedEvent);
 
     }
@@ -60,11 +60,6 @@ public class EventServiceImplementation implements EventService {
         List<Event> events = eventRepository.findEventByStartDate(date);
 
         return eventDtoMapper.toDtoList(events);
-//        Map all events given, enrich them and put back in list
-//        return events.stream()
-//                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
-//                .collect(Collectors.toList());
-
     }
 
     @Transactional
@@ -73,11 +68,6 @@ public class EventServiceImplementation implements EventService {
         List<Event> events = eventRepository.listAllEvents();
 
         return eventDtoMapper.toDtoList(events);
-
-//        Map all events given, enrich them and put back in list
-//        return events.stream()
-//                .map(event -> enrichEventDto(event, eventDtoMapper.toDto(event)))
-//                .collect(Collectors.toList());
     }
 
     @Override
@@ -106,28 +96,4 @@ public class EventServiceImplementation implements EventService {
                 .collect(Collectors.toList());
     }
 
-    //helper
-//    private EventDTO enrichEventDto(Event event, EventDTO dto) {
-//        return new EventDTO(
-//                dto.id(),
-//                dto.eventNumber(),
-//                dto.name(),
-//                dto.description(),
-//                dto.organizer(),
-//                dto.location(),
-//                dto.startDate(),
-//                dto.endDate(),
-//                dto.startTime(),
-//                dto.endTime(),
-//                dto.price(),
-//                dto.category(),
-//                dto.minParticipants(),
-//                dto.maxParticipants(),
-//                eventRepository.getAvailableCapacityForEvent(event.getId()),
-//                dto.duration(),
-//                dto.requirement(),
-//                dto.equipment(),
-//                dto.additionalPackage(),
-//                dto.additionalPackagePrice()
-//        );
 }
