@@ -22,7 +22,6 @@ public class CustomerEntity {
     private Long userId;
 
     public CustomerEntity() {
-
     }
 
     public CustomerEntity(String firstName, String lastName, String email, String phone, String address,
