@@ -12,7 +12,7 @@
             </hgroup>
         </header>
 
-        <form method="post" th:insert="~{fragments/content :: form(~{::fields}, 'Save event')}" th:object="${eventForm}">
+        <form class="widget" method="post" th:insert="~{fragments/content :: form(~{::fields}, 'Save event')}" th:object="${eventForm}">
 
             <th:block th:fragment="fields">
                 <div class="grid grid-cols-2 gap-4">
