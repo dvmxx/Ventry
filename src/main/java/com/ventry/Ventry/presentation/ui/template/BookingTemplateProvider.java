@@ -26,7 +26,7 @@ public class BookingTemplateProvider {
     }
 
     @GetMapping("/create/{id}")
-    public String showBookigForm(@PathVariable Long id, BookingForm bookingForm) {
+    public String showBookingForm(@PathVariable Long id, BookingForm bookingForm) {
 
         bookingForm = bookingService.getEventSummary(bookingForm, id);
         return "booking/booking-form";
@@ -45,7 +45,7 @@ public class BookingTemplateProvider {
 
         try {
             Long bookingId = bookingService.saveBooking(bookingForm, id);
-            BookingConfirmationForm bookingConfirmationForm = bookingService.getBookingSummery(bookingId);
+            BookingConfirmationForm bookingConfirmationForm = bookingService.getBookingSummary(bookingId);
 
             System.out.print("bookingConfirmationForm.getFirstName(): " + bookingConfirmationForm.getFirstName());
 

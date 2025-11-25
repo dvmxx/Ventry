@@ -208,7 +208,7 @@ public class BookingServiceImplementation implements BookingService {
     }
 
     @Transactional
-    public BookingConfirmationForm getBookingSummery(Long bookingId) {
+    public BookingConfirmationForm getBookingSummary(Long bookingId) {
 
         // Get booking and check if it exists
         Booking booking = bookingRepository.findBookingById(bookingId);
