@@ -6,7 +6,7 @@
  * General styles
  */
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     @apply font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text pb-1;
 }
 
@@ -20,6 +20,10 @@ h2 {
 
 h3 {
     @apply text-2xl;
+}
+
+h4 {
+    @apply text-lg;
 }
 
 hgroup p {
@@ -46,11 +50,15 @@ svg, img {
 }
 
 .gradient-pink {
-    @apply bg-gradient-to-br from-pink-50 to-purple-50;
+    @apply bg-linear-to-br from-pink-50 to-purple-50;
+}
+
+.widget {
+    @apply bg-linear-to-br from-pink-50 to-purple-50 rounded p-16 border-2 border-pink-200 shadow-lg;
 }
 
 .button-primary {
-    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-lg hover:shadow-xl w-fit cursor-pointer;
+    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-xl hover:shadow w-fit cursor-pointer;
 }
 
 .actions {
@@ -118,8 +126,16 @@ table .actions {
  * Forms
  */
 
+form {
+    @apply mb-8;
+}
+
 label {
     @apply cursor-pointer block select-none mb-4;
+}
+
+label > span {
+    @apply font-medium;
 }
 
 label:has(input[type='checkbox'], input[type='radio']) {
@@ -134,7 +150,7 @@ label:has([required]) > span:after {
 input,
 select,
 textarea {
-    @apply block w-full mt-1 p-2 border border-gray-300;
+    @apply block w-full mt-1 p-2 border border-gray-300 rounded;
 }
 
 input[type='checkbox'],

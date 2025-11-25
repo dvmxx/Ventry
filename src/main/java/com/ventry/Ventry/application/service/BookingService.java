@@ -10,17 +10,21 @@ import java.util.List;
 
 public interface BookingService {
     BookingDTO createBooking(CreateBookingDTO dto);
+
     BookingDTO findBookingById(Long bookingId);
+
     List<BookingDTO> findBookingByEventId(Long eventId);
+
     List<BookingDTO> findAll();
 
     List<ParticipantDTO> findParticipantByBookingId(Long bookingId);
 
     //old ones
     BookingForm getEventSummary(BookingForm bookingForm, Long eventId);
-    Long saveBooking(BookingForm bookingForm, Long eventId);
-    BookingConfirmationForm getBookingSummery(Long bookingId);
 
+    Long saveBooking(BookingForm bookingForm, Long eventId);
+
+    BookingConfirmationForm getBookingSummary(Long bookingId);
 
 
 }

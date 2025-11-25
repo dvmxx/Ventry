@@ -3,7 +3,7 @@ package com.ventry.Ventry.presentation.ui.form;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.infrastructure.entity.EventCategoryEntity;
-import com.ventry.Ventry.validation.ValidDateRange;
+import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
