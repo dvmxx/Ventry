@@ -1,4 +1,4 @@
-package com.ventry.Ventry.validation;
+package com.ventry.Ventry.application.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
