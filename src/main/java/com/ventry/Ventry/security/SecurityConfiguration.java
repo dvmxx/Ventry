@@ -57,8 +57,8 @@ class SecurityConfiguration {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/login").permitAll()
-                        .requestMatchers("/swagger-ui/**").permitAll()
-                        .requestMatchers("v3/api-docs/**").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
+                        .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
                         // All other request need authentication
                         .anyRequest().authenticated());
         httpSecurity.addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
