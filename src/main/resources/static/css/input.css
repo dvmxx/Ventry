@@ -157,3 +157,5 @@ input[type='checkbox'],
 input[type='radio'] {
     @apply inline w-auto mr-2 mt-0;
 }
+
+
