@@ -1,4 +1,4 @@
-package com.ventry.Ventry.infrastructure.security;
+package com.ventry.Ventry.security.user;
 
 import java.util.Collection;
 
@@ -8,9 +8,6 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
-import com.ventry.Ventry.infrastructure.entity.UserEntity;
-import com.ventry.Ventry.infrastructure.jpa.JPAUserRepository;
 
 import io.jsonwebtoken.lang.Collections;
 
@@ -22,7 +19,7 @@ public class UserDetailsServiceImplementation implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserEntity user = userRepository.findByUserName(username);
+        UserEntity user = userRepository.findByUsername(username);
         if (user == null) {
             throw new UsernameNotFoundException("User not found with username: " + username);
         }

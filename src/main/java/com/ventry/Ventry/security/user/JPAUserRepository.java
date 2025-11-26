@@ -1,11 +1,9 @@
-package com.ventry.Ventry.infrastructure.jpa;
+package com.ventry.Ventry.security.user;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.ventry.Ventry.infrastructure.entity.UserEntity;
-
 public interface JPAUserRepository extends JpaRepository<UserEntity, Long> {
-    UserEntity findByUserName(String username);
+    UserEntity findByUsername(String username);
 
     boolean existsByUsername(String username);
 }

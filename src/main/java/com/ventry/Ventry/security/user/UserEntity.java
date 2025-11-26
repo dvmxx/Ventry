@@ -1,4 +1,4 @@
-package com.ventry.Ventry.infrastructure.entity;
+package com.ventry.Ventry.security.user;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

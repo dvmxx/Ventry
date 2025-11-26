@@ -1,4 +1,4 @@
-package com.ventry.Ventry.infrastructure.security;
+package com.ventry.Ventry.security;
 
 import java.io.IOException;
 
@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
+import com.ventry.Ventry.security.user.UserDetailsServiceImplementation;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
