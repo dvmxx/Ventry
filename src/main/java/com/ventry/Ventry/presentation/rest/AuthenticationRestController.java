@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation.rest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -13,7 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ventry.Ventry.security.JwtUtils;
 import com.ventry.Ventry.security.user.JPAUserRepository;
+import com.ventry.Ventry.security.user.LoginRequest;
 import com.ventry.Ventry.security.user.UserEntity;
+
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -31,7 +36,7 @@ public class AuthenticationRestController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @PostMapping("/signup")
+    @PostMapping("/createUser")
     public String registerUser(@RequestBody UserEntity user) {
         if (userRepository.existsByUsername(user.getUsername())) {
             return "User already exists!";
@@ -47,14 +52,28 @@ public class AuthenticationRestController {
         return "User was successfully registered!";
     }
 
-    @PostMapping("/signin")
-    public String authenticateUser(@RequestBody UserEntity user) {
+    @PostMapping("/login")
+    public ResponseEntity<String> authenticateUser(@RequestBody LoginRequest loginRequest,
+            HttpServletResponse loginResponse) {
         Authentication authentication = authenticationManager
-                .authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+                .authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUsername(),
+                        loginRequest.getPassword()));
 
         // Get username from the authentication principal not directly from the user
         final UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-        return jwtUtils.generateJwtToken(userDetails.getUsername());
+        String jwt = jwtUtils.generateJwtToken(userDetails.getUsername());
+
+        // Set JWT as a cookie (HTTP Only?)
+        Cookie cookie = new Cookie("jwtToken", jwt);
+        // Set the cookie for the whole application
+        cookie.setPath("/");
+        cookie.setHttpOnly(true);
+        // Set expiration (Devide by 1000 because this method uses seconds)
+        cookie.setMaxAge(jwtUtils.getJwtExpirationMs() / 1000);
+        // This flag is only needed for HTTPS/TLS connections
+        // cookie.setSecure(true);
+        loginResponse.addCookie(cookie);
+        return ResponseEntity.ok("Login was successfull!");
     }
 
 }
