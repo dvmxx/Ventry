@@ -1,6 +1,5 @@
 package com.ventry.Ventry.security;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
