@@ -5,8 +5,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
-import com.ventry.Ventry.security.user.UserDetailsServiceImplementation;
-
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -22,9 +20,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebMvc
 @EnableMethodSecurity
 class SecurityConfiguration {
-
-    @Autowired
-    private UserDetailsServiceImplementation userDetailsService;
 
     @Autowired
     private AuthEntryPointJwt authEntryPointJwt;
