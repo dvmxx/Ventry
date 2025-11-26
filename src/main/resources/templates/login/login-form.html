@@ -5,7 +5,24 @@
 
 <div th:fragment="content">
     <div class="wrapper py-10">
+        <a th:href="@{/}" class="flex items-center gap-2 opacity-70 hover:opacity-100 transition">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="w-6 h-6 stroke-pink-500"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+
+            <span class="text-sm text-pink-500">Go back to homescreen</span>
+        </a>
+
+
         <div class="max-w-md mx-auto flex flex-col justify-center" style="min-height: 60vh;">
+
+
         <header class="flex justify-between items-start mb-8">
             <hgroup>
                 <h1>Login</h1>
@@ -29,10 +46,32 @@
                 <a class="button-primary rainbow self-center" th:href="@{/}">Login</a>
             </div>
         </form>
+    </div>
 
+        <div class="flex items-center gap-4 w-full justify-center mt-10">
+            <div class="flex flex-col items-center opacity-90">
+                <svg class="logo" viewBox="0 0 10417 10417" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="hairGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ec4899"/>   <!-- Pink oben -->
+                            <stop offset="100%" stop-color="#a855f7"/> <!-- Lila unten -->
+                        </linearGradient>
+                    </defs>
 
+                    <!-- Kopf + Haare -->
+                    <path d="M5208.33,3334.27c1131.74,0 2050.57,918.827 2050.57,2050.56c-0,1909.47 689.589,3246.55 -0,3181.75c-124.807,-11.728 -25.271,215.158 -326.996,368.98c-89.446,45.601 -712.311,152.224 -712.311,-366.614c-0,-58.848 -160.21,-3087.04 -378.914,-3184.12c-2.097,-0.93 -1965.44,-1.369 -1968.59,0c-81.631,35.496 -162.261,989.446 224.265,1723.69c237.126,450.446 649.345,672.006 1111.98,800.95c533.314,148.644 394.42,743.532 160.842,841.283c-199.711,83.577 -312.368,-364.039 -624.283,-0c-156.027,182.099 -413.716,144.354 -554.065,-0c-422.779,-434.842 -775.439,-156.611 -938.742,-184.176c-692.856,-116.949 -94.316,-1624.95 -94.316,-3181.75c0,-1131.74 918.827,-2050.56 2050.56,-2050.56Z"
+                          fill="url(#hairGradient)"/>
+
+                    <!-- Augen --> <circle cx="4550.7" cy="6341.41" r="148.845" style="fill:#212121;"/> <circle cx="5528.82" cy="6341.41" r="148.845" style="fill:#212121;"/>
+
+                    <!-- Mund --> <path d="M5582.77,7083.43c8.179,-38.46 46.043,-63.043 84.502,-54.864c38.46,8.179 63.043,46.043 54.864,84.502c0,0 -19.488,92.961 -77.851,181.851c-41.685,63.487 -102.666,123.984 -187.116,152.968c-278.493,95.58 -508.504,-92.957 -508.504,-92.957c-30.394,-24.944 -34.819,-69.872 -9.876,-100.266c24.944,-30.394 69.872,-34.82 100.266,-9.876c0,0 168.169,138.239 371.861,68.331c52.238,-17.928 88.479,-57.131 114.264,-96.402c42.839,-65.245 57.59,-133.287 57.59,-133.287Z" style="fill:#212121;"/>
+                </svg>
+                <p class="mt-4 mb-10 text-center text-lg font-semibold whitespace-nowrap">Forgot your password?
+                    <button class="ml-2 px-3 py-1 rounded-full bg-pink-500 text-white hover:bg-pink-600 transition">Click here!</button>
+                </p>
+            </div>
+        </div>
     </div>
 </div>
-
 
 </html>
