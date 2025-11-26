@@ -2,6 +2,8 @@ package com.ventry.Ventry.security.user;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,6 +21,9 @@ public class UserEntity {
     private String lastName;
     private String firstName;
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
 
     public UserEntity() {
     }
@@ -56,6 +61,10 @@ public class UserEntity {
         return email;
     }
 
+    public UserRole getRole() {
+        return role;
+    }
+
     // Setters
     public void setId(Long id) {
         this.id = id;
@@ -79,5 +88,9 @@ public class UserEntity {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
     }
 }
