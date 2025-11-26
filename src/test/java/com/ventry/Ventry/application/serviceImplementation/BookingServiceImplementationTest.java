@@ -1,7 +1,5 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
-//Test service with mocked dependencies (white-box unit testing)
-
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
@@ -27,6 +25,8 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+
+//Test service with mocked dependencies (white-box unit testing)
 
 @ExtendWith(MockitoExtension.class)
 public class BookingServiceImplementationTest {
@@ -121,7 +121,7 @@ public class BookingServiceImplementationTest {
         //Given
         when(eventRepository.findEventById(1L)).thenReturn(testEvent);
         when(eventRepository.getAvailableCapacityForEvent(1L)).thenReturn(10);
-        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking);
+        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); //any kind of event
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
 
         //When
@@ -133,6 +133,7 @@ public class BookingServiceImplementationTest {
         assertEquals(2, result.numberOfParticipants());
         assertEquals(new BigDecimal("220.00"), result.totalPrice());
 
+        //check again if it really is like that
         verify(eventRepository).findEventById(1L);
         verify(eventRepository).getAvailableCapacityForEvent(1L);
         verify(bookingRepository).saveBooking(any(Booking.class));
@@ -147,7 +148,7 @@ public class BookingServiceImplementationTest {
         when(eventRepository.findEventById(999L)).thenReturn(emptyEvent);
 
         CreateBookingDTO invalidDto = new CreateBookingDTO(
-                999L,
+                999L,   //non-existent event id
                 createBookingDTO.customer(),
                 "Visa",
                 2,
@@ -159,7 +160,7 @@ public class BookingServiceImplementationTest {
         });
 
         verify(eventRepository).findEventById(999L);
-        verify(bookingRepository, never()).saveBooking(any(Booking.class));
+        verify(bookingRepository, never()).saveBooking(any(Booking.class)); //verify booking was never saved when event doesn't exist
     }
 
     @Test
@@ -207,7 +208,7 @@ public class BookingServiceImplementationTest {
         });
 
         verify(bookingRepository).findBookingById(999L);
-        verify(bookingDtoMapper, never()).toDto(any(Booking.class));
+        verify(bookingDtoMapper, never()).toDto(any(Booking.class)); //shouldn't map
     }
 
     @Test
@@ -240,7 +241,7 @@ public class BookingServiceImplementationTest {
         List<BookingDTO> result = bookingService.findAll();
 
         //Then
-        assertNotNull(result);
+        assertNotNull(result); //empty list, not null
         assertEquals(0, result.size());
 
         verify(bookingRepository).findAllBookings();
@@ -251,6 +252,7 @@ public class BookingServiceImplementationTest {
         //Given
         when(eventRepository.findEventById(1L)).thenReturn(testEvent);
         when(eventRepository.getAvailableCapacityForEvent(1L)).thenReturn(10);
+        //intercept save booking call then verify calculated prices
         when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> { Booking booking = invocation.getArgument(0);
         //verify prices calculation
             assertEquals(new BigDecimal("200.00"), booking.getParticipantsPrice()); //2 * 100
