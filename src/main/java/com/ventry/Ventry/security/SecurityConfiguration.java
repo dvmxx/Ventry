@@ -52,7 +52,14 @@ class SecurityConfiguration {
                 // Set the session to statless (as JWTs are used)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Set public endpoints and require authentication for all others
-                .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/auth/**", "/login").permitAll()
+                .authorizeHttpRequests(authorize -> authorize
+                        // Endpoints that dont need authentication
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/login").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("v3/api-docs/**").permitAll()
+                        // All other request need authentication
                         .anyRequest().authenticated());
         httpSecurity.addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
         return httpSecurity.build();
