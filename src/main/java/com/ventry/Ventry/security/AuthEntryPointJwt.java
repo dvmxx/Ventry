@@ -1,4 +1,4 @@
-package com.ventry.Ventry.infrastructure.security;
+package com.ventry.Ventry.security;
 
 import java.io.IOException;
 

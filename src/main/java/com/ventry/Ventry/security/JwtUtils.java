@@ -1,4 +1,4 @@
-package com.ventry.Ventry.infrastructure.security;
+package com.ventry.Ventry.security;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
@@ -6,36 +6,28 @@ import java.util.Date;
 import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
 
 @Component
 public class JwtUtils {
 
-    // Get values from application.properties
-    @Value("${jwt.secret}")
-    private String jwtSecret;
+    private final SecretKey key;
+    private final int jwtExpirationMs;
 
-    @Value("${jwt.expiration}")
-    private int jwtExpirationMs;
+    // Constructor to inject application property values
+    public JwtUtils(@Value("${jwt.secret}") String jwtSecret, @Value("${jwt.expiration}") int jwtExpirationMs) {
 
-    // Create secret key after instantiation of the class
-    private SecretKey key;
+        this.jwtExpirationMs = jwtExpirationMs;
 
-    @PostConstruct
-    public void init() {
-        this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        // Decoding the base64 secret and creating a key
+        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+        this.key = Keys.hmacShaKeyFor(keyBytes);
+
     }
-
-    //
-    // private SecretKey getSigningKey() {
-    // return this.key;
-    // }
 
     public String generateJwtToken(String username) {
         return Jwts.builder()

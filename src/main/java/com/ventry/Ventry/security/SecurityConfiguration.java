@@ -1,9 +1,12 @@
-package com.ventry.Ventry.infrastructure.security;
+package com.ventry.Ventry.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+
+import com.ventry.Ventry.security.user.UserDetailsServiceImplementation;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -26,10 +29,8 @@ class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt authEntryPointJwt;
 
-    @Bean
-    public AuthTokenFilter authenticationJwtTokenFilter() {
-        return new AuthTokenFilter();
-    }
+    @Autowired
+    private AuthTokenFilter authTokenFilter;
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfiguration) throws Exception {
@@ -51,9 +52,9 @@ class SecurityConfiguration {
                 // Set the session to statless (as JWTs are used)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Set public endpoints and require authentication for all others
-                .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/auth/**", "/home").permitAll()
+                .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/auth/**", "/login").permitAll()
                         .anyRequest().authenticated());
-        httpSecurity.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
+        httpSecurity.addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
         return httpSecurity.build();
     }
 }
