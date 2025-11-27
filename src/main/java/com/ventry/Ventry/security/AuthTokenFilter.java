@@ -14,6 +14,7 @@ import com.ventry.Ventry.security.user.UserDetailsServiceImplementation;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -31,7 +32,7 @@ class AuthTokenFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         try {
             // Get the token
-            String jwt = parseJwt(request);
+            String jwt = parseJwtFromCookie(request);
 
             // Check and validate token
             if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
@@ -64,6 +65,20 @@ class AuthTokenFilter extends OncePerRequestFilter {
         if (requestHeader != null && requestHeader.startsWith("Bearer ")) {
             // Return the token
             return requestHeader.substring(7); // "Bearer " has 7 characters
+        }
+        return null;
+    }
+
+    private String parseJwtFromCookie(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+
+        final String JWT_COOKIE_NAME = "jwtToken";
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (JWT_COOKIE_NAME.equals(cookie.getName())) {
+                    return cookie.getValue();
+                }
+            }
         }
         return null;
     }

@@ -13,26 +13,52 @@
             </hgroup>
         </header>
 
-            <form class="widget" method="post">
+            <form class="widget" method="post" id="loginForm">
             <div class="flex flex-col gap-4">
 
                 <label class="flex flex-col">
-                    <span class="mb-1">Email</span>
-                    <input class="input" type="email" placeholder="e.g. miri.fee@hyperfemmelesbian.gay">
+                    <span class="mb-1">Username</span>
+                    <input id="username" class="input" type="text" placeholder="e.g. miri.fee@hyperfemmelesbian.gay">
                 </label>
 
                 <label class="flex flex-col">
                     <span class="mb-1">Password</span>
-                    <input class="input" type="password" placeholder="Password">
+                    <input id="password" class="input" type="password" placeholder="Password">
                 </label>
 
-                <a class="button-primary rainbow self-center" th:href="@{/}">Login</a>
+                <a id="submit" class="button-primary rainbow self-center" th:href="@{/}">Login</a>
             </div>
         </form>
 
 
     </div>
 </div>
+<script>
+    document.getElementById('submit').addEventListener('click', (e) =>  {
+        e.preventDefault(); 
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
 
-
+        fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username: username, password: password })
+        })
+        .then(response => {
+            if (response.ok) {
+                window.location.href = '/';
+            } else if (response.status === 401) {
+                alert('Invalid username or password.');
+            } else {
+                alert('Login failed. Please try again.');
+            }
+        })
+        .catch(error => {
+            alert('Network error during login.');
+            console.error('Fetch error:', error);
+        });
+    });
+</script>
 </html>
