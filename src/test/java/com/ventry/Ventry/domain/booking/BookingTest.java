@@ -72,7 +72,7 @@ public class BookingTest {
     void isEmpty_WithEmptyCustomer() {
         //Given
         Customer emptyCustomer = new Customer();
-        emptyCustomer.setFirstName("");
+        emptyCustomer.setFirstName(""); //empty string, not null
         Booking emptyBooking = new Booking();
         emptyBooking.setCustomer(emptyCustomer);
 
