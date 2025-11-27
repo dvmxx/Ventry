@@ -8,7 +8,8 @@
         <header class="flex justify-between items-start mb-8">
             <hgroup>
                 <h1>Check-in</h1>
-                <p th:text="|Event's for the ${date}|"></p>
+                    <p>Event's for the</p>
+                    <input th:value="${date}" type="date" onchange="window.location.href = '/checkins?date=' + this.value">
             </hgroup>
         </header>
 
