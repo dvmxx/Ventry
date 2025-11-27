@@ -129,3 +129,10 @@ VALUES (1, 'HIK-2025-VBG-1',
 -- Reset the sequence to start from 11 for future inserts
 SELECT setval('event_entity_id_seq', 11, false);
 
+-- User inserts
+INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (1, 'backoffice@ventry.at', 'back', 'office', '$2a$10$RA9fbcrlX9Oaqco/2wpcR.dinIk240THu4XXhLsfUA6SR5VuFr5Cy', 'ROLE_BACKOFFICE', 'backoffice');
+INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (3, 'user@ventry.at', 'user', 'user', '$2a$10$pJMscUcVXzw59qTI7Y15DO3kDehs60eGYZufhDhbKZK6M0qQrb.J.', 'ROLE_USER', 'user');
+INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (2, 'frontoffice@ventry.at', 'front', 'office', '$2a$10$MNUSxTBxdQE6qTQGdif9CuqRvTSuKehxGIsefh0BCBO3eMFKRKezC', 'ROLE_FRONTOFFICE', 'frontoffice');
+INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (4, 'admin@ventry.at', 'admin', 'admin', '$2a$10$shO60XheWwiGZGArH65VEOwu/3cw3Gebb3GvR.MUTItatUGFr4Any', 'ROLE_ADMINISTRATOR', 'admin');
+
+
