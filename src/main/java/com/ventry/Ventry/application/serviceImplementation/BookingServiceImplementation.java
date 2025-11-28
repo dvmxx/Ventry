@@ -107,45 +107,6 @@ public class BookingServiceImplementation implements BookingService {
         return bookingDtoMapper.toDtoList(bookings);
     }
 
-    //old
-    @Transactional
-    public BookingForm getEventSummary(BookingForm bookingForm, Long eventId) {
-
-        Event event = eventRepository.findEventById(eventId);
-        if (event.isEmpty()) {
-            throw new RuntimeException("Booking not found!");
-        }
-
-        // Event display information
-        bookingForm.setEventId(event.getId());
-        bookingForm.setEventName(event.getName());
-        bookingForm.setEventOrganizer(event.getOrganizer());
-        bookingForm.setEventDescription(event.getDescription());
-        bookingForm.setEventCategory(event.getCategory());
-        bookingForm.setEventStartDate(event.getStartDate());
-        bookingForm.setEventStartTime(event.getStartTime());
-        bookingForm.setEventEndDate(event.getEndDate());
-        bookingForm.setEventEndTime(event.getEndTime());
-        bookingForm.setEventDuration(event.calculateEventDuration());
-        bookingForm.setEventLocation(event.getLocation());
-        bookingForm.setEventMaxParticipants(event.getMaxParticipants());
-        bookingForm.setEventFreeParticipants(eventRepository.getAvailableCapacityForEvent(eventId));
-        bookingForm.setEventPrice(event.getPrice());
-        bookingForm.setEventRequirement(event.getRequirement());
-        bookingForm.setEventEquipment(event.getEquipment());
-        bookingForm.setEventAdditionalPackage(event.getAdditionalPackage());
-
-        // Default values for inputs
-        bookingForm.setParticipants(1);
-        bookingForm.setAdditionalPackageAmount(0);
-        bookingForm.setPrice(event.getPrice());
-        bookingForm.setEventAdditionalPackagePrice(event.getAdditionalPackagePrice());
-        bookingForm.setPackagePrice(new BigDecimal("0.0"));
-        bookingForm.setParticipantPrice(event.getPrice());
-
-        return bookingForm;
-    }
-
     @Transactional
     @Override
     public Long saveBooking(BookingForm bookingForm, Long eventId) {

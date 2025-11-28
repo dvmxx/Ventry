@@ -21,8 +21,6 @@ public interface BookingService {
 
     List<ParticipantDTO> findParticipantByBookingId(Long bookingId);
 
-    BookingForm getEventSummary(BookingForm bookingForm, Long eventId);
-
     Long saveBooking(BookingForm bookingForm, Long eventId);
 
 }
