@@ -18,6 +18,7 @@ import com.ventry.Ventry.application.dto.event.EventDTO;
 import com.ventry.Ventry.application.mapper.EventDtoMapper;
 import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.event.EventCategory;
 import com.ventry.Ventry.domain.repository.EventRepository;
 
 @Service
@@ -94,6 +95,11 @@ public class EventServiceImplementation implements EventService {
         return Arrays.stream(files)
                 .map(file -> "/events/" + eventId + "/" + file.getName())
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public EventCategory[] getEventCategories() {
+        return EventCategory.values();
     }
 
 }

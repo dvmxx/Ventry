@@ -30,7 +30,7 @@
                             <span>Event category</span>
                             <select required th:field="*{category}">
                                 <option value="">-</option>
-                                <option th:each="cat : *{eventCategories}"
+                                <option th:each="cat : ${eventCategories}"
                                         th:text="${cat.displayName}"
                                         th:value="${cat}">
                                 </option>

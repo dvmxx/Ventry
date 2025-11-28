@@ -1,6 +1,6 @@
-package com.ventry.Ventry.infrastructure.entity;
+package com.ventry.Ventry.domain.event;
 
-public enum EventCategoryEntity {
+public enum EventCategory {
     HIKING("Hiking"),
     SWIMMING("Swimming"),
     CYCLING("Cycling"),
@@ -10,7 +10,7 @@ public enum EventCategoryEntity {
 
     private final String displayName;
 
-    EventCategoryEntity(String displayName) {
+    EventCategory(String displayName) {
         this.displayName = displayName;
     }
 

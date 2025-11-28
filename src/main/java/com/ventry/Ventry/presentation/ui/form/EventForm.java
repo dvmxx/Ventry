@@ -1,8 +1,5 @@
 package com.ventry.Ventry.presentation.ui.form;
 
-import com.ventry.Ventry.infrastructure.entity.EventEntity;
-import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.infrastructure.entity.EventCategoryEntity;
 import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -176,28 +173,5 @@ public class EventForm {
                 ", startTime=" + startTime + ", endTime=" + endTime + ", price=" + price +
                 ", requirement='" + requirement + "', equipment='" + equipment +
                 "', additionalPackage='" + additionalPackage + "'}";
-    }
-
-    public Event toEvent() {
-        return new Event(
-                this.organizer,
-                this.name,
-                this.description,
-                this.minParticipants,
-                this.maxParticipants,
-                this.location,
-                this.startDate,
-                this.endDate,
-                this.startTime,
-                this.endTime,
-                this.price,
-                this.category,
-                this.requirement,
-                this.equipment,
-                this.additionalPackage);
-    }
-
-    public EventCategoryEntity[] getEventCategories() {
-        return EventCategoryEntity.values();
     }
 }
