@@ -97,6 +97,12 @@
                                 <div class="pl-2" th:text="*{#temporals.format(event.startTime, 'HH:mm')}"></div>
                             </div>
                         </div>
+                        <div class="flex py-2" title="Duration">
+                            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="px-2" th:text="*{event.duration}"></div>
+                        </div>
                         <div class="flex justify-start items-center py-2" title="Location">
                             <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round"/>

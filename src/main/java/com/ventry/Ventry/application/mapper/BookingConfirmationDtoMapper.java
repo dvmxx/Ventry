@@ -73,6 +73,7 @@ public class BookingConfirmationDtoMapper {
                 event.getEndDate(),
                 event.getStartTime(),
                 event.getEndTime(),
+                event.calculateEventDuration(),
                 event.getCategory(),
                 event.getRequirement(),
                 event.getEquipment(),

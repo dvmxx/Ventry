@@ -29,6 +29,7 @@ public record BookingConfirmationDTO(
             LocalDate endDate,
             LocalTime startTime,
             LocalTime endTime,
+            String duration,
             String category,
             String requirement,
             String equipment,
