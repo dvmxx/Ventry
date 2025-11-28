@@ -84,31 +84,11 @@ public class BookingTemplateProvider {
         }
 
         EventSummaryDTO summary = eventSummaryDtoMapper.toDto(event);
-
-        bookingForm.setEventId(summary.id());
-        bookingForm.setEventName(summary.name());
-        bookingForm.setEventOrganizer(summary.organizer());
-        bookingForm.setEventDescription(summary.description());
-        bookingForm.setEventCategory(summary.category());
-        bookingForm.setEventStartDate(summary.startDate());
-        bookingForm.setEventStartTime(summary.startTime());
-        bookingForm.setEventEndDate(summary.endDate());
-        bookingForm.setEventEndTime(summary.endTime());
-        bookingForm.setEventDuration(summary.duration());
-        bookingForm.setEventLocation(summary.location());
-        bookingForm.setEventMaxParticipants(summary.maxParticipants());
-        bookingForm.setEventFreeParticipants(summary.availableCapacity());
-        bookingForm.setEventPrice(summary.price());
-        bookingForm.setEventRequirement(summary.requirement());
-        bookingForm.setEventEquipment(summary.equipment());
-        bookingForm.setEventAdditionalPackage(summary.additionalPackage());
-        bookingForm.setEventAdditionalPackagePrice(summary.additionalPackagePrice());
+        bookingFormMapper.populateEventFields(bookingForm, summary);
 
         bookingForm.setParticipants(1);
         bookingForm.setAdditionalPackageAmount(0);
-        bookingForm.setPrice(summary.price());
         bookingForm.setPackagePrice(BigDecimal.ZERO);
-        bookingForm.setParticipantPrice(summary.price());
     }
 
 }
