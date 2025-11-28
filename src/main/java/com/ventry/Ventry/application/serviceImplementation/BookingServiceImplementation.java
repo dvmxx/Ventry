@@ -60,11 +60,27 @@ public class BookingServiceImplementation implements BookingService {
         BigDecimal participantsPrice = event.getPrice().multiply(new BigDecimal(dto.numberOfParticipants()));
         BigDecimal packagesPrice = event.getAdditionalPackagePrice().multiply(new BigDecimal(dto.numberOfPackages()));
 
-        //map dto to domain
-        Booking booking = bookingDtoMapper.toDomain(dto);
-        booking.setBookingDate(LocalDateTime.now());
-        booking.setParticipantsPrice(participantsPrice);
-        booking.setPackagesPrice(packagesPrice);
+        //create booking from dto
+        Booking booking = new Booking(
+                dto.eventId(),
+                new com.ventry.Ventry.domain.booking.Customer(
+                        dto.customer().firstName(),
+                        dto.customer().lastName(),
+                        dto.customer().email(),
+                        dto.customer().phone(),
+                        dto.customer().address(),
+                        dto.customer().city(),
+                        dto.customer().state(),
+                        dto.customer().zip(),
+                        dto.customer().country()
+                ),
+                LocalDateTime.now(),
+                dto.paymentMethod(),
+                dto.numberOfParticipants(),
+                dto.numberOfPackages(),
+                participantsPrice,
+                packagesPrice
+        );
 
         //save
         Booking savedBooking = bookingRepository.saveBooking(booking);
