@@ -63,16 +63,24 @@
               </button>
 
               <!-- Dropdown -->
-              <div id="userMenu" class="dropdown-widget hidden absolute right-0 mt-2 w-40 text-black">
-                <a href="/login" class="block px-4 py-2 rounded hover:bg-pink-100">Login</a>
-                <div sec:authorize="isAuthenticated()">
-                  <a href="/user" th:text="${#authentication.name}" class="block px-4 py-2 rounded hover:bg-pink-100">Profile</a>
-                </div>
-                <a href="/logout" class="block px-4 py-2 rounded hover:bg-pink-100">Logout</a>
-              </div>
-            </div>
+                <div id="userMenu" class="dropdown-widget absolute right-0 mt-2 w-40 text-black">
 
+                    <div sec:authorize="isAuthenticated()">
+                        <span class="block px-4 py-2 text-sm text-pink-500">
+                        You are logged in!
+                        </span>
+
+                        <a href="/login" th:text="${#authentication.name}" class="block px-4 py-2 rounded hover:bg-pink-100"></a>
+                        <a href="/logout" class="block px-4 py-2 rounded hover:bg-pink-100">Logout</a>
+                    </div>
+
+                    <div sec:authorize="!isAuthenticated()">
+                        <a href="/login" class="block px-4 py-2 rounded hover:bg-pink-100">Login</a>
+                    </div>
+                </div>
+            </div>
             <script src="/js/userMenu.js"></script>
+
           </div>
         </div>
       </nav>
