@@ -1,5 +1,6 @@
 package com.ventry.Ventry.presentation.ui.template;
 
+import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.service.BookingService;
@@ -50,8 +51,9 @@ public class BookingTemplateProvider {
         try {
             CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
             BookingDTO booking = bookingService.createBooking(dto);
+            BookingConfirmationDTO confirmation = bookingService.getBookingConfirmation(booking.id());
 
-            model.addAttribute("booking", booking);
+            model.addAttribute("booking", confirmation);
 
             return "booking/booking-confirmation";
 

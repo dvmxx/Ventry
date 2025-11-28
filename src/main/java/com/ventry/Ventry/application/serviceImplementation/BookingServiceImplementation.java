@@ -1,8 +1,10 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
+import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
+import com.ventry.Ventry.application.mapper.BookingConfirmationDtoMapper;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.booking.Booking;
@@ -33,6 +35,9 @@ public class BookingServiceImplementation implements BookingService {
 
     @Autowired
     private BookingDtoMapper bookingDtoMapper;
+
+    @Autowired
+    private BookingConfirmationDtoMapper bookingConfirmationDtoMapper;
 
     @Autowired
     private BookingFormMapper bookingFormMapper;
@@ -66,6 +71,22 @@ public class BookingServiceImplementation implements BookingService {
 
         //to dto
         return bookingDtoMapper.toDto(savedBooking);
+    }
+
+    @Transactional
+    @Override
+    public BookingConfirmationDTO getBookingConfirmation(Long bookingId) {
+        Booking booking = bookingRepository.findBookingById(bookingId);
+        if (booking.getId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+        }
+
+        Event event = eventRepository.findEventById(booking.getEventId());
+        if (event.getId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        }
+
+        return bookingConfirmationDtoMapper.toDto(booking, event);
     }
 
     @Transactional

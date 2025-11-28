@@ -69,7 +69,7 @@
                                     stroke-linejoin="round"/>
                             <path d="M6 6h.008v.008H6V6Z" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <div class="px-2" th:text="*{eventCategory}"></div>
+                        <div class="px-2" th:text="*{event.category}"></div>
                     </div>
                     <div class="flex py-2" title="Organizer">
                         <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +78,7 @@
                                     stroke-linecap="round"
                                     stroke-linejoin="round"/>
                         </svg>
-                        <div class="px-2" th:text="*{eventOrganizer}"></div>
+                        <div class="px-2" th:text="*{event.organizer}"></div>
                     </div>
                     <div class="py-2">
                         <div class="text-lg font-bold mr-2">When & Where</div>
@@ -89,19 +89,13 @@
                                         stroke-linecap="round"
                                         stroke-linejoin="round"/>
                             </svg>
-                            <div class="px-2" th:text="*{#temporals.format(eventStartDate, 'dd.MM.yyyy')}"></div>
+                            <div class="px-2" th:text="*{#temporals.format(event.startDate, 'dd.MM.yyyy')}"></div>
                             <div class="flex">
                                 <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
-                                <div class="pl-2" th:text="*{#temporals.format(eventStartTime, 'HH:mm')}"></div>
+                                <div class="pl-2" th:text="*{#temporals.format(event.startTime, 'HH:mm')}"></div>
                             </div>
-                        </div>
-                        <div class="flex" title="Duration">
-                            <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <div class="px-2" th:text="*{eventDuration}" title="Duration"></div>
                         </div>
                         <div class="flex justify-start items-center py-2" title="Location">
                             <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -111,7 +105,7 @@
                                         stroke-linecap="round"
                                         stroke-linejoin="round"/>
                             </svg>
-                            <div class="px-2" th:text="*{eventLocation}"></div>
+                            <div class="px-2" th:text="*{event.location}"></div>
                         </div>
                     </div>
                 </div>
@@ -123,21 +117,21 @@
                     </div>
                     <div class="grid grid-cols-3 gap-4 flex justify-start items-center">
                         <div class="px-2">Participants</div>
-                        <div class="px-2" th:text="*{participants}"></div>
-                        <div class="px-2" th:text="|*{participantPrice}€|"></div>
+                        <div class="px-2" th:text="*{numberOfParticipants}"></div>
+                        <div class="px-2" th:text="|*{participantsPrice}€|"></div>
                     </div>
                     <div class="grid grid-cols-3 gap-4 flex justify-start items-center"
-                         th:if="${bookingConfirmationForm.additionalPackageAmount != 0}">
-                        <div class="px-2" th:text="*{eventAdditionalPackage}"></div>
-                        <div class="px-2" th:text="*{additionalPackageAmount}"></div>
-                        <div class="px-2" th:text="|*{packagePrice}€|"></div>
+                         th:if="*{numberOfPackages != 0}">
+                        <div class="px-2" th:text="*{event.additionalPackage}"></div>
+                        <div class="px-2" th:text="*{numberOfPackages}"></div>
+                        <div class="px-2" th:text="|*{packagesPrice}€|"></div>
                     </div>
 
                     <hr class="mb-2 mt-2">
 
                     <div class="grid grid-cols-2 gap-4 flex items-center">
                         <div class="text-2xl font-bold ml-2 flex justify-start">Total</div>
-                        <div class="text-2xl font-bold mr-2 flex justify-end" th:text="|*{price}€|"></div>
+                        <div class="text-2xl font-bold mr-2 flex justify-end" th:text="|*{totalPrice}€|"></div>
                     </div>
                 </div>
             </div>
