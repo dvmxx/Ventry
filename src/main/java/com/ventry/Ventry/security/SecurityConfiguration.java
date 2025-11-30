@@ -42,6 +42,7 @@ class SecurityConfiguration {
         // This completely ignores the following paths in the filter chain.
         return (web) -> web.ignoring().requestMatchers(
                 "/css/**",
+                "/js/**",
                 "/*.png",
                 "/*.svg",
                 "/*.ico");
