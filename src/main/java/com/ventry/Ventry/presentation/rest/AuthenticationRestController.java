@@ -68,12 +68,23 @@ public class AuthenticationRestController {
         // Set the cookie for the whole application
         cookie.setPath("/");
         cookie.setHttpOnly(true);
-        // Set expiration (Devide by 1000 because this method uses seconds)
+        // Set expiration (Divide by 1000 because this method uses seconds)
         cookie.setMaxAge(jwtUtils.getJwtExpirationMs() / 1000);
         // This flag is only needed for HTTPS/TLS connections
         // cookie.setSecure(true);
         loginResponse.addCookie(cookie);
-        return ResponseEntity.ok("Login was successfull!");
+        return ResponseEntity.ok("Login was successful!");
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(HttpServletResponse response) {
+        //Invalidation of JWT cookie by setting maxAge to 0
+        Cookie cookie = new Cookie("jwtToken", null);
+        cookie.setPath("/");
+        cookie.setHttpOnly(true);
+        cookie.setMaxAge(0); //expire cookie
+        response.addCookie(cookie);
+
+        return ResponseEntity.ok("Logout was successful!");
+    }
 }
