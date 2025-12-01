@@ -1,5 +1,6 @@
 package com.ventry.Ventry.domain.booking;
 
+import com.ventry.Ventry.domain.customer.Customer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -41,17 +42,6 @@ public class CustomerTest {
         assertEquals("London", customer.getState());
         assertEquals("4564", customer.getZip());
         assertEquals("England", customer.getCountry());
-    }
-
-    @Test
-    void setCustomerNumber_Success() {
-        //Given in @BeforeEach
-
-        //When
-        customer.setCustomerNumber("CUST-2025-003");
-
-        //Then
-        assertEquals("CUST-2025-003", customer.getCustomerNumber());
     }
 
     @Test
@@ -160,7 +150,7 @@ public class CustomerTest {
 
         //Then
         assertNotNull(emptyCustomer);
-        assertNull(emptyCustomer.getCustomerNumber());
+        assertNull(emptyCustomer.getId());
         assertNull(emptyCustomer.getFirstName());
     }
 

@@ -4,6 +4,7 @@ import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
 import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -45,4 +46,12 @@ public abstract class EventDtoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "eventNumber", ignore = true)
     public abstract Event toDomain(CreateEventDTO dto);
+
+    protected EventId mapToEventId(Long id) {
+        return id != null ? new EventId(id) : null;
+    }
+
+    protected Long mapToLong(EventId eventId) {
+        return eventId != null ? eventId.value() : null;
+    }
 }

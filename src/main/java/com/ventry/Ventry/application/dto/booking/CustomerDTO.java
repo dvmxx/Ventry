@@ -1,7 +1,7 @@
 package com.ventry.Ventry.application.dto.booking;
 
 public record CustomerDTO(
-        String customerNumber,
+        Long id,
         String firstName,
         String lastName,
         String email,
