@@ -152,7 +152,8 @@ public class BookingServiceImplementation implements BookingService {
     @Transactional
     public List<BookingDTO> findBookingByEventId(Long eventId) {
 
-        return new ArrayList<BookingDTO>();
+        List<Booking> bookings = bookingRepository.findBookingByEventId(new EventId(eventId));
+        return bookingDtoMapper.toDtoList(bookings);
     }
 
 }
