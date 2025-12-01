@@ -47,7 +47,7 @@ public class EventServiceImplementation implements EventService {
     @Transactional
     @Override
     public EventDTO findEventById(Long eventId) {
-        Event event = eventRepository.findEventById(eventId);
+        Event event = eventRepository.findEventById(new com.ventry.Ventry.domain.event.EventId(eventId));
         if (event.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
@@ -72,8 +72,8 @@ public class EventServiceImplementation implements EventService {
     }
 
     @Override
-    public List<String> getEventImages(Long eventId) {
-        File uploadsDir = new File("uploads/events/" + eventId);
+    public List<String> getEventImages(com.ventry.Ventry.domain.event.EventId eventId) {
+        File uploadsDir = new File("uploads/events/" + eventId.value());
 
         if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
             return new ArrayList<>();
@@ -93,7 +93,7 @@ public class EventServiceImplementation implements EventService {
         }
 
         return Arrays.stream(files)
-                .map(file -> "/events/" + eventId + "/" + file.getName())
+                .map(file -> "/events/" + eventId.value() + "/" + file.getName())
                 .collect(Collectors.toList());
     }
 

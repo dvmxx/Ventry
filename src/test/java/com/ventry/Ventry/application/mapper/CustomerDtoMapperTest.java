@@ -2,7 +2,8 @@ package com.ventry.Ventry.application.mapper;
 
 import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
 import com.ventry.Ventry.application.dto.booking.CustomerDTO;
-import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.customer.Customer;
+import com.ventry.Ventry.domain.customer.CustomerId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class CustomerDtoMapperTest {
                 "6850",
                 "Österreich"
         );
-        testCustomer.setCustomerNumber("CUST-2025-002");
+        testCustomer.setId(new CustomerId(1L));
 
         createCustomerDTO = new CreateCustomerDTO(
                 "Adriana",
@@ -57,7 +58,7 @@ public class CustomerDtoMapperTest {
 
         //Then
         assertNotNull(result);
-        assertEquals("CUST-2025-002", result.customerNumber());
+        assertEquals(1L, result.id());
         assertEquals("Adriana", result.firstName());
         assertEquals("Öl", result.lastName());
         assertEquals("adriana.oel@students.fhv.at", result.email());
@@ -78,7 +79,7 @@ public class CustomerDtoMapperTest {
 
         //Then
         assertNotNull(result);
-        assertNull(result.getCustomerNumber()); //@Mapping(target = "customerNumber", ignore = true)
+        assertNull(result.getId()); //@Mapping(target = "id", ignore = true)
         assertEquals("Adriana", result.getFirstName());
         assertEquals("Öl", result.getLastName());
         assertEquals("adriana.oel@students.fhv.at", result.getEmail());

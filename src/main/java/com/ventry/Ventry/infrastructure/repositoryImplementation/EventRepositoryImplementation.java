@@ -36,8 +36,8 @@ public class EventRepositoryImplementation implements EventRepository {
     }
 
     @Override
-    public Event findEventById(Long eventId) {
-        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId);
+    public Event findEventById(com.ventry.Ventry.domain.event.EventId eventId) {
+        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId.value());
 
         // Checking if event is present
         if (entityOptional.isPresent()) {
@@ -71,12 +71,12 @@ public class EventRepositoryImplementation implements EventRepository {
     }
 
     @Override
-    public int getAvailableCapacityForEvent(Long eventId) {
+    public int getAvailableCapacityForEvent(com.ventry.Ventry.domain.event.EventId eventId) {
         // Get booking count
-        int bookingCount = jpaBookingRepository.sumParticipantsByEventId(eventId);
+        int bookingCount = jpaBookingRepository.sumParticipantsByEventId(eventId.value());
 
         // Get event
-        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId);
+        Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId.value());
         if (entityOptional.isPresent()) {
             EventEntity entity = entityOptional.get();
             return entity.getMaxParticipants() - bookingCount;

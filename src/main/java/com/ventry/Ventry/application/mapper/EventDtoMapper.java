@@ -45,4 +45,12 @@ public abstract class EventDtoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "eventNumber", ignore = true)
     public abstract Event toDomain(CreateEventDTO dto);
+
+    protected com.ventry.Ventry.domain.event.EventId mapToEventId(Long id) {
+        return id != null ? new com.ventry.Ventry.domain.event.EventId(id) : null;
+    }
+
+    protected Long mapToLong(com.ventry.Ventry.domain.event.EventId eventId) {
+        return eventId != null ? eventId.value() : null;
+    }
 }

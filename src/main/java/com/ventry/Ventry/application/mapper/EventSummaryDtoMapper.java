@@ -22,4 +22,8 @@ public abstract class EventSummaryDtoMapper {
     public int getAvailableCapacity(Event event) {
         return eventRepository.getAvailableCapacityForEvent(event.getId());
     }
+
+    protected Long map(com.ventry.Ventry.domain.event.EventId eventId) {
+        return eventId != null ? eventId.value() : null;
+    }
 }

@@ -4,7 +4,7 @@ import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
 import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO.EventSummaryDTO;
 import com.ventry.Ventry.application.dto.booking.CustomerDTO;
 import com.ventry.Ventry.domain.booking.Booking;
-import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
 import org.springframework.stereotype.Component;
 
@@ -13,18 +13,18 @@ import java.math.BigDecimal;
 @Component
 public class BookingConfirmationDtoMapper {
 
-    public BookingConfirmationDTO toDto(Booking booking, Event event) {
+    public BookingConfirmationDTO toDto(Booking booking, Event event, Customer customer) {
         if (booking == null || event == null) {
             return null;
         }
 
-        CustomerDTO customerDTO = toCustomerDto(booking.getCustomer());
+        CustomerDTO customerDTO = toCustomerDto(customer);
         EventSummaryDTO eventSummaryDTO = toEventSummaryDto(event);
 
         BigDecimal totalPrice = booking.getParticipantsPrice().add(booking.getPackagesPrice());
 
         return new BookingConfirmationDTO(
-                booking.getId(),
+                booking.getId() != null ? booking.getId().value() : null,
                 generateBookingNumber(booking),
                 booking.getBookingDate(),
                 customerDTO,
@@ -44,7 +44,7 @@ public class BookingConfirmationDtoMapper {
         }
 
         return new CustomerDTO(
-                customer.getCustomerNumber(),
+                customer.getId() != null ? customer.getId().value() : null,
                 customer.getFirstName(),
                 customer.getLastName(),
                 customer.getEmail(),
@@ -63,7 +63,7 @@ public class BookingConfirmationDtoMapper {
         }
 
         return new EventSummaryDTO(
-                event.getId(),
+                event.getId() != null ? event.getId().value() : null,
                 event.getEventNumber(),
                 event.getName(),
                 event.getOrganizer(),
@@ -85,6 +85,6 @@ public class BookingConfirmationDtoMapper {
         if (booking.getId() == null) {
             return null;
         }
-        return "BKG-" + String.format("%06d", booking.getId());
+        return "BKG-" + String.format("%06d", booking.getId().value());
     }
 }

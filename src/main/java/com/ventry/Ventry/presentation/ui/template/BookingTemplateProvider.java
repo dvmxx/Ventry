@@ -78,7 +78,7 @@ public class BookingTemplateProvider {
     }
 
     private void populateEventSummary(BookingForm bookingForm, Long eventId) {
-        Event event = eventRepository.findEventById(eventId);
+        Event event = eventRepository.findEventById(new com.ventry.Ventry.domain.event.EventId(eventId));
         if (event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
