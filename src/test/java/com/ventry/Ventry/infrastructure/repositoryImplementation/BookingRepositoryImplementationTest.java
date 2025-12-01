@@ -3,8 +3,12 @@ package com.ventry.Ventry.infrastructure.repositoryImplementation;
 //Integration test with Spring context
 
 import com.ventry.Ventry.domain.booking.Booking;
-import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.EventId;
+import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.repository.BookingRepository;
+import com.ventry.Ventry.domain.repository.CustomerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +28,11 @@ public class BookingRepositoryImplementationTest {
     @Autowired
     private BookingRepository bookingRepository;
 
+    @Autowired
+    private CustomerRepository customerRepository;
+
     private Booking testBooking;
+    private CustomerId testCustomerId;
 
     @BeforeEach
     void init() {
@@ -41,9 +49,13 @@ public class BookingRepositoryImplementationTest {
                 "Österreich"
         );
 
+        // Save customer first to get ID
+        Customer savedCustomer = customerRepository.saveCustomer(customer);
+        testCustomerId = savedCustomer.getId();
+
         testBooking = new Booking(
-                1L, //assumption that event with ID 1 exists
-                customer,
+                new EventId(1L), //assumption that event with ID 1 exists
+                testCustomerId,
                 LocalDateTime.now(),
                 "PayPal",
                 2,
@@ -63,21 +75,20 @@ public class BookingRepositoryImplementationTest {
         //Then
         assertNotNull(savedBooking);
         assertNotNull(savedBooking.getId());
-        assertEquals(1L, savedBooking.getEventId());
+        assertEquals(new EventId(1L), savedBooking.getEventId());
         assertEquals("PayPal", savedBooking.getPaymentMethod());
         assertEquals(2, savedBooking.getNumberOfParticipants());
 
-        //Customer should be saved
-        assertNotNull(savedBooking.getCustomer());
-        assertNotNull(savedBooking.getCustomer().getCustomerNumber());
-        assertEquals("Luke", savedBooking.getCustomer().getFirstName());
+        //CustomerId should be preserved
+        assertNotNull(savedBooking.getCustomerId());
+        assertEquals(testCustomerId, savedBooking.getCustomerId());
     }
 
     @Test
     void findBookingById_Success() {
         //Given
         Booking savedBooking = bookingRepository.saveBooking(testBooking);
-        Long bookingId = savedBooking.getId();
+        BookingId bookingId = savedBooking.getId();
 
         //When
         Booking foundBooking = bookingRepository.findBookingById(bookingId);
@@ -93,7 +104,7 @@ public class BookingRepositoryImplementationTest {
     @Test
     void findBookingById_NotFound() {
         //Given
-        Long nonExistentId = 999999L;
+        BookingId nonExistentId = new BookingId(999999L);
 
         //When
         Booking result = bookingRepository.findBookingById(nonExistentId);
@@ -101,8 +112,7 @@ public class BookingRepositoryImplementationTest {
         //Then
         assertNotNull(result);
         assertNull(result.getId()); //empty booking has null ID
-        //cant call isEmpty() bc nullpointerex
-        assertNull(result.getCustomer()); //Customer is null in empty booking
+        assertTrue(result.isEmpty()); //CustomerId is null in empty booking
     }
 
     @Test
@@ -121,10 +131,12 @@ public class BookingRepositoryImplementationTest {
                 "6900",
                 "Österreich"
         );
+        Customer savedCustomer2 = customerRepository.saveCustomer(customer2);
+        CustomerId customerId2 = savedCustomer2.getId();
 
         Booking booking2 = new Booking(
-                1L,
-                customer2,
+                new EventId(1L),
+                customerId2,
                 LocalDateTime.now(),
                 "Mastercard",
                 3,
@@ -142,16 +154,4 @@ public class BookingRepositoryImplementationTest {
         assertTrue(bookings.size() >= 2); //At least the 2 test bookings
     }
 
-    @Test
-    void saveBooking_CustomerNumberGenerated() {
-        //Given in @BeforeEach
-
-        //When
-        Booking savedBooking = bookingRepository.saveBooking(testBooking);
-
-        //Then
-        assertNotNull(savedBooking.getCustomer().getCustomerNumber());
-        //Customer number should follow pattern (check if not empty)
-        assertFalse(savedBooking.getCustomer().getCustomerNumber().isEmpty());
-    }
 }

@@ -3,6 +3,9 @@ package com.ventry.Ventry.domain.booking;
 
 //Testing Booking domain model (business logic, getters/setters)
 
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.EventId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,26 +16,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BookingTest {
     private Booking booking;
-    private Customer customer;
+    private CustomerId customerId;
 
     @BeforeEach
     void init() {
         //Given
-        customer = new Customer(
-                "Jenna",
-                "Talia",
-                "jenna.talia@fhv.at",
-                "+43123456788",
-                "Thaliastraße 69",
-                "Bregenz",
-                "Vorarlberg",
-                "6900",
-                "Österreich"
-        );
+        customerId = new CustomerId(1L);
 
         booking = new Booking(
-                5L,
-                customer,
+                new EventId(5L),
+                customerId,
                 LocalDateTime.of(2025, 12, 1, 14, 0),
                 "Mastercard",
                 4,
@@ -48,8 +41,8 @@ public class BookingTest {
 
         //Then
         assertNotNull(booking);
-        assertEquals(5L, booking.getEventId());
-        assertEquals(customer, booking.getCustomer());
+        assertEquals(new EventId(5L), booking.getEventId());
+        assertEquals(customerId, booking.getCustomerId());
         assertEquals("Mastercard", booking.getPaymentMethod());
         assertEquals(4, booking.getNumberOfParticipants());
         assertEquals(3, booking.getNumberOfPackages());
@@ -58,7 +51,7 @@ public class BookingTest {
     }
 
     @Test
-    void isEmpty_WithValidCustomer() {
+    void isEmpty_WithValidCustomerId() {
         //Given in @BeforeEach
 
         //When
@@ -69,12 +62,9 @@ public class BookingTest {
     }
 
     @Test
-    void isEmpty_WithEmptyCustomer() {
+    void isEmpty_WithNullCustomerId() {
         //Given
-        Customer emptyCustomer = new Customer();
-        emptyCustomer.setFirstName(""); //empty string, not null
         Booking emptyBooking = new Booking();
-        emptyBooking.setCustomer(emptyCustomer);
 
         //When
         boolean result = emptyBooking.isEmpty();
@@ -88,10 +78,10 @@ public class BookingTest {
         //Given in @BeforeEach
 
         //When
-        booking.setId(999L);
+        booking.setId(new BookingId(999L));
 
         //Then
-        assertEquals(999L, booking.getId());
+        assertEquals(new BookingId(999L), booking.getId());
     }
 
     @Test
@@ -99,33 +89,23 @@ public class BookingTest {
         //Given in @BeforeEach
 
         //When
-        booking.setEventId(42L);
+        booking.setEventId(new EventId(42L));
 
         //Then
-        assertEquals(42L, booking.getEventId());
+        assertEquals(new EventId(42L), booking.getEventId());
     }
 
     @Test
-    void setCustomer_Success() {
+    void setCustomerId_Success() {
         //Given
-        Customer newCustomer = new Customer(
-                "Klee",
-                "Torres",
-                "klee.torres@gmail.com",
-                "+43987654321",
-                "Venusstraße 38",
-                "Dornbirn",
-                "Vorarlberg",
-                "6850",
-                "Österreich"
-        );
+        CustomerId newCustomerId = new CustomerId(42L);
 
         //When
-        booking.setCustomer(newCustomer);
+        booking.setCustomerId(newCustomerId);
 
         //Then
-        assertEquals(newCustomer, booking.getCustomer());
-        assertEquals("Klee", booking.getCustomer().getFirstName());
+        assertEquals(newCustomerId, booking.getCustomerId());
+        assertEquals(42L, booking.getCustomerId().value());
     }
 
     @Test
@@ -195,6 +175,6 @@ public class BookingTest {
         assertNotNull(emptyBooking);
         assertNull(emptyBooking.getId());
         assertNull(emptyBooking.getEventId());
-        assertNull(emptyBooking.getCustomer());
+        assertNull(emptyBooking.getCustomerId());
     }
 }

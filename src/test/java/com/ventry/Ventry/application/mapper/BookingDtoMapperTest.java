@@ -4,7 +4,10 @@ import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
 import com.ventry.Ventry.domain.booking.Booking;
-import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.EventId;
+import com.ventry.Ventry.domain.customer.Customer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,22 +31,11 @@ public class BookingDtoMapperTest {
     @BeforeEach
     void init() {
         //Given
-        Customer customer = new Customer(
-                "Adrian",
-                "Essig",
-                "adrian.essig@students.fhv.at",
-                "+43123456789",
-                "Hochschulstraße 1",
-                "Dornbirn",
-                "Vorarlberg",
-                "6850",
-                "Österreich"
-        );
-        customer.setCustomerNumber("CUST-2025-001");
+        CustomerId customerId = new CustomerId(1L);
 
         testBooking = new Booking(
-                10L,
-                customer,
+                new EventId(10L),
+                customerId,
                 LocalDateTime.of(2025, 11, 25, 10, 30),
                 "Visa",
                 3,
@@ -51,7 +43,7 @@ public class BookingDtoMapperTest {
                 new BigDecimal("300.00"),
                 new BigDecimal("50")
         );
-        testBooking.setId(200L);
+        testBooking.setId(new BookingId(200L));
 
         CreateCustomerDTO customerDTO = new CreateCustomerDTO(
                 "Adrian",
@@ -94,10 +86,8 @@ public class BookingDtoMapperTest {
         //Verify calc totalPrice
         assertEquals(new BigDecimal("350.00"), result.totalPrice());
 
-        //Verify customer mapping
-        assertNotNull(result.customer());
-        assertEquals("Adrian", result.customer().firstName());
-        assertEquals("CUST-2025-001", result.customer().customerNumber());
+        //Customer mapping is ignored in mapper
+        assertNull(result.customer());
     }
 
     @Test
@@ -114,15 +104,13 @@ public class BookingDtoMapperTest {
         assertNull(result.getParticipantsPrice()); //calced in service
         assertNull(result.getPackagesPrice()); //calced in service
 
-        assertEquals(10L, result.getEventId());
+        assertEquals(new EventId(10L), result.getEventId());
         assertEquals("Visa", result.getPaymentMethod());
         assertEquals(3, result.getNumberOfParticipants());
         assertEquals(2, result.getNumberOfPackages());
 
-        //Verify customer mapping
-        assertNotNull(result.getCustomer());
-        assertEquals("Adrian", result.getCustomer().getFirstName());
-        assertEquals("adrian.essig@students.fhv.at", result.getCustomer().getEmail());
+        //CustomerId mapping is ignored in mapper (set by service layer)
+        assertNull(result.getCustomerId());
     }
 
     @Test

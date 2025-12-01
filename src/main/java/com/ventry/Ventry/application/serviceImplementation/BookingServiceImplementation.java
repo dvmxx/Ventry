@@ -6,10 +6,16 @@ import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
 import com.ventry.Ventry.application.mapper.BookingConfirmationDtoMapper;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
+import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.booking.Booking;
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.EventId;
+import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.repository.BookingRepository;
+import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
 import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
@@ -31,10 +37,16 @@ public class BookingServiceImplementation implements BookingService {
     private BookingRepository bookingRepository;
 
     @Autowired
+    private CustomerRepository customerRepository;
+
+    @Autowired
     private EventRepository eventRepository;
 
     @Autowired
     private BookingDtoMapper bookingDtoMapper;
+
+    @Autowired
+    private CustomerDtoMapper customerDtoMapper;
 
     @Autowired
     private BookingConfirmationDtoMapper bookingConfirmationDtoMapper;
@@ -45,13 +57,13 @@ public class BookingServiceImplementation implements BookingService {
     @Transactional
     @Override
     public BookingDTO createBooking(CreateBookingDTO dto) {
-        Event event = eventRepository.findEventById(dto.eventId());
+        Event event = eventRepository.findEventById(new EventId(dto.eventId()));
         if (event.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
         //check cap
-        int availableCapacity = eventRepository.getAvailableCapacityForEvent(dto.eventId());
+        int availableCapacity = eventRepository.getAvailableCapacityForEvent(new EventId(dto.eventId()));
         if (availableCapacity - dto.numberOfParticipants() < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough capacity for event: " + availableCapacity);
         }
@@ -60,20 +72,14 @@ public class BookingServiceImplementation implements BookingService {
         BigDecimal participantsPrice = event.getPrice().multiply(new BigDecimal(dto.numberOfParticipants()));
         BigDecimal packagesPrice = event.getAdditionalPackagePrice().multiply(new BigDecimal(dto.numberOfPackages()));
 
+        // Save customer first to get ID
+        Customer customer = customerDtoMapper.toDomain(dto.customer());
+        Customer savedCustomer = customerRepository.saveCustomer(customer);
+
         //create booking from dto
         Booking booking = new Booking(
-                dto.eventId(),
-                new com.ventry.Ventry.domain.booking.Customer(
-                        dto.customer().firstName(),
-                        dto.customer().lastName(),
-                        dto.customer().email(),
-                        dto.customer().phone(),
-                        dto.customer().address(),
-                        dto.customer().city(),
-                        dto.customer().state(),
-                        dto.customer().zip(),
-                        dto.customer().country()
-                ),
+                new EventId(dto.eventId()),
+                savedCustomer.getId(),
                 LocalDateTime.now(),
                 dto.paymentMethod(),
                 dto.numberOfParticipants(),
@@ -92,7 +98,7 @@ public class BookingServiceImplementation implements BookingService {
     @Transactional
     @Override
     public BookingConfirmationDTO getBookingConfirmation(Long bookingId) {
-        Booking booking = bookingRepository.findBookingById(bookingId);
+        Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
         if (booking.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }
@@ -102,13 +108,18 @@ public class BookingServiceImplementation implements BookingService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
-        return bookingConfirmationDtoMapper.toDto(booking, event);
+        Customer customer = customerRepository.findCustomerById(booking.getCustomerId());
+        if (customer.getId() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found");
+        }
+
+        return bookingConfirmationDtoMapper.toDto(booking, event, customer);
     }
 
     @Transactional
     @Override
     public BookingDTO findBookingById(Long bookingId) {
-        Booking booking = bookingRepository.findBookingById(bookingId);
+        Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
         if (booking.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }

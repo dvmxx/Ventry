@@ -7,6 +7,7 @@ import com.ventry.Ventry.application.dto.event.EventSummaryDTO;
 import com.ventry.Ventry.application.mapper.EventSummaryDtoMapper;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
 import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
@@ -78,7 +79,7 @@ public class BookingTemplateProvider {
     }
 
     private void populateEventSummary(BookingForm bookingForm, Long eventId) {
-        Event event = eventRepository.findEventById(eventId);
+        Event event = eventRepository.findEventById(new EventId(eventId));
         if (event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
