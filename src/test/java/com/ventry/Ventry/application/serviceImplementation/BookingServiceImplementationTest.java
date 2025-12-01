@@ -129,7 +129,6 @@ public class BookingServiceImplementationTest {
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
         when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); //any kind of event
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
-        when(bookingDtoMapper.toDomain(any(CreateBookingDTO.class))).thenReturn(new Booking());
 
         //When
         BookingDTO result = bookingService.createBooking(createBookingDTO);
@@ -264,7 +263,6 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        when(bookingDtoMapper.toDomain(any(CreateBookingDTO.class))).thenReturn(new Booking());
         //intercept save booking call then verify calculated prices
         when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> { Booking booking = invocation.getArgument(0);
         //verify prices calculation
