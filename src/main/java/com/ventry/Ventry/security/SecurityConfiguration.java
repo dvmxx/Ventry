@@ -42,9 +42,14 @@ class SecurityConfiguration {
         // This completely ignores the following paths in the filter chain.
         return (web) -> web.ignoring().requestMatchers(
                 "/css/**",
-                "/*.png",
-                "/*.svg",
-                "/*.ico");
+                "/js/**",
+                "/uploads/**",
+                "*.png",
+                "*.webp",
+                "*.jpg",
+                "*.jpeg",
+                "*.svg",
+                "*.ico");
     }
 
     @Bean
@@ -62,6 +67,7 @@ class SecurityConfiguration {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/").permitAll()
                         .requestMatchers("/login").permitAll()
+                        .requestMatchers("/events/{eventId}/**").permitAll() // Allow specific event pages and their images
                         .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
                         .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
                         // All other request need authentication
