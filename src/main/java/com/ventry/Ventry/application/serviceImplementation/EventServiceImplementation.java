@@ -19,6 +19,7 @@ import com.ventry.Ventry.application.mapper.EventDtoMapper;
 import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.event.EventCategory;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 
 @Service
@@ -47,7 +48,7 @@ public class EventServiceImplementation implements EventService {
     @Transactional
     @Override
     public EventDTO findEventById(Long eventId) {
-        Event event = eventRepository.findEventById(new com.ventry.Ventry.domain.event.EventId(eventId));
+        Event event = eventRepository.findEventById(new EventId(eventId));
         if (event.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
@@ -72,7 +73,7 @@ public class EventServiceImplementation implements EventService {
     }
 
     @Override
-    public List<String> getEventImages(com.ventry.Ventry.domain.event.EventId eventId) {
+    public List<String> getEventImages(EventId eventId) {
         File uploadsDir = new File("uploads/events/" + eventId.value());
 
         if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {

@@ -9,6 +9,7 @@ import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.booking.Booking;
+import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.customer.CustomerId;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.customer.Customer;
@@ -97,7 +98,7 @@ public class BookingServiceImplementation implements BookingService {
     @Transactional
     @Override
     public BookingConfirmationDTO getBookingConfirmation(Long bookingId) {
-        Booking booking = bookingRepository.findBookingById(new com.ventry.Ventry.domain.booking.BookingId(bookingId));
+        Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
         if (booking.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }
@@ -118,7 +119,7 @@ public class BookingServiceImplementation implements BookingService {
     @Transactional
     @Override
     public BookingDTO findBookingById(Long bookingId) {
-        Booking booking = bookingRepository.findBookingById(new com.ventry.Ventry.domain.booking.BookingId(bookingId));
+        Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
         if (booking.getId() == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
         }

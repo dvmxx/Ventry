@@ -3,6 +3,8 @@ package com.ventry.Ventry.application.mapper;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.domain.booking.Booking;
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.customer.CustomerId;
 import com.ventry.Ventry.domain.event.EventId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -34,19 +36,19 @@ public abstract class BookingDtoMapper {
         return eventId != null ? eventId.value() : null;
     }
 
-    protected com.ventry.Ventry.domain.booking.BookingId mapToBookingId(Long id) {
-        return id != null ? new com.ventry.Ventry.domain.booking.BookingId(id) : null;
+    protected BookingId mapToBookingId(Long id) {
+        return id != null ? new BookingId(id) : null;
     }
 
-    protected Long mapBookingIdToLong(com.ventry.Ventry.domain.booking.BookingId bookingId) {
+    protected Long mapBookingIdToLong(BookingId bookingId) {
         return bookingId != null ? bookingId.value() : null;
     }
 
-    protected com.ventry.Ventry.domain.customer.CustomerId mapToCustomerId(Long id) {
-        return id != null ? new com.ventry.Ventry.domain.customer.CustomerId(id) : null;
+    protected CustomerId mapToCustomerId(Long id) {
+        return id != null ? new CustomerId(id) : null;
     }
 
-    protected Long mapCustomerIdToLong(com.ventry.Ventry.domain.customer.CustomerId customerId) {
+    protected Long mapCustomerIdToLong(CustomerId customerId) {
         return customerId != null ? customerId.value() : null;
     }
 }
