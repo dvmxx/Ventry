@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     //logout click
-    const logoutLink = document.querySelector('userMenu a [href="/logout"]');
+    const logoutLink = document.querySelector('#userMenu a[href="/logout"]');
     if (logoutLink) {
         logoutLink.addEventListener('click', (e) => {
             e.preventDefault(); //prevent default link nav
