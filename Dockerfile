@@ -7,14 +7,13 @@ WORKDIR /app
 
 # Install Node.js and NPM for Tailwind CSS build
 
-RUN apt-get update && apt-get install -y nodejs npm && npm install -g npm@latest
-
+RUN apt-get update && apt-get install -y nodejs npm
 # Copy source files
 
 COPY . .
 
 # Build  CSS and Java
-RUN npm install
+RUN npm ci
 RUN npm run build
 
 # Grant execute permission for the Gradle wrapper
