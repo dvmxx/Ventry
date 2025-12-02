@@ -1,0 +1,144 @@
+# This pipeline performs a full CI/CD workflow:
+# 1. Build the Spring application using Gradle.
+# 2. Build a Docker image based on the successful build artifact.
+# 3. Push the Docker image to an Azure Container Registry (ACR).
+# 4. Deploy (run) the container on a remote Linux VM using a Self-Hosted Agent in an Azure Environment.
+
+trigger:
+- main # Triggers the pipeline on commits to the main branch
+
+variables:
+  # Configuration for the Spring Boot application
+  GRADLE_WRAPPER_LOCATION: 'gradlew'
+  GRADLE_TASKS: 'bootJar'
+  MAVEN_CACHE_FOLDER: '$(Pipeline.Workspace)/.gradle/caches'
+  JAVA_VERSION: '21'
+
+  # Configuration for Docker and Container Registry
+  ACR_SERVICE_CONNECTION: 'your-acr-service-connection-name'   # <<-- MUST CHANGE THIS (e.g., the name of your Docker Registry Service Connection)
+  ACR_REGISTRY_NAME: 'myazureacr.azurecr.io'                   # <<-- MUST CHANGE THIS (e.g., yourregistryname.azurecr.io)
+  IMAGE_REPOSITORY: 'spring-boot-app'
+  TAG: '$(Build.BuildId)' # Using the build ID as the image tag
+
+stages:
+- stage: Build
+  displayName: 'Build Application'
+  jobs:
+  - job: BuildApp
+    displayName: 'Gradle Build & Unit Tests'
+    pool:
+      vmImage: 'ubuntu-latest'
+
+    steps:
+    - task: Gradle@2
+      displayName: 'Build and Run Tests'
+      inputs:
+        workingDirectory: '' # Root of the repository
+        gradleWrapperFile: '$(GRADLE_WRAPPER_LOCATION)'
+        tasks: '$(GRADLE_TASKS) test' # Builds the JAR and runs unit tests
+        publishJUnitResults: true
+        testResultsFiles: '**/TEST-*.xml'
+        jdkVersion: $(JAVA_VERSION)
+
+    - task: CopyFiles@2
+      displayName: 'Copy Dockerfile and JAR'
+      inputs:
+        Contents: |
+          Dockerfile
+          build/libs/*.jar
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+    - publish: '$(Build.ArtifactStagingDirectory)'
+      artifact: drop
+      displayName: 'Publish Build Artifacts'
+
+- stage: BuildAndPushImage
+  displayName: '2. Build & Push Docker Image'
+  dependsOn: Build
+  jobs:
+  - job: PushImage
+    displayName: 'Build and Push to ACR'
+    pool:
+      vmImage: 'ubuntu-latest'
+
+    steps:
+    - download: current
+      artifact: drop
+      displayName: 'Download Build Artifacts'
+
+    # Build the image using the Dockerfile copied from the build stage
+    - task: Docker@2
+      displayName: 'Build Image'
+      inputs:
+        command: 'build'
+        Dockerfile: '$(Pipeline.Workspace)/drop/Dockerfile'
+        tags: |
+          $(TAG)
+          latest
+        arguments: '--build-arg JAR_FILE=**/build/libs/*.jar' 
+
+    # Push the image to the Azure Container Registry
+    - task: Docker@2
+      displayName: 'Push Image to ACR'
+      inputs:
+        command: 'push'
+        containerRegistry: '$(ACR_SERVICE_CONNECTION)'
+        repository: '$(IMAGE_REPOSITORY)'
+        tags: |
+          $(TAG)
+          latest
+        
+- stage: Deployment
+  displayName: '3. Deploy to Linux VM'
+  dependsOn: BuildAndPushImage
+  
+  # CRITICAL: Target the Environment and the agent running on your VM
+  # Replace 'your-environment-name' with the actual name of your Azure DevOps Environment.
+  environment: 'your-environment-name' 
+  
+  jobs:
+  - deployment: DeployContainer
+    displayName: 'Run Application on VM Agent'
+    
+    # Pool is not explicitly needed here as it inherits from the environment definition, 
+    # but we can ensure it uses the agent capability if necessary.
+    # pool:
+    #   name: YourAgentPoolName 
+      
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          
+          # Use the service connection to securely log the agent into the ACR
+          - task: Docker@2
+            displayName: 'Login to ACR for Image Pull'
+            inputs:
+              command: 'login'
+              containerRegistry: '$(ACR_SERVICE_CONNECTION)'
+
+          # The following script runs directly on your Linux VM via the Azure Agent.
+          - script: |
+              FULL_IMAGE_NAME=$(ACR_REGISTRY_NAME)/$(IMAGE_REPOSITORY):$(TAG)
+              CONTAINER_NAME=$(IMAGE_REPOSITORY)
+
+              echo "Stopping and removing old container (if exists)..."
+              # Use '|| true' to ignore errors if the container doesn't exist
+              docker stop ${CONTAINER_NAME} || true
+              docker rm ${CONTAINER_NAME} || true
+
+              echo "Pulling new image: ${FULL_IMAGE_NAME}"
+              docker pull ${FULL_IMAGE_NAME}
+
+              echo "Running new container: ${FULL_IMAGE_NAME} on port 8080"
+              # Run the new image, mapping port 8080 (inside container) to 8080 (on VM)
+              docker run -d \
+                --name ${CONTAINER_NAME} \
+                -p 8080:8080 \
+                ${FULL_IMAGE_NAME}
+                
+              echo "Waiting for app to start and verifying health..."
+              sleep 10
+              # Verify the application is running by checking a local endpoint
+              curl http://localhost:8080/actuator/health || echo "Health check failed, but deployment script continued."
+            displayName: 'Execute Docker Deployment Commands'
