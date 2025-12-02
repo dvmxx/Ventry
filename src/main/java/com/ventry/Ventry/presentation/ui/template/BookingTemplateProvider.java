@@ -46,6 +46,14 @@ public class BookingTemplateProvider {
         return "booking/booking-list";
     }
 
+    @GetMapping("/event/{id}")
+    public String listBookingsByEvent(@PathVariable Long id, Model model) {
+        model.addAttribute("bookings", bookingService.findBookingByEventId(id));
+        model.addAttribute("eventId", id);
+
+        return "booking/booking-list-by-event";
+    }
+
     @GetMapping("/create/{id}")
     public String showBookingForm(@PathVariable Long id, BookingForm bookingForm) {
         populateEventSummary(bookingForm, id);

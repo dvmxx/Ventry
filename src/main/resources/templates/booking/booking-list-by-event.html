@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+
+<title>Bookings for Event</title>
+
+<div th:fragment="content">
+
+    <div class="wrapper py-10">
+        <header class="flex justify-between items-start mb-8">
+            <hgroup>
+                <h1>Bookings for Event</h1>
+                <p>View all bookings for this event</p>
+            </hgroup>
+
+            <div class="shrink-0">
+                <a class="button-secondary" th:href="@{/events/{id}(id=${eventId})}"> ← Back to Event</a>
+            </div>
+        </header>
+
+        <!-- Empty -->
+        <div class="border border-gray-300 p-64 flex flex-col items-center gap-8 text-center" th:if="${#lists.isEmpty(bookings)}">
+            <hgroup>
+                <h2>No bookings found</h2>
+                <p>This event has no bookings yet</p>
+            </hgroup>
+
+            <a class="button-primary rainbow" th:href="@{/bookings/create/{id}(id=${eventId})}">+ Create First Booking</a>
+        </div>
+
+        <div th:replace="~{fragments/content :: list(
+                    ${bookings},
+                    '/bookings',
+                    'Booking ID,Customer,Booking Date,Participants,Total Price',
+                    'id,customer.email,bookingDate,numberOfParticipants,totalPrice',
+                    ${ {
+                        {type: 'view', title: 'View booking details', url: '/bookings/{booking_id}'}
+              } })}">
+        </div>
+    </div>
+</div>
+</html>
