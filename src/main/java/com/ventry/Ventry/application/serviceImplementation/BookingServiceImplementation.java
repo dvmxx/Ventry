@@ -1,9 +1,6 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
-import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
-import com.ventry.Ventry.application.dto.booking.BookingDTO;
-import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
-import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
+import com.ventry.Ventry.application.dto.booking.*;
 import com.ventry.Ventry.application.mapper.BookingConfirmationDtoMapper;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
@@ -29,6 +26,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingServiceImplementation implements BookingService {
@@ -153,7 +151,26 @@ public class BookingServiceImplementation implements BookingService {
     public List<BookingDTO> findBookingByEventId(Long eventId) {
 
         List<Booking> bookings = bookingRepository.findBookingByEventId(new EventId(eventId));
-        return bookingDtoMapper.toDtoList(bookings);
+
+        return bookings.stream().map(booking -> {
+            BookingDTO dto = bookingDtoMapper.toDto(booking);
+            Customer customer = customerRepository.findCustomerById(booking.getCustomerId());
+            CustomerDTO customerDTO = customerDtoMapper.toDto(customer);
+
+            return new BookingDTO(
+                    dto.id(),
+                    dto.eventId(),
+                    customerDTO,
+                    dto.bookingDate(),
+                    dto.paymentMethod(),
+                    dto.numberOfParticipants(),
+                    dto.numberOfPackages(),
+                    dto.participantsPrice(),
+                    dto.packagesPrice(),
+                    dto.totalPrice()
+            );
+        })
+        .collect(Collectors.toList());
     }
 
 }
