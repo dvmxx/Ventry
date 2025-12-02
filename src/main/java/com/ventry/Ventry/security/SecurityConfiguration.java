@@ -43,6 +43,13 @@ class SecurityConfiguration {
         return (web) -> web.ignoring().requestMatchers(
                 "/css/**",
                 "/js/**",
+                "/uploads/**",
+                "*.png",
+                "*.webp",
+                "*.jpg",
+                "*.jpeg",
+                "*.svg",
+                "*.ico",
                 "/*.png",
                 "/*.svg",
                 "/*.ico");
@@ -63,6 +70,7 @@ class SecurityConfiguration {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/").permitAll()
                         .requestMatchers("/login").permitAll()
+                        .requestMatchers("/events/{eventId}/**").permitAll() // Allow specific event pages
                         .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
                         .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
                         // All other request need authentication
