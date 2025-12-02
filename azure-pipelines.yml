@@ -53,7 +53,7 @@ stages:
       displayName: 'Publish Build Artifacts'
 
 - stage: BuildAndPushImage
-  displayName: '2. Build & Push Docker Image'
+  displayName: 'Build & Push Docker Image'
   dependsOn: Build
   jobs:
   - job: PushImage
@@ -89,12 +89,12 @@ stages:
           latest
         
 - stage: Deployment
-  displayName: '3. Deploy to Linux VM'
+  displayName: 'Deploy to Linux VM'
   dependsOn: BuildAndPushImage
   
   # CRITICAL: Target the Environment and the agent running on your VM
   # Replace 'your-environment-name' with the actual name of your Azure DevOps Environment.
-  environment: 'your-environment-name' 
+  environment: 'Lab' 
   
   jobs:
   - deployment: DeployContainer
