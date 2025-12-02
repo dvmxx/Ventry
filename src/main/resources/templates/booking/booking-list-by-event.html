@@ -26,15 +26,14 @@
 
             <a class="button-primary rainbow" th:href="@{/bookings/create/{id}(id=${eventId})}">+ Create First Booking</a>
         </div>
-
         <div th:replace="~{fragments/content :: list(
-                    ${bookings},
-                    '/bookings',
-                    'Booking ID,Customer,Booking Date,Participants,Total Price',
-                    'id,customer.email,bookingDate,numberOfParticipants,totalPrice',
-                    ${ {
-                        {type: 'view', title: 'View booking details', url: '/bookings/{booking_id}'}
-              } })}">
+            ${bookings},
+            '/bookings',
+            'Booking ID,Customer,Booking Date,Participants,Total Price',
+            'id,customer.email,bookingDate,numberOfParticipants,totalPrice',
+            ${ {
+                {type: 'view', title: 'View booking details', url: '/bookings/{booking_id}'}
+            } })}">
         </div>
     </div>
 </div>
