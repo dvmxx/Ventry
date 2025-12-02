@@ -11,4 +11,27 @@ document.addEventListener("DOMContentLoaded", () => {
             menu.classList.add('hidden');
         }
     });
+
+    //logout click
+    const logoutLink = document.querySelector('#userMenu a[href="/logout"]');
+    if (logoutLink) {
+        logoutLink.addEventListener('click', (e) => {
+            e.preventDefault(); //prevent default link nav
+
+            fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'include' //include cookies in req
+            })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = '/login'; //redirect to login page
+                    } else {
+                        console.error('Logout failed.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Logout error: ', error);
+                });
+        });
+    }
 });
