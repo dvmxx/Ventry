@@ -44,7 +44,7 @@
         </form>
       </div>
 
-      <div class="flex items-center gap-4 w-full justify-center mt-10">
+      <div class="flex flex-col items-center gap-4 w-full justify-center mt-10">
         <div class="flex flex-col items-center opacity-90">
           <svg class="logo" viewBox="0 0 10417 10417" width="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -70,13 +70,17 @@
               d="M5582.77,7083.43c8.179,-38.46 46.043,-63.043 84.502,-54.864c38.46,8.179 63.043,46.043 54.864,84.502c0,0 -19.488,92.961 -77.851,181.851c-41.685,63.487 -102.666,123.984 -187.116,152.968c-278.493,95.58 -508.504,-92.957 -508.504,-92.957c-30.394,-24.944 -34.819,-69.872 -9.876,-100.266c24.944,-30.394 69.872,-34.82 100.266,-9.876c0,0 168.169,138.239 371.861,68.331c52.238,-17.928 88.479,-57.131 114.264,-96.402c42.839,-65.245 57.59,-133.287 57.59,-133.287Z"
               style="fill: #212121" />
           </svg>
-          <p class="mt-4 mb-10 text-center text-lg font-semibold whitespace-nowrap">
-            Forgot your password?
-            <button class="ml-2 px-3 py-1 rounded-full bg-pink-500 text-white hover:bg-pink-600 transition">Click here!</button>
-          </p>
         </div>
+
+        <p class="mt-4 mb-10 text-center text-lg font-semibold">
+            Forgot your password?
+            <button id="forgotPassword" class="ml-2 px-3 py-1 rounded-full bg-pink-500 text-white hover:bg-pink-600 transition">Click here!</button>
+        </p>
       </div>
   </div>
+
+  <script src="/js/contactDetail.js"></script>
+
   <script>
     document.getElementById('submit').addEventListener('click', (e) => {
       e.preventDefault();
