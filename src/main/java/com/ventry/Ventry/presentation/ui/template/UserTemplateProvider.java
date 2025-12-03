@@ -27,7 +27,7 @@ public class UserTemplateProvider {
         return "user/user-list";
     }
 
-    @GetMapping("/{id}/edit")
+    @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
         UserDTO user = userService.findUserById(id);
 
@@ -46,7 +46,7 @@ public class UserTemplateProvider {
         return "user/user-edit-form";
     }
 
-    @PostMapping("/{id}/edit")
+    @PutMapping("/edit/{id}")
     public String updateUser(@PathVariable Long id,
                              @Valid @ModelAttribute("updateUserDTO") UpdateUserDTO updateUserDTO,
                              BindingResult bindingResult,
@@ -62,7 +62,7 @@ public class UserTemplateProvider {
         return "redirect:/users";
     }
 
-    @PostMapping("/{id}/delete")
+    @PostMapping("/delete/{id}")
     public String deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
         return "redirect:/users";

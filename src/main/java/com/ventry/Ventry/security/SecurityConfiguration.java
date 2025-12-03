@@ -60,6 +60,10 @@ class SecurityConfiguration {
         httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
+                .formLogin(formLogin ->
+                        formLogin
+                                .loginPage("/login").permitAll()
+                )
                 // Set the authentication entry point
                 .exceptionHandling(e -> e.authenticationEntryPoint(authEntryPointJwt))
                 // Set the session to statless (as JWTs are used)
@@ -76,7 +80,8 @@ class SecurityConfiguration {
                         .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR") // Admin-only API
                         .requestMatchers("/users/**").hasRole("ADMINISTRATOR") //Admin-only UI
                         // All other request need authentication
-                        .anyRequest().authenticated());
+                        .anyRequest().authenticated()
+                );
 
         httpSecurity.addFilterBefore(authTokenFilter, BasicAuthenticationFilter.class);
         return httpSecurity.build();

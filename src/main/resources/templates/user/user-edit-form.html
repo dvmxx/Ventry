@@ -13,7 +13,7 @@
         </header>
 
         <div class="widget max-w-2xl">
-            <form th:action="@{/users/{id}/edit(id=${user.id})}" th:object="${updateUserDTO}" method="post">
+            <form th:action="@{/users/edit/{id}(id=${user.id})}" th:object="${updateUserDTO}" th:method="put">
                 <div th:replace="~{fragments/content :: form(~{::fields}, 'Update User')}">
                     <div th:fragment="fields" class="flex flex-col gap-4">
                         <!-- Username (read-only) -->
@@ -45,7 +45,7 @@
 
                         <!-- Role -->
                         <div class="form-group">
-                            <label class="block text-sm font-mediumtext-gray-700 mb-2" for="role">Role <span class="text-pink-500">*</span>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" for="role">Role <span class="text-pink-500">*</span>
                             </label>
                             <select th:field="*{role}" class="form-control" id="role">
                                 <option value="">Select a role</option>
