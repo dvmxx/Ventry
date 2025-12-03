@@ -73,6 +73,8 @@ class SecurityConfiguration {
                         .requestMatchers("/events/{eventId}/**").permitAll() // Allow specific event pages
                         .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
                         .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
+                        .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR") // Admin-only API
+                        .requestMatchers("/users/**").hasRole("ADMINISTRATOR") //Admin-only UI
                         // All other request need authentication
                         .anyRequest().authenticated());
 
