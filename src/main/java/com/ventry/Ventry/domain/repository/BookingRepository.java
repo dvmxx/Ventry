@@ -19,4 +19,10 @@ public interface BookingRepository {
 
 
     List<Participant> findParticipantByBookingId(BookingId bookingId);
+    void saveParticipants(List<Participant> participants);
+
+    List<Booking> findCheckedInBookingByEventId(EventId eventId);
+    List<Booking> findNotCheckedInBookingByEventId(EventId eventId);
+    int countParticipantsByBookingId(BookingId bookingId);
+    int countPresentParticipantsByBookingId(BookingId bookingId);
 }

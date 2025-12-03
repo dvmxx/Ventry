@@ -31,9 +31,12 @@ public class BookingEntity {
     private BigDecimal participantsPrice;
     private BigDecimal packagesPrice;
 
+    private boolean checkedIn;
+    private boolean checkedOut;
+
     public BookingEntity(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice,
             BigDecimal packagesPrice, String paymentMethod, LocalDateTime bookingDate, CustomerEntity customer,
-            Long eventId) {
+            Long eventId, boolean checkedIn, boolean checkedOut) {
         this.numberOfParticipants = numberOfParticipants;
         this.numberOfPackages = numberOfPackages;
         this.participantsPrice = participantsPrice;
@@ -42,5 +45,7 @@ public class BookingEntity {
         this.bookingDate = bookingDate;
         this.customer = customer;
         this.eventId = eventId;
+        this.checkedIn = checkedIn;
+        this.checkedOut =checkedOut;
     }
 }

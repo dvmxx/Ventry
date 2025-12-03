@@ -1,7 +1,9 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
 import com.ventry.Ventry.domain.booking.Booking;
+import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.booking.Participant;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
@@ -12,6 +14,7 @@ import com.ventry.Ventry.infrastructure.jpa.JPAParticipantRepository;
 import com.ventry.Ventry.infrastructure.mapper.BookingEntityMapper;
 import com.ventry.Ventry.infrastructure.mapper.ParticipantEntityMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -84,5 +87,36 @@ public class BookingRepositoryImplementation implements BookingRepository {
 
         return participantEntityMapper.toDomainList(entityList);
     }
+    @Override
+    public List<Booking> findCheckedInBookingByEventId(EventId eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findCheckedInBookingByEventId(eventId.value());
 
+        return bookingEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public List<Booking> findNotCheckedInBookingByEventId(EventId eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findNotCheckedInBookingByEventId(eventId.value());
+
+        return  bookingEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public int countParticipantsByBookingId(BookingId bookingId) {
+
+        return jpaParticipantRepository.countParticipantsByBookingId(bookingId.value());
+    }
+
+    @Override
+    public int countPresentParticipantsByBookingId(BookingId bookingId) {
+
+        return jpaParticipantRepository.countPresentParticipantsByBookingId(bookingId.value());
+    }
+
+    @Override
+    public void saveParticipants(List<Participant> participants) {
+        List<ParticipantEntity> entityList = participantEntityMapper.toEntityList(participants);
+
+        jpaParticipantRepository.saveAll(entityList);
+    }
 }

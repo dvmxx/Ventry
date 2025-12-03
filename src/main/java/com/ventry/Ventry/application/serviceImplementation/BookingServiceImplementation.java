@@ -1,13 +1,11 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.*;
-import com.ventry.Ventry.application.mapper.BookingConfirmationDtoMapper;
-import com.ventry.Ventry.application.mapper.BookingDtoMapper;
-import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
+import com.ventry.Ventry.application.mapper.*;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
-import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.booking.Participant;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
@@ -54,6 +52,12 @@ public class BookingServiceImplementation implements BookingService {
     private BookingConfirmationDtoMapper bookingConfirmationDtoMapper;
 
     @Autowired
+    private CheckInDtoMapper checkInDtoMapper;
+
+    @Autowired
+    private ParticipantDtoMapper participantDtoMapper;
+
+    @Autowired
     private BookingFormMapper bookingFormMapper;
 
     @Autowired
@@ -97,6 +101,22 @@ public class BookingServiceImplementation implements BookingService {
         Booking savedBooking = bookingRepository.saveBooking(booking);
 
         // calculate total price for payment
+        List<Participant> participantList = new ArrayList<Participant>();
+
+        for (int counter = 1; counter <= savedBooking.getNumberOfParticipants(); ++counter) {
+            Participant participant = new Participant(
+                    savedBooking.getId(),
+                    ("P" + counter),
+                    (""),
+                    false,
+                    false
+            );
+
+            participantList.add(participant);
+        }
+
+        bookingRepository.saveParticipants(participantList);
+        //calculate total price for payment
         BigDecimal totalPrice = participantsPrice.add(packagesPrice);
 
         // process payment
@@ -169,8 +189,9 @@ public class BookingServiceImplementation implements BookingService {
 
     @Transactional
     public List<ParticipantDTO> findParticipantByBookingId(Long bookingId) {
+           List<Participant> participantList = bookingRepository.findParticipantByBookingId(new BookingId(bookingId));
 
-        return new ArrayList<ParticipantDTO>();
+        return participantDtoMapper.toDtoList(participantList);
     }
 
     @Transactional
@@ -195,6 +216,48 @@ public class BookingServiceImplementation implements BookingService {
                     dto.totalPrice());
         })
                 .collect(Collectors.toList());
+    }
+
+
+    @Transactional
+    public List<CheckInBookingDTO> findCheckInBookingByEventId(Long eventId) {
+
+        return checkInDtoMapper.toDtoList(bookingRepository.findBookingByEventId(new EventId(eventId)));
+    }
+
+    @Transactional
+    @Override
+    public CheckInInfoDTO summarizeCheckInState(Long eventId) {
+
+        List<Booking> bookingList = bookingRepository.findBookingByEventId(new EventId(eventId));
+        int bookings = bookingList.size();
+        int participants = 0;
+
+        for (Booking booking : bookingList) {
+            participants += bookingRepository.countParticipantsByBookingId(booking.getId());
+        }
+
+        List<Booking> closedBookingList = bookingRepository.findCheckedInBookingByEventId(new EventId(eventId));
+        int closedBookings = closedBookingList.size();
+        int checkedParticipants = 0;
+        int presentParticipants = 0;
+
+        for (Booking booking : closedBookingList) {
+            checkedParticipants += bookingRepository.countParticipantsByBookingId(booking.getId());
+            presentParticipants += bookingRepository.countPresentParticipantsByBookingId(booking.getId());
+        }
+
+
+        List <Booking> openBookingList = bookingRepository.findNotCheckedInBookingByEventId(new EventId(eventId));
+        int openBookings = openBookingList.size();
+        int uncheckedParticipants = 0;
+
+        for (Booking booking : openBookingList) {
+            uncheckedParticipants += bookingRepository.countParticipantsByBookingId(booking.getId());
+        }
+
+        return new CheckInInfoDTO(bookings, closedBookings, openBookings, participants, checkedParticipants,
+                uncheckedParticipants, presentParticipants);
     }
 
 }

@@ -28,6 +28,9 @@ public class Booking {
     private BigDecimal participantsPrice;
     private BigDecimal packagesPrice;
 
+    private boolean checkedIn;
+    private boolean checkedOut;
+
     public Booking(EventId eventId, CustomerId customerId, LocalDateTime bookingDate, String paymentMethod,
             int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice, BigDecimal packagesPrice) {
         this.eventId = eventId;
@@ -38,6 +41,8 @@ public class Booking {
         this.numberOfPackages = numberOfPackages;
         this.participantsPrice = participantsPrice;
         this.packagesPrice = packagesPrice;
+        this.checkedIn = false;
+        this.checkedOut = false;
     }
 
     public boolean isEmpty() {

@@ -20,15 +20,22 @@ public class ParticipantEntity {
     private String firstName;
     private String lastName;
     private boolean present;
+    private boolean equipmentReserved;
     private boolean equipmentHandedOut;
+    private boolean additionalPackageReserved;
     private boolean additionalPackageHandedOut;
 
-    public ParticipantEntity(boolean gotAdditionalPackage, boolean gotEquipment, boolean present, String lastName, String firstName, Long bookingId) {
-        this.additionalPackageHandedOut = gotAdditionalPackage;
-        this.equipmentHandedOut = gotEquipment;
-        this.present = present;
-        this.lastName = lastName;
-        this.firstName = firstName;
+    public ParticipantEntity(Long id, Long bookingId, String firstName, String lastName, boolean present,
+                             boolean equipmentReserved, boolean equipmentHandedOut, boolean additionalPackageReserved,
+                             boolean additionalPackageHandedOut) {
+        this.id = id;
         this.bookingId = bookingId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.present = present;
+        this.equipmentReserved = equipmentReserved;
+        this.equipmentHandedOut = equipmentHandedOut;
+        this.additionalPackageReserved = additionalPackageReserved;
+        this.additionalPackageHandedOut = additionalPackageHandedOut;
     }
 }

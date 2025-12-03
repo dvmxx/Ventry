@@ -1,72 +1,30 @@
 package com.ventry.Ventry.domain.booking;
 
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Participant {
-    private Long bookingId;
+    private BookingId bookingId;
     private String firstName;
     private String lastName;
     private boolean present;
+    private boolean equipmentReserved;
     private boolean equipmentHandedOut;
+    private boolean additionalPackageReserved;
     private boolean additionalPackageHandedOut;
 
-
-    public Participant(boolean gotAdditionalPackage, boolean gotEquipment, boolean present, String lastName, String firstName, Long bookingId) {
-        this.additionalPackageHandedOut = gotAdditionalPackage;
-        this.equipmentHandedOut = gotEquipment;
-        this.present = present;
-        this.lastName = lastName;
-        this.firstName = firstName;
+    public Participant(BookingId bookingId, String firstName, String lastName, boolean equipmentReserved, boolean additionalPackageReserved) {
         this.bookingId = bookingId;
-    }
-
-    // Getters
-    public Long getBookingId() {
-        return bookingId;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public boolean isPresent() {
-        return present;
-    }
-
-    public boolean isEquipmentHandedOut() {
-        return equipmentHandedOut;
-    }
-
-    public boolean isAdditionalPackageHandedOut() {
-        return additionalPackageHandedOut;
-    }
-
-
-    // Setters
-
-    public void setBookingId(Long bookingId) {
-        this.bookingId = bookingId;
-    }
-
-    public void setFirstName(String firstName) {
         this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
         this.lastName = lastName;
-    }
-
-    public void setPresent(boolean present) {
-        this.present = present;
-    }
-
-    public void setEquipmentHandedOut(boolean equipmentHandedOut) {
-        this.equipmentHandedOut = equipmentHandedOut;
-    }
-
-    public void setAdditionalPackageHandedOut(boolean additionalPackageHandedOut) {
-        this.additionalPackageHandedOut = additionalPackageHandedOut;
+        this.equipmentReserved = equipmentReserved;
+        this.additionalPackageReserved = additionalPackageReserved;
+        this.present = false;
+        this.equipmentHandedOut = false;
+        this.additionalPackageHandedOut = false;
     }
 }

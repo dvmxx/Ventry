@@ -1,8 +1,10 @@
 package com.ventry.Ventry.presentation.ui.template;
 
-import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.application.service.EventService;
+import com.ventry.Ventry.presentation.ui.form.CheckInForm;
+import com.ventry.Ventry.presentation.ui.form.CheckInParticipantForm;
+import com.ventry.Ventry.presentation.ui.mapper.ParticipantFormMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Controller
@@ -24,6 +25,9 @@ public class CheckInTemplateProvider {
 
     @Autowired
     BookingService bookingService;
+
+    @Autowired
+    ParticipantFormMapper participantFormMapper;
 
     @GetMapping()
     public String listTodaysEvents(@RequestParam(name = "date", required = false) String dateParam, Model model) {
@@ -46,13 +50,21 @@ public class CheckInTemplateProvider {
     @GetMapping("/{eventId}")
     public String CheckInOverview(@PathVariable Long eventId, Model model) {
 
-        List<BookingDTO> bookings = bookingService.findBookingByEventId(eventId);
-
+        model.addAttribute("info", bookingService.summarizeCheckInState(eventId));
+        model.addAttribute("event", eventService.findEventById(eventId));
+        model.addAttribute("bookings", bookingService.findCheckInBookingByEventId(eventId));
         return "check-in/check-in";
     }
 
     @GetMapping("/{eventId}/{bookingId}")
-    public String ChckInDetailView(@PathVariable Long eventId, @PathVariable Long bookingId,Model model) {
+    public String CheckInDetailView(@PathVariable Long eventId, @PathVariable Long bookingId, Model model) {
+        model.addAttribute("info", bookingService.summarizeCheckInState(eventId));
+        model.addAttribute("event", eventService.findEventById(eventId));
+        model.addAttribute("bookings", bookingService.findCheckInBookingByEventId(eventId));
+
+        CheckInForm checkInForm = new CheckInForm();
+        checkInForm.setParticipants(participantFormMapper.toFormList(bookingService.findParticipantByBookingId(bookingId)));
+        model.addAttribute("form", checkInForm);
 
         return "check-in/check-in";
     }
