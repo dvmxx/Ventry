@@ -22,12 +22,14 @@
         </div>
 
         <!-- User list using the reusable list fragment -->
-        <div th:replace="~{fragments/content :: list(${users},
-        '/users', 'Username,Name,Email,Role',
-        'username,fullName(),email,role',
-        ${ {{type: 'edit', title: 'Edit user', url: '/users/{event_id}/edit'},
-        {type: 'delete', title: 'Delete user', url: '/users/{event_id}/delete'}
-        })}">
+        <div th:if="${!#lists.isEmpty(users)}"
+             th:replace="~{fragments/content :: list(
+                ${users},
+                '/users',
+                'Username,Name,Email,Role',
+                'username,fullName(),email,role',
+                ${ {{type: 'edit', title: 'Edit user', url: '/users/{id}/edit'}} }
+             )}">
         </div>
     </div>
 </div>
