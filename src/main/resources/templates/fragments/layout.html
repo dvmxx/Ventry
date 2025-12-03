@@ -31,13 +31,20 @@
               </a>
 
               <ul class="flex h-full items-center" id="menu">
-                <li class="h-full table">
-                  <a
-                    class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
-                    th:classappend="${item.active} ? 'bg-pink-600'"
-                    th:each="item : ${menu}"
-                    th:href="${item.url}"
-                    th:text="${item.name}"></a>
+                <li class="h-full table" th:each="item : ${menu}">
+                  <!-- Menu items without role requirement -->
+                  <a th:if="${item.requiredRole == null}" class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
+                     th:classappend="${item.active} ?'bg-pink-600'"
+                     th:href="${item.url}"
+                     th:text="${item.name}">
+                  </a>
+
+                  <!-- Menu items with role requirement (admin only) -->
+                  <a th:if="${item.requiredRole != null}" sec:authorize="hasRole('ADMINISTRATOR')" class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
+                     th:classappend="${item.active} ? 'bg-pink-600'"
+                     th:href="${item.url}"
+                     th:text="${item.name}">
+                  </a>
                 </li>
               </ul>
             </div>
