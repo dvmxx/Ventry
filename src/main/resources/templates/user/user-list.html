@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+
+<title>User Management</title>
+
+<div th:fragment="content">
+
+    <div class="wrapper py-10">
+        <header class="flex justify-between items-start mb-8">
+            <hgroup>
+                <h1>User Management</h1>
+                <p>Manage system users and their roles</p>
+            </hgroup>
+        </header>
+
+        <!-- Empty State -->
+        <div class="border border-gray-300 p-64 flex flex-col items-center gap-8 text-center" th:if="${#lists.isEmpty(users)}">
+            <hgroup>
+                <h2>No users found</h2>
+                <p>There are currently no users in the system</p>
+            </hgroup>
+        </div>
+
+        <!-- User list using the reusable list fragment -->
+        <div th:replace="~{fragments/content :: list(${users},
+        '/users', 'Username,Name,Email,Role',
+        'username,fullName(),email,role',
+        ${ {{type: 'edit', title: 'Edit user', url: '/users/{event_id}/edit'},
+        {type: 'delete', title: 'Delete user', url: '/users/{event_id}/delete'}
+        })}">
+        </div>
+    </div>
+</div>
