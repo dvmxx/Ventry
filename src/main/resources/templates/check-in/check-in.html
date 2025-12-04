@@ -13,21 +13,21 @@
         </header>
 
         <!-- General Info box -->
-        <div class="widget mb-6">
-                <div class="bg-gray-100 p-4 rounded-lg flex justify-between">
-                    <div class="px-3">
-                        <div class="font-semibold text-gray-800" th:text="|${info.closedBookings}/${info.bookings}|"></div>
-                        <div class="text-gray-500 text-sm">Bookings</div>
+        <div class="widget mb-6 !p-16">
+                <div class="rounded-lg flex justify-between">
+                    <div class="item-center">
+                        <div class="text-6xl text-gray-800" th:text="|${info.closedBookings}/${info.bookings}|"></div>
+                        <div class="text-gray-500 text-xl text-center">Bookings</div>
                     </div>
-                    <div class="px-3">
-                        <div class="font-semibold text-gray-800" th:text="|${info.checkedParticipants}/${info.participants}|"></div>
-                        <div class="text-gray-500 text-sm">Participants</div>
+                    <div class="item-center">
+                        <div class="text-6xl text-gray-800" th:text="|${info.checkedParticipants}/${info.participants}|"></div>
+                        <div class="text-gray-500 text-xl text-center">Participants</div>
                     </div>
                 </div>
         </div>
 
         <!-- Main Content Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-30rem)]">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-30.8rem)]">
             <!-- Left Column: Bookings -->
             <div class="lg:col-span-2 space-y-2 overflow-auto">
                 <!-- Empty -->
@@ -39,23 +39,29 @@
                 </div>
 
                 <div th:each="booking, iStat : ${bookings}">
-                    <div class="widget" th:onclick="|window.location.href = '/checkins/${booking.eventId}/${booking.id}'|">
-                        <div class="bg-gray-100 p-4 rounded-lg flex justify-between">
-                            <div class="px-3">
-                                <div class="font-semibold text-gray-800" th:text="${booking.id}"></div>
-                                <div class="text-gray-500 text-sm">Booking ID</div>
+                    <div class="widget !p-8" th:onclick="|window.location.href = '/checkins/${booking.eventId}/${booking.id}'|">
+                        <div class="flex justify-between items-center">
+                            <div class="grid grid-cols-1 w-32">
+                                <div class="text-3xl text-gray-800" th:text="${booking.id}"></div>
+                                <div class="text-gray-500">Booking ID</div>
                             </div>
-                            <div class="px-3">
-                                <div class="font-semibold text-gray-800" th:text="|${booking.firstName} ${booking.lastName}|"></div>
-                                <div class="text-gray-500 text-sm">Customer</div>
+                            <div class="grid grid-cols-1">
+                                <div class="text-3xl text-gray-800" th:text="|${booking.firstName} ${booking.lastName}|"></div>
+                                <div class="text-gray-500">Customer</div>
                             </div>
-                            <div class="px-3">
-                                <div class="font-semibold text-gray-800" th:text="${booking.numberOfParticipants}"></div>
-                                <div class="text-gray-500 text-sm">P</div>
-                            </div>
-                            <div class="px-3">
-                                <div class="font-semibold text-gray-800" th:text="${booking.numberOfPackages}"></div>
-                                <div class="text-gray-500 text-sm">A</div>
+                            <div class="grid grid-cols-3 w-32 ml-auto">
+                                <div>
+                                    <div class="text-gray-800 text-center" th:text="${booking.numberOfParticipants}"></div>
+                                    <div class="text-gray-500 text-center">P</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-800 text-center">0</div>
+                                    <div class="text-gray-500 text-center">E</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-800 text-center" th:text="${booking.numberOfPackages}"></div>
+                                    <div class="text-gray-500 text-center">A</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -72,33 +78,46 @@
                 </hgroup>
             </div>
 
-            <div class="widget space-y-6" th:if="${form != null}">
+            <div class="widget space-y-6 !p-8" th:if="${form != null}">
 
                 <form method="post" th:insert="~{fragments/content :: form(~{::fields}, 'CheckIn')}" th:object="${form}">
                     <th:block th:fragment="fields">
-                        <div class="grid grid-cols-4 gap-2">
-                            <div class="col-span-2">Participant</div>
-                            <div>P</div>
-                            <div>A</div>
+                        <div class="grid grid-cols-7 gap-2 items-center">
+                            <div class="col-span-4 text-center">Participant</div>
+                            <div class="text-center">P</div>
+                            <div class="text-center">E</div>
+                            <div class="text-center">A</div>
 
-                            <div>First Name</div>
-                            <div>Last Name</div>
-                            <input type="checkbox" id="checkAllP" name="checkAllP">
-                            <input type="checkbox" id="checkAllA" name="checkAllA">
+                            <div class="col-span-2 text-center">First Name</div>
+                            <div class="col-span-2 text-center">Last Name</div>
+                            <div class="flex justify-center">
+                                <input class="w-4 h-4" type="checkbox" id="checkAllP" name="checkAllP">
+                            </div>
+                            <div class="flex justify-center">
+                                <input class="w-4 h-4" type="checkbox" id="checkAllE" name="checkAllE">
+                            </div>
+                            <div class="flex justify-center">
+                                <input class="w-4 h-4" type="checkbox" id="checkAllA" name="checkAllA">
+                            </div>
 
 
                             <th:block th:each="participant, iStat : *{participants}">
-                                <input type="text" th:field="*{participants[__${iStat.index}__].firstName}">
-                                <input type="text" th:field="*{participants[__${iStat.index}__].lastName}">
-                                <input type="checkbox" th:field="*{participants[__${iStat.index}__].present}">
-                                <input type="checkbox" th:field="*{participants[__${iStat.index}__].additionalPackageHandedOut}">
-
+                                <input class="col-span-2" type="text" th:field="*{participants[__${iStat.index}__].firstName}">
+                                <input class="col-span-2" type="text" th:field="*{participants[__${iStat.index}__].lastName}">
+                                <div class="flex justify-center">
+                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].present}">
+                                </div>
+                                <div class="flex justify-center">
+                                    <input type="checkbox">
+                                </div>
+                                <div class="flex justify-center">
+                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].additionalPackageHandedOut}">
+                                </div>
                             </th:block>
                         </div>
                     </th:block>
                 </form>
             </div>
         </div>
-
     </div>
 </html>
