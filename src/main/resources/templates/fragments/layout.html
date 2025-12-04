@@ -27,29 +27,34 @@
           <div class="flex justify-between items-center h-16">
             <div class="flex items-center h-full">
               <a class="flex items-center gap-2 mr-4" href="/">
-                <span class="text-white font-bold text-lg">Adventure Time</span>
+                <span class="text-white font-bold text-lg">Ventry</span>
               </a>
 
               <ul class="flex h-full items-center" id="menu">
                 <li class="h-full table" th:each="item : ${menu}">
                   <!-- Menu items without role requirement -->
-                  <a th:if="${item.requiredRole == null}" class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
-                     th:classappend="${item.active} ?'bg-pink-600'"
-                     th:href="${item.url}"
-                     th:text="${item.name}">
-                  </a>
+                  <a
+                    th:if="${item.requiredRole == null}"
+                    class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
+                    th:classappend="${item.active} ?'bg-pink-600'"
+                    th:href="${item.url}"
+                    th:text="${item.name}"></a>
 
                   <!-- Menu items with role requirement (admin only) -->
-                  <a th:if="${item.requiredRole != null}" sec:authorize="hasRole('ADMINISTRATOR')" class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
-                     th:classappend="${item.active} ? 'bg-pink-600'"
-                     th:href="${item.url}"
-                     th:text="${item.name}">
-                  </a>
+                  <a
+                    th:if="${item.requiredRole != null}"
+                    sec:authorize="hasRole('ADMINISTRATOR')"
+                    class="text-white transition duration-300 h-full border-b-4 border-transparent py-2 px-4 table-cell align-middle pt-3 hover:border-pink-300"
+                    th:classappend="${item.active} ? 'bg-pink-600'"
+                    th:href="${item.url}"
+                    th:text="${item.name}"></a>
                 </li>
               </ul>
             </div>
             <div class="h-full table">
-              <button id="userMenuBtn" class="cursor-pointer text-white transition duration-300 h-full table-cell align-middle border-b-4 border-transparent py-2 px-4 pt-3 hover:border-pink-300">
+              <button
+                id="userMenuBtn"
+                class="cursor-pointer text-white transition duration-300 h-full table-cell align-middle border-b-4 border-transparent py-2 px-4 pt-3 hover:border-pink-300">
                 <svg
                   class="stroke-white"
                   fill="none"
@@ -70,27 +75,21 @@
               </button>
 
               <!-- Dropdown -->
-                <div id="userMenu"
-                     class="dropdown-widget hidden absolute right-0 mt-2 text-black p-2">
-
-                    <!-- only functions when there is a logged out state -->
-                    <div sec:authorize="!isAuthenticated()" class="w-32">
-                        <a href="/login" class="block px-4 py-2 rounded hover:bg-pink-100">Login</a>
-                    </div>
-
-                    <!-- only functions when there is a logged in state -->
-                    <div sec:authorize="isAuthenticated()" class="min-w-32">
-                        <span class="block px-4 py-2 text-sm text-pink-500">
-                        You are logged in!
-                        </span>
-
-                        <a th:text="${#authentication.name}" class="block px-4 py-2 rounded hover:bg-pink-100"></a>
-                        <a href="/logout" class="block px-4 py-2 rounded hover:bg-pink-100">Logout</a>
-                    </div>
+              <div id="userMenu" class="dropdown-widget hidden absolute right-0 mt-2 text-black p-2">
+                <!-- only functions when there is a logged out state -->
+                <div sec:authorize="!isAuthenticated()" class="w-32">
+                  <a href="/login" class="block px-4 py-2 rounded hover:bg-pink-100">Login</a>
                 </div>
+
+                <!-- only functions when there is a logged in state -->
+                <div sec:authorize="isAuthenticated()" class="min-w-32">
+                  <span class="block px-4 py-2 text-sm text-pink-500">You are logged in!</span>
+
+                  <a th:text="${#authentication.name}" class="block px-4 py-2 rounded hover:bg-pink-100"></a>
+                  <a href="/logout" class="block px-4 py-2 rounded hover:bg-pink-100">Logout</a>
+                </div>
+              </div>
             </div>
-
-
           </div>
         </div>
       </nav>
@@ -101,7 +100,6 @@
     </main>
 
     <script src="/js/userMenu.js"></script>
-
   </body>
 </html>
 

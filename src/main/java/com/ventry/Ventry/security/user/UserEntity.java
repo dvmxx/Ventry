@@ -31,11 +31,13 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
-    public UserEntity(String username, String password, String lastName, String firstName, String email) {
+    public UserEntity(String username, String password, String lastName, String firstName, String email,
+            UserRole role) {
         this.username = username;
         this.password = password;
         this.lastName = lastName;
         this.firstName = firstName;
         this.email = email;
+        this.role = role;
     }
 }

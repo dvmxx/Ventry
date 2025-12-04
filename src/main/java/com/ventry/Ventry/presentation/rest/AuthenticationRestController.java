@@ -16,6 +16,7 @@ import com.ventry.Ventry.security.JwtUtils;
 import com.ventry.Ventry.security.user.JPAUserRepository;
 import com.ventry.Ventry.security.user.LoginRequest;
 import com.ventry.Ventry.security.user.UserEntity;
+import com.ventry.Ventry.security.user.UserRole;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -47,7 +48,8 @@ public class AuthenticationRestController {
                 passwordEncoder.encode(user.getPassword()),
                 user.getLastName(),
                 user.getFirstName(),
-                user.getEmail());
+                user.getEmail(),
+                UserRole.ROLE_USER);
         userRepository.save(newUser);
         return "User was successfully registered!";
     }
@@ -78,11 +80,11 @@ public class AuthenticationRestController {
 
     @PostMapping("/logout")
     public ResponseEntity<String> logout(HttpServletResponse response) {
-        //Invalidation of JWT cookie by setting maxAge to 0
+        // Invalidation of JWT cookie by setting maxAge to 0
         Cookie cookie = new Cookie("jwtToken", null);
         cookie.setPath("/");
         cookie.setHttpOnly(true);
-        cookie.setMaxAge(0); //expire cookie
+        cookie.setMaxAge(0); // expire cookie
         response.addCookie(cookie);
 
         return ResponseEntity.ok("Logout was successful!");
