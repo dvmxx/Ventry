@@ -16,14 +16,14 @@ public class MenuAdvice {
         String uri = request.getRequestURI();
 
         List<MenuItem> items = List.of(
-                new MenuItem("Events", "/events", false),
-                new MenuItem("Bookings", "/bookings", false),
-                new MenuItem("Checkins", "/checkins", false)
+                new MenuItem("Events", "/events", false, null),
+                new MenuItem("Bookings", "/bookings", false, null),
+                new MenuItem("Checkins", "/checkins", false, null),
+                new MenuItem("User Management", "/users", false, "ROLE_ADMINISTRATOR")
         );
 
         // mark active using startsWith (works for subpages)
         return items.stream()
-                .map(i -> new MenuItem(i.name(), i.url(), uri.startsWith(i.url())))
-                .toList();
+                .map(i -> new MenuItem(i.name(), i.url(), uri.startsWith(i.url()), i.requiredRole())).toList();
     }
 }

@@ -138,7 +138,7 @@
                 <!-- Actions -->
                 <div class="actions">
                     <th:block th:each="action : ${actions}">
-                        <th:block th:replace="~{fragments/content :: action(${action.type}, @{__${action.url}__(event_id=${item.id})}, ${action.title})}"></th:block>
+                        <th:block th:replace="~{fragments/content :: action(${action.type}, @{__${action.url}__(item_id=${item.id})}, ${action.title})}"></th:block>
                     </th:block>
                 </div>
             </td>
