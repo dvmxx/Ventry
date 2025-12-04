@@ -22,6 +22,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
+import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
+import com.ventry.Ventry.application.service.PaymentService;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -51,6 +55,9 @@ public class BookingServiceImplementation implements BookingService {
 
     @Autowired
     private BookingFormMapper bookingFormMapper;
+
+    @Autowired
+    private PaymentService paymentService;
 
     @Transactional
     @Override
@@ -88,6 +95,24 @@ public class BookingServiceImplementation implements BookingService {
 
         //save
         Booking savedBooking = bookingRepository.saveBooking(booking);
+
+        //calculate total price for payment
+        BigDecimal totalPrice = participantsPrice.add(packagesPrice);
+
+        //process payment
+        PaymentRequestDTO paymentRequest = new PaymentRequestDTO(
+                savedBooking.getId(),
+                dto.paymentMethod(),
+                totalPrice,
+                dto.customer().email(),
+                dto.customer().firstName() + " " + dto.customer().lastName());
+
+        PaymentResponseDTO paymentResponse = paymentService.processPayment(paymentRequest);
+
+        //check payment status
+        if (paymentResponse.status() != PaymentResponseDTO.PaymentStatus.SUCCESS) {
+            throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED, paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
+        }
 
         //to dto
         return bookingDtoMapper.toDto(savedBooking);
