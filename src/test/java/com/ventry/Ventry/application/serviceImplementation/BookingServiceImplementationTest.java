@@ -3,6 +3,7 @@ package com.ventry.Ventry.application.serviceImplementation;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
+import com.ventry.Ventry.application.dto.booking.CustomerDTO;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
 import com.ventry.Ventry.domain.booking.Booking;
@@ -29,6 +30,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.*;
 
 //Test service with mocked dependencies (white-box unit testing)
@@ -59,9 +61,20 @@ public class BookingServiceImplementationTest {
     private Booking testBooking;
     private BookingDTO bookingDTO;
 
+    private Customer testCustomer1;
+    private CustomerDTO testCustomerDTO1;
+    private Booking testBooking1;
+    private BookingDTO testBookingDTO1;
+    private Customer testCustomer2;
+    private CustomerDTO testCustomerDTO2;
+    private Booking testBooking2;
+    private BookingDTO testBookingDTO2;
+
+    private List<Booking> testBookingList;
+
     @BeforeEach
     void init() {
-        //Given: Set up test data
+        // Given: Set up test data
         testEvent = new Event();
         testEvent.setId(new EventId(1L));
         testEvent.setPrice(new BigDecimal("100.00"));
@@ -77,16 +90,14 @@ public class BookingServiceImplementationTest {
                 "TestCity",
                 "TestState",
                 "1234",
-                "TestCountry"
-        );
+                "TestCountry");
 
         createBookingDTO = new CreateBookingDTO(
                 1L,
                 customerDTO,
                 "Visa",
                 2,
-                1
-        );
+                1);
 
         CustomerId customerId = new CustomerId(1L);
 
@@ -98,8 +109,7 @@ public class BookingServiceImplementationTest {
                 2,
                 1,
                 new BigDecimal("200.00"),
-                new BigDecimal("20.00")
-        );
+                new BigDecimal("20.00"));
 
         testBooking.setId(new BookingId(100L));
 
@@ -113,13 +123,43 @@ public class BookingServiceImplementationTest {
                 1,
                 new BigDecimal("200.00"),
                 new BigDecimal("20.00"),
-                new BigDecimal("220.00")
-        );
+                new BigDecimal("220.00"));
+
+        testCustomer1 = new Customer();
+        testCustomer1.setId(new CustomerId(10L));
+        testCustomer1.setFirstName("Alice");
+        testCustomer1.setLastName("Smith");
+
+        testCustomerDTO1 = new CustomerDTO(10L, "Alice", "Smith", "alice@test.com", "123", "Teststreet", "Dornbirn",
+                "Vorarlberg", "6850", "Austria");
+
+        testBooking1 = new Booking(new EventId(1L), new CustomerId(10L), LocalDateTime.now(), "Cash", 1, 0,
+                new BigDecimal("100.00"), BigDecimal.ZERO);
+
+        testBooking1.setId(new BookingId(101L));
+        testBookingDTO1 = new BookingDTO(101L, 1L, null, LocalDateTime.now(), "Cash", 1, 0,
+                new BigDecimal("100.00"), BigDecimal.ZERO, new BigDecimal("100.00"));
+
+        testCustomer2 = new Customer();
+        testCustomer2.setId(new CustomerId(20L));
+        testCustomer2.setFirstName("Bob");
+        testCustomer2.setLastName("Jones");
+        testCustomerDTO2 = new CustomerDTO(20L, "Bob", "Jones", "bob@test.com", "456", "Teststreet 2", "Breegenz",
+                "Vorarlberg", "5640", "Austria");
+
+        testBooking2 = new Booking(new EventId(1L), new CustomerId(20L), LocalDateTime.now().plusDays(1), "Card",
+                2, 1, new BigDecimal("200.00"), new BigDecimal("20.00"));
+        testBooking2.setId(new BookingId(102L));
+        testBookingDTO2 = new BookingDTO(102L, 1L, null, LocalDateTime.now().plusDays(1), "Card", 2, 1,
+                new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"));
+
+        testBookingList = List.of(testBooking1, testBooking2);
+
     }
 
     @Test
     void createBooking_Success() {
-        //Given
+        // Given
         Customer savedCustomer = new Customer();
         savedCustomer.setId(new CustomerId(1L));
 
@@ -127,19 +167,19 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); //any kind of event
+        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); // any kind of event
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
 
-        //When
+        // When
         BookingDTO result = bookingService.createBooking(createBookingDTO);
 
-        //Then
+        // Then
         assertNotNull(result);
         assertEquals(100L, result.id());
         assertEquals(2, result.numberOfParticipants());
         assertEquals(new BigDecimal("220.00"), result.totalPrice());
 
-        //check again if it really is like that
+        // check again if it really is like that
         verify(eventRepository).findEventById(new EventId(1L));
         verify(eventRepository).getAvailableCapacityForEvent(new EventId(1L));
         verify(bookingRepository).saveBooking(any(Booking.class));
@@ -148,52 +188,54 @@ public class BookingServiceImplementationTest {
 
     @Test
     void createBooking_EventNotFound() {
-        //Given
+        // Given
         Event emptyEvent = new Event();
         emptyEvent.setId(null);
         when(eventRepository.findEventById(new EventId(999L))).thenReturn(emptyEvent);
 
         CreateBookingDTO invalidDto = new CreateBookingDTO(
-                999L,   //non-existent event id
+                999L, // non-existent event id
                 createBookingDTO.customer(),
                 "Visa",
                 2,
-                1
-        );
+                1);
 
-        //When & Then
-        assertThrows(ResponseStatusException.class, () -> { bookingService.createBooking(invalidDto);
+        // When & Then
+        assertThrows(ResponseStatusException.class, () -> {
+            bookingService.createBooking(invalidDto);
         });
 
         verify(eventRepository).findEventById(new EventId(999L));
-        verify(bookingRepository, never()).saveBooking(any(Booking.class)); //verify booking was never saved when event doesn't exist
+        verify(bookingRepository, never()).saveBooking(any(Booking.class)); // verify booking was never saved when event
+                                                                            // doesn't exist
     }
 
     @Test
     void createBooking_InsufficientCapacity() {
-        //Given
+        // Given
         when(eventRepository.findEventById(new EventId(1L))).thenReturn(testEvent);
-        when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(1); //1 spot left
+        when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(1); // 1 spot left
 
-        //When & Then
-        assertThrows(ResponseStatusException.class, () -> { bookingService.createBooking(createBookingDTO); //try to book 2
+        // When & Then
+        assertThrows(ResponseStatusException.class, () -> {
+            bookingService.createBooking(createBookingDTO); // try to book 2
         });
 
         verify(eventRepository).findEventById(new EventId(1L));
         verify(eventRepository).getAvailableCapacityForEvent(new EventId(1L));
-        verify(bookingRepository,never()).saveBooking(any(Booking.class));
+        verify(bookingRepository, never()).saveBooking(any(Booking.class));
     }
 
     @Test
     void findBookingById_Success() {
-        //Given
+        // Given
         when(bookingRepository.findBookingById(new BookingId(100L))).thenReturn(testBooking);
         when(bookingDtoMapper.toDto(testBooking)).thenReturn(bookingDTO);
 
-        //When
+        // When
         BookingDTO result = bookingService.findBookingById(100L);
 
-        //Then
+        // Then
         assertNotNull(result);
         assertEquals(100L, result.id());
         assertEquals("Visa", result.paymentMethod());
@@ -204,32 +246,33 @@ public class BookingServiceImplementationTest {
 
     @Test
     void findBookingById_NotFound() {
-        //Given
+        // Given
         Booking emptyBooking = new Booking();
         emptyBooking.setId(null);
         when(bookingRepository.findBookingById(new BookingId(999L))).thenReturn(emptyBooking);
 
-        //When & Then
-        assertThrows(ResponseStatusException.class, () -> { bookingService.findBookingById(999L);
+        // When & Then
+        assertThrows(ResponseStatusException.class, () -> {
+            bookingService.findBookingById(999L);
         });
 
         verify(bookingRepository).findBookingById(new BookingId(999L));
-        verify(bookingDtoMapper, never()).toDto(any(Booking.class)); //shouldn't map
+        verify(bookingDtoMapper, never()).toDto(any(Booking.class)); // shouldn't map
     }
 
     @Test
     void findAll_Success() {
-        //Given
+        // Given
         List<Booking> bookings = List.of(testBooking);
         List<BookingDTO> bookingDTOs = List.of(bookingDTO);
 
         when(bookingRepository.findAllBookings()).thenReturn(bookings);
         when(bookingDtoMapper.toDtoList(bookings)).thenReturn(bookingDTOs);
 
-        //When
+        // When
         List<BookingDTO> result = bookingService.findAll();
 
-        //Then
+        // Then
         assertNotNull(result);
         assertEquals(1, result.size());
         assertEquals(100L, result.get(0).id());
@@ -240,14 +283,14 @@ public class BookingServiceImplementationTest {
 
     @Test
     void findAll_EmptyList() {
-        //Given
+        // Given
         when(bookingRepository.findAllBookings()).thenReturn(List.of());
 
-        //When
+        // When
         List<BookingDTO> result = bookingService.findAll();
 
-        //Then
-        assertNotNull(result); //empty list, not null
+        // Then
+        assertNotNull(result); // empty list, not null
         assertEquals(0, result.size());
 
         verify(bookingRepository).findAllBookings();
@@ -255,7 +298,7 @@ public class BookingServiceImplementationTest {
 
     @Test
     void createBooking_PriceCalculation() {
-        //Given
+        // Given
         Customer savedCustomer = new Customer();
         savedCustomer.setId(new CustomerId(1L));
 
@@ -263,21 +306,83 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        //intercept save booking call then verify calculated prices
-        when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> { Booking booking = invocation.getArgument(0);
-        //verify prices calculation
-            assertEquals(new BigDecimal("200.00"), booking.getParticipantsPrice()); //2 * 100
-            assertEquals(new BigDecimal("20.00"), booking.getPackagesPrice()); //1 * 20
+        // intercept save booking call then verify calculated prices
+        when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> {
+            Booking booking = invocation.getArgument(0);
+            // verify prices calculation
+            assertEquals(new BigDecimal("200.00"), booking.getParticipantsPrice()); // 2 * 100
+            assertEquals(new BigDecimal("20.00"), booking.getPackagesPrice()); // 1 * 20
             return booking;
         });
 
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
 
-        //When
+        // When
         BookingDTO result = bookingService.createBooking(createBookingDTO);
 
-        //Then
+        // Then
         assertNotNull(result);
         verify(bookingRepository).saveBooking(any(Booking.class));
+    }
+
+    @Test
+    void findBookingByEventId_Success_MultipleBookings() {
+        // Given
+        Long eventId = 1L;
+
+        when(bookingRepository.findBookingByEventId(new EventId(eventId))).thenReturn(testBookingList);
+
+        when(customerRepository.findCustomerById(testBooking1.getCustomerId())).thenReturn(testCustomer1);
+        when(bookingDtoMapper.toDto(testBooking1)).thenReturn(testBookingDTO1);
+        when(customerDtoMapper.toDto(testCustomer1)).thenReturn(testCustomerDTO1);
+        when(customerRepository.findCustomerById(testBooking2.getCustomerId())).thenReturn(testCustomer2);
+        when(bookingDtoMapper.toDto(testBooking2)).thenReturn(testBookingDTO2);
+        when(customerDtoMapper.toDto(testCustomer2)).thenReturn(testCustomerDTO2);
+
+        // When
+        List<BookingDTO> result = bookingService.findBookingByEventId(eventId);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(2, result.size());
+
+        assertEquals(testBooking1.getId().value(), result.get(0).id());
+
+        assertEquals(testCustomerDTO1.firstName(), result.get(0).customer().firstName());
+
+        assertEquals(testBooking2.getId().value(), result.get(1).id());
+
+        assertEquals(testCustomerDTO2.firstName(), result.get(1).customer().firstName());
+
+        verify(bookingRepository).findBookingByEventId(new EventId(eventId));
+        verify(customerRepository, times(1)).findCustomerById(testBooking1.getCustomerId());
+        verify(customerRepository, times(1)).findCustomerById(testBooking2.getCustomerId());
+    }
+
+    @Test
+    void findBookingByEventId_Success_NoBookingsFound() {
+        // Given
+        Long eventId = 473L; // Other id for event with no bookings
+
+        when(bookingRepository.findBookingByEventId(new EventId(eventId))).thenReturn(List.of());
+
+        // When
+        List<BookingDTO> result = bookingService.findBookingByEventId(eventId);
+
+        // Then
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+
+        verify(bookingRepository).findBookingByEventId(new EventId(eventId));
+    }
+
+    @Test
+    void findBookingByEventId_NullEventId() {
+        Long eventId = null;
+
+        // Function throws an illegalArgumentException when null is given as the param
+        assertThrows(IllegalArgumentException.class, () -> {
+            bookingService.findBookingByEventId(eventId);
+        });
     }
 }

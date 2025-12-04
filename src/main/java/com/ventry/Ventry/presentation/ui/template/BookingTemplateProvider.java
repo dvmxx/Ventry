@@ -50,7 +50,6 @@ public class BookingTemplateProvider {
     public String listBookingsByEvent(@PathVariable Long id, Model model) {
         model.addAttribute("bookings", bookingService.findBookingByEventId(id));
         model.addAttribute("eventId", id);
-
         return "booking/booking-list-by-event";
     }
 
@@ -61,7 +60,8 @@ public class BookingTemplateProvider {
     }
 
     @PostMapping("/create/{id}")
-    public String handleBookingForm(@PathVariable Long id, @Valid BookingForm bookingForm, BindingResult bindingResult, Model model) {
+    public String handleBookingForm(@PathVariable Long id, @Valid BookingForm bookingForm, BindingResult bindingResult,
+            Model model) {
         bookingForm.setEventId(id);
 
         if (bindingResult.hasErrors()) {
