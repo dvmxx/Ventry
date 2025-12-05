@@ -135,4 +135,32 @@ INSERT INTO public.user_entity (id, email, first_name, last_name, password, role
 INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (2, 'frontoffice@ventry.at', 'front', 'office', '$2a$10$MNUSxTBxdQE6qTQGdif9CuqRvTSuKehxGIsefh0BCBO3eMFKRKezC', 'ROLE_FRONTOFFICE', 'frontoffice');
 INSERT INTO public.user_entity (id, email, first_name, last_name, password, role, username) VALUES (4, 'admin@ventry.at', 'admin', 'admin', '$2a$10$shO60XheWwiGZGArH65VEOwu/3cw3Gebb3GvR.MUTItatUGFr4Any', 'ROLE_ADMINISTRATOR', 'admin');
 
+--- Clear existing data from customer_entity table
+TRUNCATE TABLE customer_entity CASCADE;
+
+INSERT INTO public.customer_entity (id, first_name, last_name, email, phone, address, city, state, zip, country, user_id)
+VALUES (1, 'Front', 'Office', 'frontoffice@ventry.at', '+436601234567', 'Hauptstraße 1', 'Bregenz', 'Vorarlberg', '6900', 'Austria', 2),
+       (2, 'Regular', 'User', 'user@ventry.at', '+436769876543', 'Dorfplatz 5', 'Dornbirn', 'Vorarlberg', '6850', 'Austria', 3),
+       (3, 'Adventure', 'Seeker', 'adventurer@mail.com', '+4915111223344', 'Bergweg 10', 'Lindau', 'Bavaria', '88131', 'Germany', NULL),
+       (4, 'Happy', 'Hiker', 'happyhiker@mail.com', '+41795556677', 'Seestrasse 22', 'St. Gallen', 'St. Gallen', '9000', 'Switzerland', NULL);
+
+-- Reset the sequence to start from 5 for future inserts
+SELECT setval('customer_entity_id_seq', 5, false);
+
+--- Clear existing data from booking_entity table
+TRUNCATE TABLE booking_entity CASCADE;
+
+INSERT INTO public.booking_entity (id, event_id, customer_id, booking_date, payment_method, number_of_participants, number_of_packages, participants_price, packages_price)
+VALUES (1, 1, 1, '2025-05-20 10:00:00'::timestamp, 'Credit Card', 10, 10, 350.00, 0.00), 
+       (2, 2, 2, '2025-06-01 14:30:00'::timestamp, 'PayPal', 5, 2, 275.00, 20.00), 
+       (3, 3, 3, '2025-07-15 09:00:00'::timestamp, 'Invoice', 8, 8, 360.00, 200.00), 
+       (4, 4, 4, '2025-08-01 11:45:00'::timestamp, 'Credit Card', 15, 0, 375.00, 0.00),
+       (5, 5, 1, '2025-08-25 16:20:00'::timestamp, 'PayPal', 5, 5, 200.00, 75.00), 
+       (6, 6, 2, '2025-05-10 08:00:00'::timestamp, 'Invoice', 4, 4, 192.00, 72.00), 
+       (7, 8, 3, '2025-07-01 12:00:00'::timestamp, 'Credit Card', 12, 10, 456.00, 160.00), 
+       (8, 9, 4, '2025-07-10 17:00:00'::timestamp, 'PayPal', 2, 0, 130.00, 0.00);
+
+-- Reset the sequence to start from 9 for future inserts
+SELECT setval('booking_entity_id_seq', 9, false);
+
 
