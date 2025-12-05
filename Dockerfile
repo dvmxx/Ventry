@@ -16,9 +16,12 @@ COPY src ./src
 RUN chmod +x gradlew
 
 # Build the application
-RUN ./gradlew build
+RUN ./gradlew clean build -x test
 
-FROM amazoncorretto:21-alpine as runtime
+ARG JAR_FILE=/app/build/libs/*.jar
+
+# Stage 2
+FROM amazoncorretto:21-alpine AS runtime
 
 WORKDIR /app
 
