@@ -123,7 +123,9 @@ public class BookingServiceImplementationTest {
                 1,
                 new BigDecimal("200.00"),
                 new BigDecimal("20.00"),
-                new BigDecimal("220.00"));
+                new BigDecimal("220.00"),
+                false,
+                false);
 
         testCustomer1 = new Customer();
         testCustomer1.setId(new CustomerId(10L));
@@ -138,7 +140,7 @@ public class BookingServiceImplementationTest {
 
         testBooking1.setId(new BookingId(101L));
         testBookingDTO1 = new BookingDTO(101L, 1L, null, LocalDateTime.now(), "Cash", 1, 0,
-                new BigDecimal("100.00"), BigDecimal.ZERO, new BigDecimal("100.00"));
+                new BigDecimal("100.00"), BigDecimal.ZERO, new BigDecimal("100.00"), false, false);
 
         testCustomer2 = new Customer();
         testCustomer2.setId(new CustomerId(20L));
@@ -151,7 +153,7 @@ public class BookingServiceImplementationTest {
                 2, 1, new BigDecimal("200.00"), new BigDecimal("20.00"));
         testBooking2.setId(new BookingId(102L));
         testBookingDTO2 = new BookingDTO(102L, 1L, null, LocalDateTime.now().plusDays(1), "Card", 2, 1,
-                new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"));
+                new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"), false, false);
 
         testBookingList = List.of(testBooking1, testBooking2);
 
