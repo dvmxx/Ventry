@@ -19,5 +19,5 @@ stages:
             publishJUnitResults: true
             testResultsFiles: '**/TEST-*.xml' # test result files
             javaHomeOption: 'JDKVersion'
-            jdkVersionOption: '1.11' # Replace with your JDK version
+            jdkVersionOption: '1.21' # Replace with youQr JDK version
             jdkArchitectureOption: 'x64'
