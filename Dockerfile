@@ -1,18 +1,7 @@
-# Stage 1 Node image to build tailwind
-FROM node:18-alpine AS npm_deps
-
-WORKDIR /app
-
-# Copy node dependencies
-COPY package*.json ./
-COPY tailwind.config.js ./
-COPY postcss.config.js ./
-
-# Install dependencies
-RUN npm install
-
-# Stage 2 Build gradle
+# Stage 1 Build gradle
 FROM gradle:jdk21-corretto AS build
+
+RUN yum install -y nodejs npm && yum clean all
 
 # Set the working directory
 WORKDIR /app
@@ -22,6 +11,10 @@ COPY gradlew .
 COPY gradle ./gradle
 COPY build.gradle .
 COPY settings.gradle .
+COPY package*.json .
+
+# Run npm install
+RUN npm install
 
 # Copy the source code of our application
 COPY src ./src
@@ -30,16 +23,14 @@ COPY src ./src
 RUN chmod +x gradlew
 
 # Build the application
-RUN ./gradlew clean build -x test
+RUN ./gradlew clean bootJar -x test
 
-ENV JAR_FILE=/app/build/libs/*.jar
-
-# Stage 3 Runtime
+# Stage 2 Runtime
 FROM amazoncorretto:21-alpine AS runtime
 
 WORKDIR /app
 
-COPY --from=build ${JAR_FILE} app.jar
+COPY --from=build /app/build/libs/*.jar app.jar
 
 EXPOSE 8080
 
