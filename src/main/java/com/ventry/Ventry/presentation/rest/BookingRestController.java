@@ -26,6 +26,11 @@ public class BookingRestController {
         return bookingService.findBookingById(id);
     }
 
+    @GetMapping("/event/{eventId}")
+    public List<BookingDTO> getBookingsByEventId(@PathVariable Long eventId) {
+        return bookingService.findBookingByEventId(eventId);
+    }
+
     @PostMapping
     public BookingDTO createBooking(@Valid @RequestBody CreateBookingDTO dto) {
         return bookingService.createBooking(dto);

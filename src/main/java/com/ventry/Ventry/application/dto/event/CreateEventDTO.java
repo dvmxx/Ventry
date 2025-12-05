@@ -1,6 +1,6 @@
 package com.ventry.Ventry.application.dto.event;
 
-import com.ventry.Ventry.validation.ValidDateRange;
+import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;

@@ -3,6 +3,8 @@ plugins {
     id 'org.springframework.boot' version '3.5.6'
     id 'io.spring.dependency-management' version '1.1.7'
     id "com.github.node-gradle.node" version "7.1.0"
+    id 'jacoco'
+    id "io.freefair.lombok" version "8.10"
 }
 
 group = 'com.ventry'
@@ -25,13 +27,13 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
-    
+
     // Devtools
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     // Swagger
     developmentOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13'
-    
+
     // Database
     runtimeOnly 'org.postgresql:postgresql'
 
@@ -42,11 +44,34 @@ dependencies {
     // Mapping
     implementation 'org.mapstruct:mapstruct:1.6.3'
     annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+
+    // Security 
+    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+    implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+
 }
 
+// Test tasks
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy 'jacocoTestReport'
 }
+
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+}
+
 
 tasks.register('npmCi', NpmTask) {
     args = ["ci"]

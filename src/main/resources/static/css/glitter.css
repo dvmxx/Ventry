@@ -1,0 +1,126 @@
+/* Sparkle stars background */
+.sparkle-background {
+    position: relative;
+    overflow: hidden;
+}
+
+.sparkle-background::before {
+    content: "✨";
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    font-size: 20px;
+    animation: twinkle 2s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+.sparkle-background::after {
+    content: "✨";
+    position: absolute;
+    top: 20%;
+    right: 15%;
+    font-size: 24px;
+    animation: twinkle 2s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+/* Glitter border effect */
+.glitter-border {
+    border: 3px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+    linear-gradient(45deg, #ec4899, #a855f7, #ec4899) border-box;
+    animation: rainbow 3s linear infinite;
+}
+
+/* Fancy gradient backgrounds */
+.gradient-pink-purple {
+    background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%);
+}
+
+.gradient-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.gradient-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.6),
+            transparent
+    );
+    animation: shimmer 3s infinite;
+}
+
+/* Glass morphism effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.2);
+}
+
+/* Floating particles effect */
+@keyframes float-particle {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float-particle 6s linear infinite;
+    z-index: -1;
+}
+
+.particle:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    left: 30%;
+    animation-delay: 1s;
+    font-size: 16px;
+}
+
+.particle:nth-child(3) {
+    left: 50%;
+    animation-delay: 2s;
+    font-size: 24px;
+}
+
+.particle:nth-child(4) {
+    left: 70%;
+    animation-delay: 3s;
+    font-size: 18px;
+}
+
+.particle:nth-child(5) {
+    left: 90%;
+    animation-delay: 4s;
+    font-size: 22px;
+}
+
+.particle-container {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    pointer-events: none;
+    bottom: 0;
+}

@@ -13,5 +13,7 @@ public record BookingDTO(
         int numberOfPackages,
         BigDecimal participantsPrice,
         BigDecimal packagesPrice,
-        BigDecimal totalPrice
+        BigDecimal totalPrice,
+        boolean checkedIn,
+        boolean checkedOut
 ) {}

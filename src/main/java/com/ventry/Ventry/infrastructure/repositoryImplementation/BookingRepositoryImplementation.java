@@ -1,25 +1,25 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
-import com.ventry.Ventry.domain.booking.Participant;
-import com.ventry.Ventry.infrastructure.entity.ParticipantEntity;
-import com.ventry.Ventry.infrastructure.jpa.JPAParticipantRepository;
-import com.ventry.Ventry.infrastructure.mapper.ParticipantEntityMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-
 import com.ventry.Ventry.domain.booking.Booking;
-import com.ventry.Ventry.domain.booking.Customer;
+import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.booking.Participant;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
+import com.ventry.Ventry.infrastructure.entity.ParticipantEntity;
 import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
+import com.ventry.Ventry.infrastructure.jpa.JPAParticipantRepository;
 import com.ventry.Ventry.infrastructure.mapper.BookingEntityMapper;
-import com.ventry.Ventry.infrastructure.mapper.CustomerEntityMapper;
+import com.ventry.Ventry.infrastructure.mapper.ParticipantEntityMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class BookingRepositoryImplementation implements BookingRepository {
@@ -37,22 +37,17 @@ public class BookingRepositoryImplementation implements BookingRepository {
     BookingEntityMapper bookingEntityMapper;
 
     @Autowired
-    CustomerEntityMapper customerEntityMapper;
-
-    @Autowired
     ParticipantEntityMapper participantEntityMapper;
 
     @Override
     public Booking saveBooking(Booking booking) {
 
-        // Save customer so the reference can be made
-        Customer customer = booking.getCustomer();
-        CustomerEntity customerEntity = jpaCustomerRepository.save(customerEntityMapper.toEntity(customer));
-
         // Map booking
         BookingEntity bookingEntity = bookingEntityMapper.toEntity(booking);
 
-        // Set customer entity as reference in the booking entity
+        // Fetch and set customer entity reference
+        CustomerEntity customerEntity = jpaCustomerRepository.findById(booking.getCustomerId().value())
+                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + booking.getCustomerId().value()));
         bookingEntity.setCustomer(customerEntity);
 
         // Save booking entity and return domain mapped booking
@@ -60,8 +55,8 @@ public class BookingRepositoryImplementation implements BookingRepository {
     }
 
     @Override
-    public Booking findBookingById(Long bookingId) {
-        Optional<BookingEntity> entityOptional = jpaBookingRepository.findById(bookingId);
+    public Booking findBookingById(com.ventry.Ventry.domain.booking.BookingId bookingId) {
+        Optional<BookingEntity> entityOptional = jpaBookingRepository.findById(bookingId.value());
 
         // Checking if booking is present
         if (entityOptional.isPresent()) {
@@ -80,17 +75,48 @@ public class BookingRepositoryImplementation implements BookingRepository {
     }
 
     @Override
-    public List<Booking> findBookingByEventId(Long eventId) {
-        List<BookingEntity> entityList = jpaBookingRepository.findBookingByEventId(eventId);
+    public List<Booking> findBookingByEventId(com.ventry.Ventry.domain.event.EventId eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findBookingByEventId(eventId.value());
+
+        return bookingEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public List<Participant> findParticipantByBookingId(com.ventry.Ventry.domain.booking.BookingId bookingId) {
+        List<ParticipantEntity> entityList = jpaParticipantRepository.findParticipantByBookingId(bookingId.value());
+
+        return participantEntityMapper.toDomainList(entityList);
+    }
+    @Override
+    public List<Booking> findCheckedInBookingByEventId(EventId eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findCheckedInBookingByEventId(eventId.value());
+
+        return bookingEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public List<Booking> findNotCheckedInBookingByEventId(EventId eventId) {
+        List<BookingEntity> entityList = jpaBookingRepository.findNotCheckedInBookingByEventId(eventId.value());
 
         return  bookingEntityMapper.toDomainList(entityList);
     }
 
     @Override
-    public List<Participant> findParticipantByBookingId(Long bookingId) {
-        List<ParticipantEntity> entityList = jpaParticipantRepository.findParticipantByBookingId(bookingId);
+    public int countParticipantsByBookingId(BookingId bookingId) {
 
-        return participantEntityMapper.toDomainList(entityList);
+        return jpaParticipantRepository.countParticipantsByBookingId(bookingId.value());
     }
 
+    @Override
+    public int countPresentParticipantsByBookingId(BookingId bookingId) {
+
+        return jpaParticipantRepository.countPresentParticipantsByBookingId(bookingId.value());
+    }
+
+    @Override
+    public void saveParticipants(List<Participant> participants) {
+        List<ParticipantEntity> entityList = participantEntityMapper.toEntityList(participants);
+
+        jpaParticipantRepository.saveAll(entityList);
+    }
 }

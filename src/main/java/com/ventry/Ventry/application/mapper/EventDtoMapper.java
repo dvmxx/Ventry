@@ -2,12 +2,15 @@ package com.ventry.Ventry.application.mapper;
 
 import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
+import com.ventry.Ventry.application.service.EventService;
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 
 import java.util.List;
 
@@ -17,10 +20,16 @@ public abstract class EventDtoMapper {
     @Autowired
     protected EventRepository eventRepository;
 
+    @Lazy
+    @Autowired
+    protected EventService eventService;
+
     //Domain to DTO
     @Mapping(target = "duration", expression = "java(domain.calculateEventDuration())")
     @Mapping(target = "availablePlaces", source = "domain", qualifiedByName = "getAvailablePlaces")
+    @Mapping(target = "images", source = "domain", qualifiedByName = "getEventImages")
     public abstract EventDTO toDto(Event domain);
+
     public abstract List<EventDTO> toDtoList(List<Event> domain);
 
     @Named("getAvailablePlaces")
@@ -28,8 +37,21 @@ public abstract class EventDtoMapper {
         return eventRepository.getAvailableCapacityForEvent(domain.getId());
     }
 
+    @Named("getEventImages")
+    public List<String> getEventImages(Event domain) {
+        return eventService.getEventImages(domain.getId());
+    }
+
     //DTO to Domain
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "eventNumber", ignore = true)
     public abstract Event toDomain(CreateEventDTO dto);
+
+    protected EventId mapToEventId(Long id) {
+        return id != null ? new EventId(id) : null;
+    }
+
+    protected Long mapToLong(EventId eventId) {
+        return eventId != null ? eventId.value() : null;
+    }
 }

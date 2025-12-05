@@ -4,100 +4,39 @@
 <title>Today's Events</title>
 
 <div th:fragment="content">
-    <div class="event-page-wrapper">
-        <!-- Header with Create Button -->
-        <div class="event-page-header">
-            <div>
-                <h1 class="event-page-title">
-                    Check-In
-                </h1>
-                <p class="event-page-subtitle"th:text="|Event's for the ${date}|"></p>
-            </div>
+    <div class="wrapper py-10">
+        <header class="flex justify-between items-start mb-8">
+            <hgroup>
+                <h1>Check-In</h1>
+                    <p>Event's for the</p>
+                    <input th:value="${date}" type="date" onchange="window.location.href = '/checkins?date=' + this.value">
+            </hgroup>
+        </header>
+
+        <!-- Empty -->
+        <div class="border border-gray-300 p-64 flex flex-col items-center gap-8 text-center" th:if="${#lists.isEmpty(events)}">
+            <hgroup>
+                <h2>No Events scheduled for today</h2>
+                <p>Choose a different date</p>
+            </hgroup>
         </div>
 
         <!-- Event Count -->
-        <div th:if="${!#lists.isEmpty(events)}" class="event-count-wrapper">
-            <p class="event-count-text">
-                Showing <span class="event-count-number" th:text="${#lists.size(events)}">0</span> event(s)
-            </p>
-        </div>
+        <p class="text-gray-600 mb-4" th:if="${!#lists.isEmpty(events)}">
+            Showing <span th:text="${#lists.size(events)}">0</span> event(s)
+        </p>
 
-        <!-- No Events Message -->
-        <div th:if="${#lists.isEmpty(events)}" class="event-empty-wrapper">
-            <div class="event-empty-box">
-                <p class="event-empty-title">No events scheduled for today</p>
-            </div>
-        </div>
-
-        <!-- Events Table -->
-        <div th:if="${!#lists.isEmpty(events)}" class="event-table-container">
-            <table class="event-table">
-                <thead>
-                <tr class="event-table-head">
-                    <th class="event-th">Event Name</th>
-                    <th class="event-th">Category</th>
-                    <th class="event-th">Location</th>
-                    <th class="event-th">Date</th>
-                    <th class="event-th">Time</th>
-                    <th class="event-th">Price</th>
-                    <th class="event-th">Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="event, iterStat : ${events}"
-                    th:class="${iterStat.odd} ? 'event-tr-odd' : 'event-tr-even'"
-                    class="event-tr">
-
-                    <!-- Event Name & Description -->
-                    <td class="event-td">
-                        <div class="event-name-title" th:text="${event.name}">Event Name</div>
-                        <div class="event-name-description" th:text="${event.description}">Description</div>
-                    </td>
-
-                    <!-- Category -->
-                    <td class="event-td">
-                            <span class="event-category-badge"
-                                  th:text="${event.category}">Category</span>
-                    </td>
-
-                    <!-- Location -->
-                    <td class="event-td event-cell-gray" th:text="${event.location}">Location</td>
-
-                    <!-- Date -->
-                    <td class="event-td event-cell-gray">
-                        <div th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}">Date</div>
-                        <div th:if="${event.startDate != event.endDate}"
-                             class="event-date-sub">
-                            to <span th:text="${#temporals.format(event.endDate, 'dd.MM.yyyy')}">End Date</span>
-                        </div>
-                    </td>
-
-                    <!-- Time -->
-                    <td class="event-td event-time-cell">
-                        <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">Start</span>
-                        -
-                        <span th:text="${#temporals.format(event.endTime, 'HH:mm')}">End</span>
-                    </td>
-
-                    <!-- Price -->
-                    <td class="event-td">
-                            <span class="event-price">
-                                €<span th:text="${event.price}">0</span>
-                            </span>
-                    </td>
-
-                    <!-- Actions -->
-                    <td class="event-td">
-                        <div class="event-actions-wrapper">
-                            <a th:href="|/event/${event.id}" class="button-base small-button event-button-view">View</a>
-                            <a th:href="|/check-in/${event.id}|" class="event-button-edit">check in</a>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+        <div th:replace="~{fragments/content :: list(
+            ${events},
+            '/events',
+            'Event,Category,Location,Starting at,Time,Price',
+            'name,category,location,startDate,startTime,price',
+            ${ {
+                {type: 'checkin', title: 'Check in event', url: '/checkins/{item_id}'}
+            } })}">
         </div>
     </div>
+
 </div>
 
 </html>
