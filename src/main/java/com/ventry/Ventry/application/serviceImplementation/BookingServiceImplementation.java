@@ -182,7 +182,6 @@ public class BookingServiceImplementation implements BookingService {
             BookingDTO dto = bookingDtoMapper.toDto(booking);
             Customer customer = customerRepository.findCustomerById(booking.getCustomerId());
             CustomerDTO customerDTO = customerDtoMapper.toDto(customer);
-
             return new BookingDTO(
                     dto.id(),
                     dto.eventId(),

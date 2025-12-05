@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+  <title>Events</title>
 
-<title>Events</title>
-
-<div th:fragment="content">
-
+  <div th:fragment="content">
     <div class="wrapper py-10">
-        <header class="flex justify-between items-start mb-8">
-            <hgroup>
-                <h1>Events</h1>
-                <p>Manage all upcoming outdoor activities</p>
-            </hgroup>
+      <header class="flex justify-between items-start mb-8">
+        <hgroup>
+          <h1>Events</h1>
+          <p>Manage all upcoming outdoor activities</p>
+        </hgroup>
 
-            <div class="shrink-0">
-                <a class="button-primary rainbow" th:href="@{/events/create}">+ Create Event</a>
-            </div>
-        </header>
-
-        <!-- Empty -->
-        <div class="border border-gray-300 p-64 flex flex-col items-center gap-8 text-center" th:if="${#lists.isEmpty(events)}">
-            <hgroup>
-                <h2>No events found</h2>
-                <p>Create your first event to get started</p>
-            </hgroup>
-
-            <a class="button-primary rainbow" th:href="@{/events/create}">+ Create Event</a>
+        <div class="shrink-0">
+          <a class="button-primary rainbow" th:href="@{/events/create}">+ Create Event</a>
         </div>
+      </header>
 
-        <div th:replace="~{fragments/content :: list(
+      <!-- Empty -->
+      <div class="border border-gray-300 p-64 flex flex-col items-center gap-8 text-center" th:if="${#lists.isEmpty(events)}">
+        <hgroup>
+          <h2>No events found</h2>
+          <p>Create your first event to get started</p>
+        </hgroup>
+
+        <a class="button-primary rainbow" th:href="@{/events/create}">+ Create Event</a>
+      </div>
+
+      <div
+        th:replace="~{fragments/content :: list(
             ${events},
             '/events',
             'Event,Category,Location,Date,Price',
@@ -35,11 +34,10 @@
             ${ {
                 {type: 'edit', title: 'Edit event', url: '/events/edit/{item_id}'},
                 {type: 'book', title: 'Book event', url: '/bookings/create/{item_id}'},
+                {type: 'list', title: 'View bookings', url: '/bookings/event/{item_id}'},
                 {type: 'delete', title: 'Delete event', url: '/events/delete/{item_id}'},
                 {type: 'cancel', title: 'Cancel event', url: '/events/cancel/{item_id}'}
-            } })}">
-        </div>
+            } })}"></div>
     </div>
-</div>
-
+  </div>
 </html>
