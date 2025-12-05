@@ -67,13 +67,14 @@ public class BookingServiceImplementation implements BookingService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
-        //check cap
+        // check cap
         int availableCapacity = eventRepository.getAvailableCapacityForEvent(new EventId(dto.eventId()));
         if (availableCapacity - dto.numberOfParticipants() < 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough capacity for event: " + availableCapacity);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Not enough capacity for event: " + availableCapacity);
         }
 
-        //calc price
+        // calc price
         BigDecimal participantsPrice = event.getPrice().multiply(new BigDecimal(dto.numberOfParticipants()));
         BigDecimal packagesPrice = event.getAdditionalPackagePrice().multiply(new BigDecimal(dto.numberOfPackages()));
 
@@ -81,7 +82,7 @@ public class BookingServiceImplementation implements BookingService {
         Customer customer = customerDtoMapper.toDomain(dto.customer());
         Customer savedCustomer = customerRepository.saveCustomer(customer);
 
-        //create booking from dto
+        // create booking from dto
         Booking booking = new Booking(
                 new EventId(dto.eventId()),
                 savedCustomer.getId(),
@@ -90,18 +91,17 @@ public class BookingServiceImplementation implements BookingService {
                 dto.numberOfParticipants(),
                 dto.numberOfPackages(),
                 participantsPrice,
-                packagesPrice
-        );
+                packagesPrice);
 
-        //save
+        // save
         Booking savedBooking = bookingRepository.saveBooking(booking);
 
-        //calculate total price for payment
+        // calculate total price for payment
         BigDecimal totalPrice = participantsPrice.add(packagesPrice);
 
-        //process payment
+        // process payment
         PaymentRequestDTO paymentRequest = new PaymentRequestDTO(
-                savedBooking.getId(),
+                savedBooking.getId().value(),
                 dto.paymentMethod(),
                 totalPrice,
                 dto.customer().email(),
@@ -109,12 +109,13 @@ public class BookingServiceImplementation implements BookingService {
 
         PaymentResponseDTO paymentResponse = paymentService.processPayment(paymentRequest);
 
-        //check payment status
+        // check payment status
         if (paymentResponse.status() != PaymentResponseDTO.PaymentStatus.SUCCESS) {
-            throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED, paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
+            throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED,
+                    paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
         }
 
-        //to dto
+        // to dto
         return bookingDtoMapper.toDto(savedBooking);
     }
 
@@ -192,10 +193,9 @@ public class BookingServiceImplementation implements BookingService {
                     dto.numberOfPackages(),
                     dto.participantsPrice(),
                     dto.packagesPrice(),
-                    dto.totalPrice()
-            );
+                    dto.totalPrice());
         })
-        .collect(Collectors.toList());
+                .collect(Collectors.toList());
     }
 
 }
