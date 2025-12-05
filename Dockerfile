@@ -1,34 +1,29 @@
-# Use a minimal JRE base image for the final stage
-FROM gradle:8.5.0-jdk21-jammy AS builder
+FROM gradle:jdk21-corretto AS build
 
-#Set the working directory
+# Set the working directory
+WORKDIR /app
+
+# Copy the build tools
+COPY gradlew .
+COPY gradle ./gradle
+COPY build.gradle .
+COPY settings.gradle .
+
+# Copy the source code of our application
+COPY src ./src
+
+# Just in case the file is not executable
+RUN chmod +x gradlew
+
+# Build the application
+RUN ./gradlew build
+
+FROM amazoncorretto:21-alpine as runtime
 
 WORKDIR /app
 
-# Install Node.js and NPM for Tailwind CSS build
-
-RUN apt-get update && apt-get install -y nodejs npm
-# Copy source files
-
-COPY . .
-
-# Build  CSS and Java
-RUN npm ci
-RUN npm run build
-
-# Grant execute permission for the Gradle wrapper
-RUN chmod +x ./gradlew
-RUN ./gradlew bootJar
-
-# Create final image
-FROM eclipse-temurin:21-jre-jammy
-
-ENV JAR_FILE_NAME app.jar
-
-WORKDIR /opt/app
-
-COPY --from=builder /app/build/libs/*.jar ${JAR_FILE_NAME}
+COPY --from=build ${JAR_FILE} app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "${JAR_FILE_NAME}"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
