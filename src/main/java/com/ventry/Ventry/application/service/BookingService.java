@@ -20,6 +20,8 @@ public interface BookingService {
 
     Long saveBooking(BookingForm bookingForm, Long eventId);
 
+    List<BookingDTO> findBookingByEventId(Long eventId);
+
     CheckInInfoDTO summarizeCheckInState(Long eventId);
 
 }

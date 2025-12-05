@@ -213,7 +213,10 @@ public class BookingServiceImplementation implements BookingService {
                     dto.numberOfPackages(),
                     dto.participantsPrice(),
                     dto.packagesPrice(),
-                    dto.totalPrice());
+                    dto.totalPrice(),
+                    dto.checkedIn(),
+                    dto.checkedOut()
+            );
         })
                 .collect(Collectors.toList());
     }
