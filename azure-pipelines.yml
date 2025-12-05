@@ -11,6 +11,11 @@ stages:
       - job: Build
         displayName: 'Build the Application'
         steps:
+        - task: JavaToolInstaller@0
+          inputs:
+            jdkSourceOption: 'PreInstalled'
+            versionSpec: '21'
+            jdkArchitectureOption: 'x64'
         - task: Gradle@3
           inputs:
             gradleWrapperFile: 'gradlew' # Path to your Gradle wrapper
