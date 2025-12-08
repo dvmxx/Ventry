@@ -5,6 +5,7 @@ import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.event.EventSummaryDTO;
 import com.ventry.Ventry.application.mapper.EventSummaryDtoMapper;
+import com.ventry.Ventry.application.service.AdditionalPackageService;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.event.EventId;
@@ -12,6 +13,8 @@ import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
 import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -24,10 +27,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/bookings")
 public class BookingTemplateProvider {
+
+    private static final Logger logger = LoggerFactory.getLogger(BookingTemplateProvider.class);
 
     @Autowired
     BookingService bookingService;
@@ -40,6 +46,9 @@ public class BookingTemplateProvider {
 
     @Autowired
     EventSummaryDtoMapper eventSummaryDtoMapper;
+
+    @Autowired
+    AdditionalPackageService additionalPackageService;
 
     @GetMapping
     public String listBookings(Model model) {
@@ -54,8 +63,9 @@ public class BookingTemplateProvider {
     }
 
     @GetMapping("/create/{id}")
-    public String showBookingForm(@PathVariable Long id, BookingForm bookingForm) {
+    public String showBookingForm(@PathVariable Long id, BookingForm bookingForm, Model model) {
         populateEventSummary(bookingForm, id);
+        populateAdditionalPackages(model, id);
         return "booking/booking-form";
     }
 
@@ -66,37 +76,51 @@ public class BookingTemplateProvider {
 
         if (bindingResult.hasErrors()) {
             populateEventSummary(bookingForm, id);
+            populateAdditionalPackages(model, id);
             return "booking/booking-form";
         }
 
         try {
             CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
             BookingDTO booking = bookingService.createBooking(dto);
-            BookingConfirmationDTO confirmation = bookingService.getBookingConfirmation(booking.id());
 
-            model.addAttribute("booking", confirmation);
-
-            return "booking/booking-confirmation";
+            // Use redirect to commit transaction before rendering confirmation
+            return "redirect:/bookings/confirmation/" + booking.id();
 
         } catch (RuntimeException e) {
             populateEventSummary(bookingForm, id);
-            bindingResult.rejectValue("participants", "error.participants", e.getMessage());
+            populateAdditionalPackages(model, id);
+
+            bindingResult.reject("booking", e.getMessage());
+            logger.error("Error creating booking", e);
 
             return "booking/booking-form";
         }
     }
 
+    @GetMapping("/confirmation/{bookingId}")
+    public String showBookingConfirmation(@PathVariable Long bookingId, Model model) {
+        BookingConfirmationDTO confirmation = bookingService.getBookingConfirmation(bookingId);
+        model.addAttribute("booking", confirmation);
+        return "booking/booking-confirmation";
+    }
+
+    private void populateAdditionalPackages(Model model, Long eventId) {
+        var packages = additionalPackageService.findByEvent(eventId);
+        model.addAttribute("additionalPackages", packages);
+    }
+
+
     private void populateEventSummary(BookingForm bookingForm, Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));
-        if (event.isEmpty()) {
+        if (event == null || event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
 
         EventSummaryDTO summary = eventSummaryDtoMapper.toDto(event);
         bookingFormMapper.populateEventFields(bookingForm, summary);
 
-        bookingForm.setParticipants(1);
-        bookingForm.setAdditionalPackageAmount(0);
+
         bookingForm.setPackagePrice(BigDecimal.ZERO);
     }
 

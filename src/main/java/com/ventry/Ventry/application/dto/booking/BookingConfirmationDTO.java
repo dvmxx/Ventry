@@ -12,7 +12,6 @@ public record BookingConfirmationDTO(
         CustomerDTO customer,
         String paymentMethod,
         int numberOfParticipants,
-        int numberOfPackages,
         BigDecimal participantsPrice,
         BigDecimal packagesPrice,
         BigDecimal totalPrice,

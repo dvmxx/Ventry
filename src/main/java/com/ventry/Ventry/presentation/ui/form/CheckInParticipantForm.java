@@ -22,6 +22,4 @@ public class CheckInParticipantForm {
     private String lastName;
 
     boolean present;
-    boolean equipmentHandedOut;
-    boolean additionalPackageHandedOut;
 }

@@ -23,5 +23,8 @@ public interface BookingService {
     List<BookingDTO> findBookingByEventId(Long eventId);
 
     CheckInInfoDTO summarizeCheckInState(Long eventId);
+    void checkInParticipant(Long bookingId, Long participantId);
+
+    void checkOutParticipant(Long bookingId, Long participantId);
 
 }

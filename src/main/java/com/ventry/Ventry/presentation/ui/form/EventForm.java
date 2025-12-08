@@ -26,7 +26,6 @@ public class EventForm {
     private String location;
     private String description;
     private String organizer;
-    private String category;
 
     @PositiveOrZero(message = "Minimum participants must be zero or more")
     private int minParticipants;
@@ -50,7 +49,11 @@ public class EventForm {
     @PositiveOrZero(message = "Price must be zero or more")
     private BigDecimal price;
 
+    @NotNull(message = "Category is required")
+    private Long categoryId;
+
     private String requirement;
     private String equipment;
-    private String additionalPackage;
+
+    private java.util.List<Long> additionalPackageIds;
 }

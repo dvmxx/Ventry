@@ -28,11 +28,11 @@
                         </label>
                         <label>
                             <span>Event category</span>
-                            <select required th:field="*{category}">
+                            <select required th:field="*{categoryId}">
                                 <option value="">-</option>
                                 <option th:each="cat : ${eventCategories}"
-                                        th:text="${cat.displayName}"
-                                        th:value="${cat}">
+                                        th:text="${cat.name}"
+                                        th:value="${cat.id}">
                                 </option>
                             </select>
                         </label>

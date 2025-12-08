@@ -2,6 +2,7 @@ package com.ventry.Ventry.presentation.rest;
 
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
+import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
 import com.ventry.Ventry.application.service.BookingService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,11 @@ public class BookingRestController {
         return bookingService.findBookingById(id);
     }
 
+    @GetMapping("/{id}/participants")
+    public List<ParticipantDTO> getParticipantsByBookingId(@PathVariable Long id) {
+        return bookingService.findParticipantByBookingId(id);
+    }
+
     @GetMapping("/event/{eventId}")
     public List<BookingDTO> getBookingsByEventId(@PathVariable Long eventId) {
         return bookingService.findBookingByEventId(eventId);
@@ -34,5 +40,15 @@ public class BookingRestController {
     @PostMapping
     public BookingDTO createBooking(@Valid @RequestBody CreateBookingDTO dto) {
         return bookingService.createBooking(dto);
+    }
+
+    @PostMapping("/{bookingId}/participant/{participantId}/check-in")
+    public void checkInParticipant(@PathVariable Long bookingId, @PathVariable Long participantId) {
+        bookingService.checkInParticipant(bookingId, participantId);
+    }
+
+    @PostMapping("/{bookingId}/participant/{participantId}/check-out")
+    public void checkOutParticipant(@PathVariable Long bookingId, @PathVariable Long participantId) {
+        bookingService.checkOutParticipant(bookingId, participantId);
     }
 }

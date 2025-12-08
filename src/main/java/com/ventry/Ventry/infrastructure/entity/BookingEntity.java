@@ -7,10 +7,13 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "booking")
 @Entity
 public class BookingEntity {
     @Id
@@ -23,29 +26,25 @@ public class BookingEntity {
     @JoinColumn(name = "customer_id")
     private CustomerEntity customer;
 
+    @Column(name = "customer_id", insertable = false, updatable = false)
+    private Long customerId;
+
     private LocalDateTime bookingDate;
     private String paymentMethod;
-    private int numberOfParticipants;
-    private int numberOfPackages;
+    private BigDecimal bookingPrice;
 
-    private BigDecimal participantsPrice;
-    private BigDecimal packagesPrice;
+    @ElementCollection
+    @CollectionTable(name = "booking_participant", joinColumns = @JoinColumn(name = "booking_id"))
+    @Column(name = "participant_id")
+    private List<Long> participantIds = new ArrayList<>();
 
-    private boolean checkedIn;
-    private boolean checkedOut;
 
-    public BookingEntity(int numberOfParticipants, int numberOfPackages, BigDecimal participantsPrice,
-            BigDecimal packagesPrice, String paymentMethod, LocalDateTime bookingDate, CustomerEntity customer,
-            Long eventId, boolean checkedIn, boolean checkedOut) {
-        this.numberOfParticipants = numberOfParticipants;
-        this.numberOfPackages = numberOfPackages;
-        this.participantsPrice = participantsPrice;
-        this.packagesPrice = packagesPrice;
+    public BookingEntity(String paymentMethod, LocalDateTime bookingDate, CustomerEntity customer,
+                         Long eventId, BigDecimal bookingPrice) {
         this.paymentMethod = paymentMethod;
         this.bookingDate = bookingDate;
         this.customer = customer;
         this.eventId = eventId;
-        this.checkedIn = checkedIn;
-        this.checkedOut =checkedOut;
+        this.bookingPrice = bookingPrice;
     }
 }

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "/home/manu/bin/toolbox",
+      "args": ["--prebuilt","postgres","--stdio"],
+      "env": {
+        "POSTGRES_HOST": "0.0.0.0",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_DATABASE": "ventry",
+        "POSTGRES_USER": "admin",
+        "POSTGRES_PASSWORD": "admin"
+      }
+    }
+  }
+}
+
