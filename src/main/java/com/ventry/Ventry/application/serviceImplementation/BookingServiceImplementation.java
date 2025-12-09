@@ -1,6 +1,8 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.*;
+import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
+import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
 import com.ventry.Ventry.application.mapper.*;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.application.service.PaymentService;
@@ -23,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.ventry.Ventry.domain.payment.PaymentStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -121,7 +124,8 @@ public class BookingServiceImplementation implements BookingService {
                 savedBooking.getId() != null ? savedBooking.getId().value() : "null",
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
-        // Create and save participants
+        // Create participants
+        List<Participant> participants = new java.util.ArrayList<>();
         for (var participantDto : dto.participants()) {
             Participant participant = new Participant(
                     participantDto.firstName(),
@@ -142,12 +146,35 @@ public class BookingServiceImplementation implements BookingService {
                     }
                 }
             }
+            participants.add(participant);
+        }
 
+        // Calculate total price
+        var priceDetails = savedBooking.calculatePrice(participants);
+        var totalPrice = priceDetails.totalPrice();
+
+        // process payment
+        PaymentRequestDTO paymentRequest = new PaymentRequestDTO(
+                savedBooking.getId().value(),
+                "Credit Card",
+                totalPrice,
+                dto.customer().email(),
+                dto.customer().firstName() + " " + dto.customer().lastName());
+
+        PaymentResponseDTO paymentResponse = paymentService.processPayment(paymentRequest);
+
+        // check payment status
+        if (paymentResponse.status() != PaymentStatus.COMPLETED) {
+            throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED,
+                    paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
+        }
+
+        // Save participants and add them to the booking
+        for (Participant participant : participants) {
             Participant savedParticipant = participantRepository.save(participant);
-
-            // Add participant to booking
             savedBooking.addParticipant(savedParticipant.getId());
         }
+
 
         // Update booking with participant IDs
         logger.info("Calling second saveBooking - CustomerId before save: {}",
