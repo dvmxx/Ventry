@@ -24,15 +24,13 @@ public class Booking {
     private CustomerId customerId;
 
     private LocalDateTime bookingDate;
-    private String paymentMethod;
     private BigDecimal bookingPrice;
 
-    public Booking(EventId eventId, CustomerId customerId, LocalDateTime bookingDate, String paymentMethod, BigDecimal bookingPrice) {
+    public Booking(EventId eventId, CustomerId customerId, LocalDateTime bookingDate, BigDecimal bookingPrice) {
         this.eventId = eventId;
         this.customerId = customerId;
 
         this.bookingDate = bookingDate;
-        this.paymentMethod = paymentMethod;
         this.bookingPrice = bookingPrice;
     }
 

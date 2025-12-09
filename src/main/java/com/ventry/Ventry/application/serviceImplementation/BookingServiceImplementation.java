@@ -110,7 +110,6 @@ public class BookingServiceImplementation implements BookingService {
                 new EventId(dto.eventId()),
                 savedCustomer.getId(),
                 LocalDateTime.now(),
-                dto.paymentMethod(),
                 event.getPrice()
         );
         logger.info("Booking created with customerId: {}", booking.getCustomerId().value());
