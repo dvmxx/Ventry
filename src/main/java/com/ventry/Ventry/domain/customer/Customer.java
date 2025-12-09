@@ -22,7 +22,7 @@ public class Customer {
     private String country;
 
     public Customer(String firstName, String lastName, String email, String phone, String address,
-            String city, String state, String zip, String country) {
+                    String city, String state, String zip, String country) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -32,5 +32,10 @@ public class Customer {
         this.state = state;
         this.zip = zip;
         this.country = country;
+    }
+
+    // Setter for infrastructure (used by mappers)
+    public void setId(CustomerId id) {
+        this.id = id;
     }
 }

@@ -74,6 +74,11 @@ public class EventServiceImplementation implements EventService {
 
     @Override
     public List<String> getEventImages(EventId eventId) {
+        // Return empty list if eventId is null (event not persisted yet)
+        if (eventId == null) {
+            return new ArrayList<>();
+        }
+
         File uploadsDir = new File("uploads/events/" + eventId.value());
 
         if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
@@ -96,11 +101,6 @@ public class EventServiceImplementation implements EventService {
         return Arrays.stream(files)
                 .map(file -> "/events/" + eventId.value() + "/" + file.getName())
                 .collect(Collectors.toList());
-    }
-
-    @Override
-    public EventCategory[] getEventCategories() {
-        return EventCategory.values();
     }
 
 }

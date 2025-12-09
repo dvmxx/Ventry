@@ -13,6 +13,8 @@ import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPAParticipantRepository;
 import com.ventry.Ventry.infrastructure.mapper.BookingEntityMapper;
 import com.ventry.Ventry.infrastructure.mapper.ParticipantEntityMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -23,6 +25,8 @@ import java.util.stream.Collectors;
 
 @Repository
 public class BookingRepositoryImplementation implements BookingRepository {
+
+    private static final Logger logger = LoggerFactory.getLogger(BookingRepositoryImplementation.class);
 
     @Autowired
     JPABookingRepository jpaBookingRepository;
@@ -41,17 +45,42 @@ public class BookingRepositoryImplementation implements BookingRepository {
 
     @Override
     public Booking saveBooking(Booking booking) {
+        logger.info("saveBooking called - incoming customerId: {}",
+                booking.getCustomerId() != null ? booking.getCustomerId().value() : "NULL");
 
         // Map booking
         BookingEntity bookingEntity = bookingEntityMapper.toEntity(booking);
+        logger.info("After toEntity - entity customerId field: {}", bookingEntity.getCustomerId());
 
         // Fetch and set customer entity reference
         CustomerEntity customerEntity = jpaCustomerRepository.findById(booking.getCustomerId().value())
                 .orElseThrow(() -> new RuntimeException("Customer not found with id: " + booking.getCustomerId().value()));
         bookingEntity.setCustomer(customerEntity);
+        logger.info("Set customer entity with ID: {}", customerEntity.getId());
 
-        // Save booking entity and return domain mapped booking
-        return bookingEntityMapper.toDomain(jpaBookingRepository.save(bookingEntity));
+        // Set participant IDs
+        List<Long> participantIds = booking.getParticipants().stream()
+                .map(id -> id.value())
+                .collect(Collectors.toList());
+        bookingEntity.setParticipantIds(participantIds);
+
+        // Save booking entity
+        BookingEntity savedEntity = jpaBookingRepository.save(bookingEntity);
+        logger.info("After save - savedEntity customerId field: {}", savedEntity.getCustomerId());
+
+        jpaBookingRepository.flush();
+        logger.info("After flush - savedEntity customerId field: {}", savedEntity.getCustomerId());
+
+        // Reload from database to get the customerId field populated
+        BookingEntity reloadedEntity = jpaBookingRepository.findById(savedEntity.getId())
+                .orElseThrow(() -> new RuntimeException("Failed to reload saved booking"));
+        logger.info("After reload - reloadedEntity customerId field: {}", reloadedEntity.getCustomerId());
+
+        Booking result = bookingEntityMapper.toDomain(reloadedEntity);
+        logger.info("After toDomain - result customerId: {}",
+                result.getCustomerId() != null ? result.getCustomerId().value() : "NULL");
+
+        return result;
     }
 
     @Override
@@ -83,34 +112,64 @@ public class BookingRepositoryImplementation implements BookingRepository {
 
     @Override
     public List<Participant> findParticipantByBookingId(com.ventry.Ventry.domain.booking.BookingId bookingId) {
-        List<ParticipantEntity> entityList = jpaParticipantRepository.findParticipantByBookingId(bookingId.value());
-
-        return participantEntityMapper.toDomainList(entityList);
+        return jpaBookingRepository.findById(bookingId.value())
+                .map(bookingEntity -> {
+                    List<ParticipantEntity> entityList = jpaParticipantRepository.findAllById(bookingEntity.getParticipantIds());
+                    return participantEntityMapper.toDomainList(entityList);
+                })
+                .orElse(List.of());
     }
     @Override
     public List<Booking> findCheckedInBookingByEventId(EventId eventId) {
-        List<BookingEntity> entityList = jpaBookingRepository.findCheckedInBookingByEventId(eventId.value());
-
-        return bookingEntityMapper.toDomainList(entityList);
+        List<BookingEntity> entityList = jpaBookingRepository.findBookingByEventId(eventId.value());
+        List<Booking> bookingList = bookingEntityMapper.toDomainList(entityList);
+        return bookingList.stream()
+                .filter(booking -> {
+                    List<Participant> participants = findParticipantByBookingId(booking.getId());
+                    if (participants.isEmpty()) {
+                        return false;
+                    }
+                    return participants.stream().allMatch(p -> p.getCheckedInAt() != null);
+                })
+                .collect(Collectors.toList());
     }
 
     @Override
     public List<Booking> findNotCheckedInBookingByEventId(EventId eventId) {
-        List<BookingEntity> entityList = jpaBookingRepository.findNotCheckedInBookingByEventId(eventId.value());
-
-        return  bookingEntityMapper.toDomainList(entityList);
+        List<BookingEntity> entityList = jpaBookingRepository.findBookingByEventId(eventId.value());
+        List<Booking> bookingList = bookingEntityMapper.toDomainList(entityList);
+        return bookingList.stream()
+                .filter(booking -> {
+                    List<Participant> participants = findParticipantByBookingId(booking.getId());
+                    if (participants.isEmpty()) {
+                        return true;
+                    }
+                    return participants.stream().anyMatch(p -> p.getCheckedInAt() == null);
+                })
+                .collect(Collectors.toList());
     }
 
     @Override
     public int countParticipantsByBookingId(BookingId bookingId) {
-
-        return jpaParticipantRepository.countParticipantsByBookingId(bookingId.value());
+        return jpaBookingRepository.findById(bookingId.value())
+                .map(bookingEntity -> bookingEntity.getParticipantIds().size())
+                .orElse(0);
     }
 
     @Override
     public int countPresentParticipantsByBookingId(BookingId bookingId) {
-
-        return jpaParticipantRepository.countPresentParticipantsByBookingId(bookingId.value());
+        return jpaBookingRepository.findById(bookingId.value())
+                .map(bookingEntity -> {
+                    int count = 0;
+                    for (Long participantId : bookingEntity.getParticipantIds()) {
+                        ParticipantEntity participant = jpaParticipantRepository.findById(participantId).orElse(null);
+                        if (participant != null && participant.getCheckedInAt() != null) {
+                            count++;
+                        }
+                    }
+                    return count;
+                })
+                .orElse(0);
     }
 
     @Override

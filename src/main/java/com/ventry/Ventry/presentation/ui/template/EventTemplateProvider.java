@@ -1,8 +1,9 @@
 package com.ventry.Ventry.presentation.ui.template;
 
 import com.ventry.Ventry.application.dto.event.CreateEventDTO;
+import com.ventry.Ventry.application.dto.event.EventCategoryDTO;
+import com.ventry.Ventry.application.service.EventCategoryService;
 import com.ventry.Ventry.application.service.EventService;
-import com.ventry.Ventry.domain.event.EventCategory;
 import com.ventry.Ventry.presentation.ui.form.EventForm;
 import com.ventry.Ventry.presentation.ui.mapper.EventFormMapper;
 import jakarta.validation.Valid;
@@ -16,19 +17,30 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Controller
 @RequestMapping("/events")
 public class EventTemplateProvider {
+
+    private static final Logger logger = LoggerFactory.getLogger(EventTemplateProvider.class);
 
     @Autowired
     EventService eventService;
 
     @Autowired
+    EventCategoryService eventCategoryService;
+
+    @Autowired
     EventFormMapper eventFormMapper;
 
     @ModelAttribute("eventCategories")
-    public EventCategory[] populateEventCategories() {
-        return eventService.getEventCategories();
+    public List<EventCategoryDTO> populateEventCategories() {
+        List<EventCategoryDTO> eventCategories = eventCategoryService.findAll();
+        logger.info("Event Categories: {}", eventCategories);
+        return eventCategories;
     }
 
     @GetMapping()
@@ -56,6 +68,6 @@ public class EventTemplateProvider {
     @GetMapping("/{eventId}")
     public String eventDetails(@PathVariable("eventId") Long eventId, Model model) {
         model.addAttribute("event", eventService.findEventById(eventId));
-        return "/event/event-detail-view";
+        return "event/event-detail-view";
     }
 }

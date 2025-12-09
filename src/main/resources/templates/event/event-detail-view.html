@@ -34,7 +34,7 @@
                         </svg>
                         <div class="px-3">
                             <div class="text-gray-500 text-sm">Category</div>
-                            <div class="font-semibold text-gray-800" th:text="${event.category}">Category</div>
+                            <div class="font-semibold text-gray-800" th:text="${event.categoryName}">Category</div>
                         </div>
                     </div>
 
@@ -98,10 +98,10 @@
                     <h2 class="text-2xl font-bold text-pink-600 mb-4">Requirements</h2>
                     <div class="text-gray-700"
                          th:text="${event.requirement}"
-                         th:unless="${event.requirement == '' || event.requirement == null}">Requirements text
+                         th:unless="${event.requirement == null or event.requirement == ''}">Requirements text
                     </div>
                     <div class="text-green-600 font-semibold"
-                         th:if="${event.requirement == '' || event.requirement == null}">No requirements
+                         th:if="${event.requirement == null or event.requirement == ''}">No requirements
                     </div>
                 </div>
 
@@ -110,10 +110,10 @@
                     <h2 class="text-2xl font-bold text-pink-600 mb-4">Needed Equipment</h2>
                     <div class="text-gray-700"
                          th:text="${event.equipment}"
-                         th:unless="${event.equipment == '' || event.equipment == null}">Equipment text
+                         th:unless="${event.equipment == null or event.equipment == ''}">Equipment text
                     </div>
                     <div class="text-green-600 font-semibold"
-                         th:if="${event.equipment == '' || event.equipment == null}">No equipment needed
+                         th:if="${event.equipment == null or event.equipment == ''}">No equipment needed
                     </div>
                 </div>
 
@@ -121,12 +121,13 @@
                 <div class="widget">
                     <h2 class="text-2xl font-bold text-pink-600 mb-4">Available Additional Packages</h2>
                     <div class="text-gray-700"
-                         th:text="${event.additionalPackage}"
-                         th:unless="${event.additionalPackage == '' || event.additionalPackage == null}">Additional
-                        packages text
+                         th:unless="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}">
+                        <div th:each="packageId : ${event.additionalPackageIds}" th:text="'Package ID: ' + ${packageId}">
+                            Additional package
+                        </div>
                     </div>
                     <div class="text-gray-600"
-                         th:if="${event.additionalPackage == '' || event.additionalPackage == null}">No additional
+                         th:if="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}">No additional
                         packages available
                     </div>
                 </div>

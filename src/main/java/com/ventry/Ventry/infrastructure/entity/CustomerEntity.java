@@ -1,9 +1,6 @@
 package com.ventry.Ventry.infrastructure.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,6 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "customer")
 @Entity
 public class CustomerEntity {
     @Id
@@ -28,7 +26,7 @@ public class CustomerEntity {
     private Long userId;
 
     public CustomerEntity(String firstName, String lastName, String email, String phone, String address,
-            String city, String state, String zip, String country, Long userId) {
+                          String city, String state, String zip, String country, Long userId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -42,7 +40,7 @@ public class CustomerEntity {
     }
 
     public CustomerEntity(String firstName, String lastName, String email, String phone, String address,
-            String city, String state, String zip, String country) {
+                          String city, String state, String zip, String country) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

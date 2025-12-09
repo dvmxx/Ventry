@@ -28,8 +28,6 @@ public class BookingTest {
                 customerId,
                 LocalDateTime.of(2025, 12, 1, 14, 0),
                 "Mastercard",
-                4,
-                3,
                 new BigDecimal("400.00"),
                 new BigDecimal("75.00")
         );
@@ -44,10 +42,21 @@ public class BookingTest {
         assertEquals(new EventId(5L), booking.getEventId());
         assertEquals(customerId, booking.getCustomerId());
         assertEquals("Mastercard", booking.getPaymentMethod());
-        assertEquals(4, booking.getNumberOfParticipants());
-        assertEquals(3, booking.getNumberOfPackages());
         assertEquals(new BigDecimal("400.00"), booking.getParticipantsPrice());
         assertEquals(new BigDecimal("75.00"), booking.getPackagesPrice());
+    }
+
+    @Test
+    void addParticipant_Success() {
+        //Given in @BeforeEach
+        ParticipantId participantId = new ParticipantId(1L);
+
+        //When
+        booking.addParticipant(participantId);
+
+        //Then
+        assertEquals(1, booking.getNumberOfParticipants());
+        assertTrue(booking.getParticipants().contains(participantId));
     }
 
     @Test
@@ -129,28 +138,6 @@ public class BookingTest {
 
         //Then
         assertEquals("American Express", booking.getPaymentMethod());
-    }
-
-    @Test
-    void setNumberOfParticipants_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setNumberOfParticipants(3);
-
-        //Then
-        assertEquals(3, booking.getNumberOfParticipants());
-    }
-
-    @Test
-    void setNumberOfPackages_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setNumberOfPackages(5);
-
-        //Then
-        assertEquals(5, booking.getNumberOfPackages());
     }
 
     @Test

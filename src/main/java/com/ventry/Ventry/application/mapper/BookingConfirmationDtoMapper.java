@@ -4,14 +4,22 @@ import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
 import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO.EventSummaryDTO;
 import com.ventry.Ventry.application.dto.booking.CustomerDTO;
 import com.ventry.Ventry.domain.booking.Booking;
+import com.ventry.Ventry.domain.booking.Booking.BookingPriceDetails;
+import com.ventry.Ventry.domain.booking.Participant;
 import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.repository.ParticipantRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Component
 public class BookingConfirmationDtoMapper {
+
+    @Autowired
+    private ParticipantRepository participantRepository;
 
     public BookingConfirmationDTO toDto(Booking booking, Event event, Customer customer) {
         if (booking == null || event == null) {
@@ -21,7 +29,8 @@ public class BookingConfirmationDtoMapper {
         CustomerDTO customerDTO = toCustomerDto(customer);
         EventSummaryDTO eventSummaryDTO = toEventSummaryDto(event);
 
-        BigDecimal totalPrice = booking.getParticipantsPrice().add(booking.getPackagesPrice());
+        List<Participant> participants = participantRepository.findByBookingId(booking.getId());
+        BookingPriceDetails priceDetails = booking.calculatePrice(participants);
 
         return new BookingConfirmationDTO(
                 booking.getId() != null ? booking.getId().value() : null,
@@ -30,10 +39,9 @@ public class BookingConfirmationDtoMapper {
                 customerDTO,
                 booking.getPaymentMethod(),
                 booking.getNumberOfParticipants(),
-                booking.getNumberOfPackages(),
-                booking.getParticipantsPrice(),
-                booking.getPackagesPrice(),
-                totalPrice,
+                priceDetails.participantsPrice(),
+                priceDetails.packagesPrice(),
+                priceDetails.totalPrice(),
                 eventSummaryDTO
         );
     }
@@ -74,10 +82,10 @@ public class BookingConfirmationDtoMapper {
                 event.getStartTime(),
                 event.getEndTime(),
                 event.calculateEventDuration(),
-                event.getCategory(),
+                null, // category - TODO: fetch category name from categoryId
                 event.getRequirement(),
                 event.getEquipment(),
-                event.getAdditionalPackage()
+                null  // additionalPackage - TODO: fetch package names from additionalPackageIds
         );
     }
 
