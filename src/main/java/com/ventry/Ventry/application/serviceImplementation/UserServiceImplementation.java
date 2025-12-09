@@ -2,15 +2,14 @@ package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
+import com.ventry.Ventry.application.exception.UserNotFoundException;
 import com.ventry.Ventry.application.mapper.UserDtoMapper;
 import com.ventry.Ventry.application.service.UserService;
 import com.ventry.Ventry.security.user.JPAUserRepository;
 import com.ventry.Ventry.security.user.UserEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -33,14 +32,14 @@ public class UserServiceImplementation implements UserService {
     @Transactional(readOnly = true)
     @Override
     public UserDTO findUserById(Long id) {
-        UserEntity user = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        UserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
         return userDtoMapper.toDto(user);
     }
 
     @Transactional
     @Override
     public UserDTO updateUser(Long id, UpdateUserDTO dto) {
-        UserEntity user = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        UserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
 
         //Update user props
         user.setFirstName(dto.firstName());
@@ -56,7 +55,7 @@ public class UserServiceImplementation implements UserService {
     @Override
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+            throw new UserNotFoundException(id);
         }
         userRepository.deleteById(id);
     }

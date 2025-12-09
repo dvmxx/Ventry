@@ -3,6 +3,12 @@ package com.ventry.Ventry.application.serviceImplementation;
 import com.ventry.Ventry.application.dto.booking.*;
 import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
 import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
+import com.ventry.Ventry.application.exception.BookingNotFoundException;
+import com.ventry.Ventry.application.exception.CustomerNotFoundException;
+import com.ventry.Ventry.application.exception.EventCapacityExceededException;
+import com.ventry.Ventry.application.exception.EventNotFoundException;
+import com.ventry.Ventry.application.exception.ParticipantNotFoundException;
+import com.ventry.Ventry.application.exception.PaymentFailedException;
 import com.ventry.Ventry.application.mapper.*;
 import com.ventry.Ventry.application.service.BookingService;
 import com.ventry.Ventry.application.service.PaymentService;
@@ -22,11 +28,9 @@ import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.ventry.Ventry.domain.payment.PaymentStatus;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -83,8 +87,8 @@ public class BookingServiceImplementation implements BookingService {
         logger.info("About to call eventRepository.findEventById...");
         Event event = eventRepository.findEventById(new EventId(dto.eventId()));
         logger.info("Event found: {}", event.getId());
-        if (event.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        if (event == null || event.getId() == null) {
+            throw new EventNotFoundException(dto.eventId());
         }
 
         //check cap
@@ -95,7 +99,7 @@ public class BookingServiceImplementation implements BookingService {
         int availableCapacity = eventRepository.getAvailableCapacityForEvent(new EventId(dto.eventId()));
         logger.info("Available capacity: {}", availableCapacity);
         if (availableCapacity - numberOfParticipants < 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough capacity for event: " + availableCapacity);
+            throw new EventCapacityExceededException(dto.eventId());
         }
         logger.info("Capacity check passed");
 
@@ -165,8 +169,7 @@ public class BookingServiceImplementation implements BookingService {
 
         // check payment status
         if (paymentResponse.status() != PaymentStatus.COMPLETED) {
-            throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED,
-                    paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
+            throw new PaymentFailedException(paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
         }
 
         // Save participants and add them to the booking
@@ -192,18 +195,18 @@ public class BookingServiceImplementation implements BookingService {
     @Override
     public BookingConfirmationDTO getBookingConfirmation(Long bookingId) {
         Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
-        if (booking.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+        if (booking == null || booking.getId() == null) {
+            throw new BookingNotFoundException(bookingId);
         }
 
         Event event = eventRepository.findEventById(booking.getEventId());
-        if (event.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        if (event == null || event.getId() == null) {
+            throw new EventNotFoundException(booking.getEventId().value());
         }
 
         Customer customer = customerRepository.findCustomerById(booking.getCustomerId());
         if (customer.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found");
+            throw new CustomerNotFoundException(booking.getCustomerId().value());
         }
 
         return bookingConfirmationDtoMapper.toDto(booking, event, customer);
@@ -213,8 +216,8 @@ public class BookingServiceImplementation implements BookingService {
     @Override
     public BookingDTO findBookingById(Long bookingId) {
         Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
-        if (booking.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+        if (booking == null || booking.getId() == null) {
+            throw new BookingNotFoundException(bookingId);
         }
         return bookingDtoMapper.toDto(booking);
     }
@@ -271,14 +274,14 @@ public class BookingServiceImplementation implements BookingService {
     @Override
     public void checkInParticipant(Long bookingId, Long participantId) {
         Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
-        if (booking.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+        if (booking == null || booking.getId() == null) {
+            throw new BookingNotFoundException(bookingId);
         }
 
         Participant participant =
                 participantRepository.findById(new ParticipantId(participantId));
-        if (participant.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Participant not found");
+        if (participant == null || participant.getId() == null) {
+            throw new ParticipantNotFoundException(participantId);
         }
 
         booking.checkInParticipant(participant);
@@ -289,14 +292,14 @@ public class BookingServiceImplementation implements BookingService {
     @Override
     public void checkOutParticipant(Long bookingId, Long participantId) {
         Booking booking = bookingRepository.findBookingById(new BookingId(bookingId));
-        if (booking.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found");
+        if (booking == null || booking.getId() == null) {
+            throw new BookingNotFoundException(bookingId);
         }
 
         Participant participant =
                 participantRepository.findById(new ParticipantId(participantId));
-        if (participant.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Participant not found");
+        if (participant == null || participant.getId() == null) {
+            throw new ParticipantNotFoundException(participantId);
         }
 
         booking.checkOutParticipant(participant);
