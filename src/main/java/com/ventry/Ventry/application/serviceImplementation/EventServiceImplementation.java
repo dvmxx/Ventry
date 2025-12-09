@@ -8,11 +8,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
+import com.ventry.Ventry.application.exception.EventNotFoundException;
+import com.ventry.Ventry.application.exception.InvalidDateRangeException;
 import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
 import com.ventry.Ventry.application.mapper.EventDtoMapper;
@@ -34,6 +33,9 @@ public class EventServiceImplementation implements EventService {
     @Transactional
     @Override
     public EventDTO createEvent(CreateEventDTO dto) {
+        if (dto.endDate() != null && dto.startDate() != null && dto.endDate().isBefore(dto.startDate())) {
+            throw new InvalidDateRangeException("End date must be on or after start date");
+        }
         // DTO to Domain
         Event event = eventDtoMapper.toDomain(dto);
 
@@ -49,8 +51,8 @@ public class EventServiceImplementation implements EventService {
     @Override
     public EventDTO findEventById(Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));
-        if (event.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        if (event == null || event.getId() == null) {
+            throw new EventNotFoundException(eventId);
         }
 
         return eventDtoMapper.toDto(event);

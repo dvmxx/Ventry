@@ -1,6 +1,5 @@
 package com.ventry.Ventry.presentation.ui.form;
 
-import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +15,6 @@ import java.time.LocalTime;
 @Setter
 @ToString
 @NoArgsConstructor
-@ValidDateRange
 public class EventForm {
 
     @NotBlank(message = "Name is required")

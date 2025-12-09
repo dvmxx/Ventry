@@ -1,6 +1,5 @@
 package com.ventry.Ventry.application.dto.event;
 
-import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -8,7 +7,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-@ValidDateRange
 public record CreateEventDTO(
         @NotBlank(message = "Name is required")
         @Size(max = 100, message = "Name must be less than 100 characters")

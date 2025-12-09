@@ -14,6 +14,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import com.ventry.Ventry.application.exception.InvalidDateRangeException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -61,7 +62,13 @@ public class EventTemplateProvider {
         }
 
         CreateEventDTO dto = eventFormMapper.toDto(eventForm);
-        eventService.createEvent(dto);
+        try {
+            eventService.createEvent(dto);
+        } catch (InvalidDateRangeException e) {
+            bindingResult.rejectValue("startDate", "date.range", e.getMessage());
+            bindingResult.rejectValue("endDate", "date.range", e.getMessage());
+            return "event/event-form";
+        }
         return "redirect:/events";
     }
 
