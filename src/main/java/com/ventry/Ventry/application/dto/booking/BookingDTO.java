@@ -8,7 +8,6 @@ public record BookingDTO(
         Long eventId,
         CustomerDTO customer,
         LocalDateTime bookingDate,
-        String paymentMethod,
         int numberOfParticipants,
         BigDecimal bookingPrice,
         BigDecimal participantsPrice,

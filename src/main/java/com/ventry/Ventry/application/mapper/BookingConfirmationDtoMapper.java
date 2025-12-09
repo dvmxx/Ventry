@@ -37,7 +37,6 @@ public class BookingConfirmationDtoMapper {
                 generateBookingNumber(booking),
                 booking.getBookingDate(),
                 customerDTO,
-                booking.getPaymentMethod(),
                 booking.getNumberOfParticipants(),
                 priceDetails.participantsPrice(),
                 priceDetails.packagesPrice(),

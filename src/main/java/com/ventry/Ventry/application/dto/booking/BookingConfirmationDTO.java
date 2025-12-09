@@ -10,7 +10,6 @@ public record BookingConfirmationDTO(
         String bookingNumber,
         LocalDateTime bookingDate,
         CustomerDTO customer,
-        String paymentMethod,
         int numberOfParticipants,
         BigDecimal participantsPrice,
         BigDecimal packagesPrice,

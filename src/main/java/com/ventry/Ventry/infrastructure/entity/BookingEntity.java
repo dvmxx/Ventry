@@ -30,7 +30,6 @@ public class BookingEntity {
     private Long customerId;
 
     private LocalDateTime bookingDate;
-    private String paymentMethod;
     private BigDecimal bookingPrice;
 
     @ElementCollection
@@ -39,9 +38,8 @@ public class BookingEntity {
     private List<Long> participantIds = new ArrayList<>();
 
 
-    public BookingEntity(String paymentMethod, LocalDateTime bookingDate, CustomerEntity customer,
+    public BookingEntity(LocalDateTime bookingDate, CustomerEntity customer,
                          Long eventId, BigDecimal bookingPrice) {
-        this.paymentMethod = paymentMethod;
         this.bookingDate = bookingDate;
         this.customer = customer;
         this.eventId = eventId;

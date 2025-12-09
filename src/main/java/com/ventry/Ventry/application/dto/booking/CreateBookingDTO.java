@@ -13,10 +13,6 @@ public record CreateBookingDTO(
         @Valid
         CreateCustomerDTO customer,
 
-        @NotBlank(message = "Payment method is required")
-        @Size(max = 50, message = "Payment method must be less than 50 characters")
-        String paymentMethod,
-
         @NotNull(message = "Participants are required")
         @Size(min = 1, message = "At least one participant is required")
         @Valid
