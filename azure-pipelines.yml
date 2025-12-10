@@ -40,4 +40,10 @@ stages:
             tags: |
               $(Build.BuildId)
               latest
-      
+        - task: DockerCompose@1
+          inputs:
+            containerregistrytype: 'Container Registry'
+            dockerRegistryEndpoint: 'DockerRegistryServer'
+            dockerComposeFile: '**/docker-compose.yml'
+            action: 'Run a Docker Compose command'
+            dockerComposeCommand: 'up -d --no-recreate'
