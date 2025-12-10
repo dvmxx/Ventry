@@ -14,12 +14,12 @@ services:
     volumes:
       - ./data:/var/lib/postgresql/data
 
-  adventurepay:
-    image: adventurepay:0.0.1-SNAPSHOT
-    container_name: adventurepay_prod
-    restart: unless-stopped
-    ports:
-      - '8081:8081'
+  # adventurepay:
+  #   image: adventurepay:0.0.1-SNAPSHOT
+  #   container_name: adventurepay_prod
+  #   restart: unless-stopped
+  #   ports:
+  #     - '8081:8081'
 
   ventry:
     image: 10.0.40.203:5000/ventry-repository:latest
