@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: postgres_dev
+    container_name: postgres_prod
     restart: unless-stopped
     environment:
       POSTGRES_USER: admin
@@ -16,14 +16,14 @@ services:
 
   adventurepay:
     image: adventurepay:0.0.1-SNAPSHOT
-    container_name: adventurepay_dev
+    container_name: adventurepay_prod
     restart: unless-stopped
     ports:
       - '8081:8081'
 
   ventry:
     image: 10.0.40.203:5000/ventry-repository:latest
-    container_name:
+    container_name: ventry_prod
     restart: unless-stopped
     depends_on:
       - postgres
