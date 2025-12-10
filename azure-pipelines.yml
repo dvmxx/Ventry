@@ -47,3 +47,4 @@ stages:
             dockerComposeFile: '**/docker-compose.yml'
             action: 'Run a Docker Compose command'
             dockerComposeCommand: 'up -d --no-recreate'
+            projectName: 'ventry' # Explicit telling azure the project name because it dislikes capital letters
