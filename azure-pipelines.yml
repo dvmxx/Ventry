@@ -33,7 +33,7 @@ stages:
         steps:
         - task: Docker@2
           inputs:
-            containerRegistry: '10.0.40.203:5000'
+            containerRegistry: 'DockerRegistryServer'
             repository: 'ventry-repository'
             command: 'buildAndPush'
             Dockerfile: '**/Dockerfile'
