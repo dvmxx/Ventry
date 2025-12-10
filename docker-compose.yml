@@ -20,11 +20,12 @@ services:
     restart: unless-stopped
     ports:
       - '8081:8081'
-  
+
   ventry:
     image: 10.0.40.203:5000/ventry-repository:latest
-        container_name: adventurepay_dev
-        restart: unless-stopped
-        depends_on:
-          - postgres
-
+    container_name:
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - '80:8080'
