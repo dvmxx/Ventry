@@ -15,7 +15,6 @@ COPY package*.json .
 
 # Run npm install
 RUN npm install
-RUN npm run build
 
 # Copy the source code of our application
 COPY src ./src
@@ -24,6 +23,7 @@ COPY src ./src
 RUN chmod +x gradlew
 
 # Build the application
+RUN npm run build
 RUN ./gradlew clean bootJar -x test
 
 # Stage 2 Runtime
