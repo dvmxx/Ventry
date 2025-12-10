@@ -25,3 +25,19 @@ stages:
             javaHomeOption: 'JDKVersion'
             jdkVersionOption: '1.21' # Replace with youQr JDK version
             jdkArchitectureOption: 'x64'
+  - stage: Deployment
+    displayName: 'Docker Build and Deploy'
+    jobs:
+      - job: Docker
+        displayName: 'Build image, push image, run container'
+        steps:
+        - task: Docker@2
+          inputs:
+            containerRegistry: 'DockerRegistryServer'
+            repository: 'ventry-repository'
+            command: 'buildAndPush'
+            Dockerfile: '**/Dockerfile'
+            tags: |
+              $(Build.BuildId)
+              latest
+      
