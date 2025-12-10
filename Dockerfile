@@ -23,6 +23,7 @@ COPY src ./src
 RUN chmod +x gradlew
 
 # Build the application
+RUN npm run build
 RUN ./gradlew clean bootJar -x test
 
 # Stage 2 Runtime

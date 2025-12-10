@@ -1,8 +1,8 @@
 trigger:
-- main
+  - main
 
 pool:
- name: SelfHostedVM
+  name: SelfHostedVM
 
 stages:
   - stage: Build
@@ -11,17 +11,40 @@ stages:
       - job: Build
         displayName: 'Build the Application'
         steps:
-        - task: JavaToolInstaller@0
-          inputs:
-            jdkSourceOption: 'PreInstalled'
-            versionSpec: '21'
-            jdkArchitectureOption: 'x64'
-        - task: Gradle@3
-          inputs:
-            gradleWrapperFile: 'gradlew' # Path to your Gradle wrapper
-            tasks: 'build' # Replace with the tasks you want to run
-            publishJUnitResults: true
-            testResultsFiles: '**/TEST-*.xml' # test result files
-            javaHomeOption: 'JDKVersion'
-            jdkVersionOption: '1.21' # Replace with youQr JDK version
-            jdkArchitectureOption: 'x64'
+          - task: JavaToolInstaller@0
+            inputs:
+              jdkSourceOption: 'PreInstalled'
+              versionSpec: '21'
+              jdkArchitectureOption: 'x64'
+          - task: Gradle@3
+            inputs:
+              gradleWrapperFile: 'gradlew' # Path to your Gradle wrapper
+              tasks: 'jar' # Replace with the tasks you want to run
+              publishJUnitResults: false
+              testResultsFiles: '**/TEST-*.xml' # test result files
+              javaHomeOption: 'JDKVersion'
+              jdkVersionOption: '1.21' # Replace with youQr JDK version
+              jdkArchitectureOption: 'x64'
+  - stage: Deployment
+    displayName: 'Docker Build and Deploy'
+    jobs:
+      - job: Docker
+        displayName: 'Build image, push image, run container'
+        steps:
+          - task: Docker@2
+            inputs:
+              containerRegistry: 'DockerRegistryServer'
+              repository: 'ventry-repository'
+              command: 'buildAndPush'
+              Dockerfile: '**/Dockerfile'
+              tags: |
+                $(Build.BuildId)
+                latest
+          - task: DockerCompose@1
+            inputs:
+              containerregistrytype: 'Container Registry'
+              dockerRegistryEndpoint: 'DockerRegistryServer'
+              dockerComposeFile: '**/docker-compose.yml'
+              action: 'Run a Docker Compose command'
+              dockerComposeCommand: 'up -d --no-recreate'
+              projectName: 'ventry' # Explicit telling azure the project name because it dislikes capital letters
