@@ -13,11 +13,3 @@ services:
     # Volume mapping for the database
     volumes:
       - ./data:/var/lib/postgresql/data
-
-#  Spring Boot applications are run from IntelliJ in Development
-#  adventurepay:
-#    image: adventurepay:0.0.1-SNAPSHOT
-#    container_name: adventurepay_dev
-#    restart: unless-stopped
-#    ports:
-#      - '9081:8081'
