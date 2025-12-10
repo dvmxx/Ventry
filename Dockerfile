@@ -15,6 +15,7 @@ COPY package*.json .
 
 # Run npm install
 RUN npm install
+RUN npm run build
 
 # Copy the source code of our application
 COPY src ./src
