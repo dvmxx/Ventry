@@ -1,106 +1,50 @@
-# This pipeline performs a full CI/CD workflow adapted for a local registry setup:
-# 1. Build the Spring application artifact (JAR) and run tests on a Hosted Agent.
-# 2. Deploy: Download the artifact, build the Docker image locally on the VM, and run the container.
-
 trigger:
-  - main # Triggers the pipeline on commits to the main branch
+  - main
 
-variables:
-  # Configuration for the Spring Boot application
-  GRADLE_WRAPPER_LOCATION: 'gradlew'
-  GRADLE_TASKS: 'bootJar'
-  JAVA_VERSION: '21'
-
-  # Configuration for Deployment
-  IMAGE_REPOSITORY: 'spring-boot-app-local' # Local image name
-  TAG: 'latest' # Using a constant tag for local deployment simplicity
-  # CRITICAL: Replace 'your-environment-name' with the name you set up in Azure DevOps
-  DEPLOY_ENVIRONMENT_NAME: 'your-environment-name'
+pool:
+  name: SelfHostedVM
 
 stages:
   - stage: Build
-    displayName: '1. Build Application Artifact'
+    displayName: 'Build the Application'
     jobs:
-      - job: BuildApp
-        displayName: 'Gradle Build & Unit Tests'
-        pool:
-          vmImage: 'ubuntu-latest' # Use a fast hosted agent for the build
-
+      - job: Build
+        displayName: 'Build the Application'
         steps:
-          - task: Gradle@2
-            displayName: 'Build and Run Tests'
+          - task: JavaToolInstaller@0
             inputs:
-              workingDirectory: '' # Root of the repository
-              gradleWrapperFile: '$(GRADLE_WRAPPER_LOCATION)'
-              tasks: '$(GRADLE_TASKS) test' # Builds the JAR and runs unit tests
-              publishJUnitResults: true
-              testResultsFiles: '**/TEST-*.xml'
-              jdkVersion: $(JAVA_VERSION)
-
-          - task: CopyFiles@2
-            displayName: 'Copy Dockerfile and JAR'
+              jdkSourceOption: 'PreInstalled'
+              versionSpec: '21'
+              jdkArchitectureOption: 'x64'
+          - task: Gradle@3
             inputs:
-              Contents: |
-                Dockerfile
-                build/libs/*.jar
-              # The Dockerfile is needed for the local build step on the VM
-              TargetFolder: '$(Build.ArtifactStagingDirectory)'
-
-          # Publish the JAR and Dockerfile as an artifact for the next stage
-          - publish: '$(Build.ArtifactStagingDirectory)'
-            artifact: drop
-            displayName: 'Publish Build Artifacts'
-
+              gradleWrapperFile: 'gradlew' # Path to your Gradle wrapper
+              tasks: 'jar' # Replace with the tasks you want to run
+              publishJUnitResults: false
+              testResultsFiles: '**/TEST-*.xml' # test result files
+              javaHomeOption: 'JDKVersion'
+              jdkVersionOption: '1.21' # Replace with youQr JDK version
+              jdkArchitectureOption: 'x64'
   - stage: Deployment
-    displayName: '2. Deploy to Linux VM (Local Docker)'
-    dependsOn: Build
-
-    # Target the Environment you set up with your Linux VM agent
-    environment: $(DEPLOY_ENVIRONMENT_NAME)
-
+    displayName: 'Docker Build and Deploy'
     jobs:
-      - deployment: DeployContainer
-        displayName: 'Build and Run Container on VM'
-
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - download: current
-                  artifact: drop
-                  displayName: 'Download Build Artifacts'
-
-                # The following Docker tasks run directly on your Linux VM via the Azure Agent.
-
-                # Build the image using the downloaded JAR and Dockerfile locally on the VM
-                - task: Docker@2
-                  displayName: 'Build Image Locally on VM'
-                  inputs:
-                    command: 'build'
-                    # Note: Dockerfile is copied to the drop directory during download
-                    Dockerfile: '$(Pipeline.Workspace)/drop/Dockerfile'
-                    tags: |
-                      $(TAG)
-                    repository: $(IMAGE_REPOSITORY)
-                    # The 'drop' folder contains the JAR and Dockerfile
-                    buildContext: '$(Pipeline.Workspace)/drop'
-
-                - script: |
-                    FULL_IMAGE_NAME=$(IMAGE_REPOSITORY):$(TAG)
-                    CONTAINER_NAME=$(IMAGE_REPOSITORY)
-
-                    echo "Stopping and removing old container (if exists)..."
-                    docker stop ${CONTAINER_NAME} || true
-                    docker rm ${CONTAINER_NAME} || true
-
-                    echo "Running new container: ${FULL_IMAGE_NAME} on port 8080"
-                    # Run the new image, mapping port 8080 (inside container) to 8080 (on VM)
-                    docker run -d \
-                      --name ${CONTAINER_NAME} \
-                      -p 8080:8080 \
-                      ${FULL_IMAGE_NAME}
-                      
-                    echo "Waiting for app to start and verifying health..."
-                    sleep 10
-                    curl http://localhost:8080/actuator/health || echo "Health check failed, but deployment script continued."
-                  displayName: 'Execute Docker Run Commands'
+      - job: Docker
+        displayName: 'Build image, push image, run container'
+        steps:
+          - task: Docker@2
+            inputs:
+              containerRegistry: 'DockerRegistryServer'
+              repository: 'ventry-repository'
+              command: 'buildAndPush'
+              Dockerfile: '**/Dockerfile'
+              tags: |
+                $(Build.BuildId)
+                latest
+          - task: DockerCompose@1
+            inputs:
+              containerregistrytype: 'Container Registry'
+              dockerRegistryEndpoint: 'DockerRegistryServer'
+              dockerComposeFile: '**/docker-compose.yml'
+              action: 'Run a Docker Compose command'
+              dockerComposeCommand: 'up -d --no-recreate'
+              projectName: 'ventry' # Explicit telling azure the project name because it dislikes capital letters
