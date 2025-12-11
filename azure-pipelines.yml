@@ -46,5 +46,5 @@ stages:
               dockerRegistryEndpoint: 'DockerRegistryServer'
               dockerComposeFile: '**/docker-compose.yml'
               action: 'Run a Docker Compose command'
-              dockerComposeCommand: 'up -d --no-recreate'
+              dockerComposeCommand: 'up -d --no-recreate ventry'
               projectName: 'ventry' # Explicit telling azure the project name because it dislikes capital letters
