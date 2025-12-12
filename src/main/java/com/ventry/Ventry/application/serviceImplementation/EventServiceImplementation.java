@@ -1,6 +1,7 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -8,6 +9,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,10 +29,18 @@ import com.ventry.Ventry.domain.repository.EventRepository;
 public class EventServiceImplementation implements EventService {
 
     @Autowired
+    private final ResourcePatternResolver resourceResolver;
+
+    @Autowired
     private EventRepository eventRepository;
 
     @Autowired
     private EventDtoMapper eventDtoMapper;
+
+    @Autowired
+    public EventServiceImplementation(ResourcePatternResolver resourceResolver) {
+        this.resourceResolver = resourceResolver;
+    }
 
     @Transactional
     @Override
@@ -74,28 +85,48 @@ public class EventServiceImplementation implements EventService {
 
     @Override
     public List<String> getEventImages(EventId eventId) {
-        File uploadsDir = new File("uploads/events/" + eventId.value());
+        String pattern = "classpath:static/uploads/events/" + eventId.value() + "/*.{jpg,jpeg,png,gif,webp}";
 
-        if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
+        try {
+            Resource[] resources = resourceResolver.getResources(pattern);
+
+            if (resources.length == 0) {
+                return new ArrayList<>();
+            }
+            return Arrays.stream(resources)
+                    .map(resource -> {
+                        String fileName = resource.getFilename();
+                        return "/uploads/events/" + eventId.value() + "/" + fileName;
+                    })
+                    .collect(Collectors.toList());
+
+        } catch (IOException e) {
+            System.err.println("Error reading static resources from classpath: " + e.getMessage());
             return new ArrayList<>();
         }
+        // File uploadsDir = new File("src/main/resources/static/uploads/events/" +
+        // eventId.value());
 
-        File[] files = uploadsDir.listFiles((dir, name) -> {
-            String lowerName = name.toLowerCase();
-            return lowerName.endsWith(".jpg") ||
-                    lowerName.endsWith(".jpeg") ||
-                    lowerName.endsWith(".png") ||
-                    lowerName.endsWith(".gif") ||
-                    lowerName.endsWith(".webp");
-        });
+        // if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
+        // return new ArrayList<>();
+        // }
 
-        if (files == null || files.length == 0) {
-            return new ArrayList<>();
-        }
+        // File[] files = uploadsDir.listFiles((dir, name) -> {
+        // String lowerName = name.toLowerCase();
+        // return lowerName.endsWith(".jpg") ||
+        // lowerName.endsWith(".jpeg") ||
+        // lowerName.endsWith(".png") ||
+        // lowerName.endsWith(".gif") ||
+        // lowerName.endsWith(".webp");
+        // });
 
-        return Arrays.stream(files)
-                .map(file -> "/events/" + eventId.value() + "/" + file.getName())
-                .collect(Collectors.toList());
+        // if (files == null || files.length == 0) {
+        // return new ArrayList<>();
+        // }
+
+        // return Arrays.stream(files)
+        // .map(file -> "/uploads/events/" + eventId.value() + "/" + file.getName())
+        // .collect(Collectors.toList());
     }
 
     @Override
