@@ -10,7 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "users") // singular "user" is a reserved keyword in postgres
 @Entity
-public class UserEntity {
+public class SecurityUserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,7 +26,7 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
-    public UserEntity(String username, String password, String lastName, String firstName, String email,
+    public SecurityUserEntity(String username, String password, String lastName, String firstName, String email,
                       UserRole role) {
         this.username = username;
         this.password = password;

@@ -15,11 +15,11 @@ import org.springframework.stereotype.Service;
 public class UserDetailsServiceImplementation implements UserDetailsService {
 
     @Autowired
-    private JPAUserRepository userRepository;
+    private JPASecurityUserRepository userRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserEntity user = userRepository.findByUsername(username);
+        SecurityUserEntity user = userRepository.findByUsername(username);
         if (user == null) {
             throw new UsernameNotFoundException("User not found with username: " + username);
         }

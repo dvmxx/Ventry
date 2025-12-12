@@ -5,8 +5,9 @@ import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.exception.UserNotFoundException;
 import com.ventry.Ventry.application.mapper.UserDtoMapper;
 import com.ventry.Ventry.application.service.UserService;
-import com.ventry.Ventry.security.user.JPAUserRepository;
-import com.ventry.Ventry.security.user.UserEntity;
+import com.ventry.Ventry.security.user.JPASecurityUserRepository;
+import com.ventry.Ventry.security.user.SecurityUserEntity;
+import com.ventry.Ventry.security.user.SecurityUserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,7 +18,7 @@ import java.util.List;
 public class UserServiceImplementation implements UserService {
 
     @Autowired
-    private JPAUserRepository userRepository;
+    private JPASecurityUserRepository userRepository;
 
     @Autowired
     private UserDtoMapper userDtoMapper;
@@ -25,21 +26,21 @@ public class UserServiceImplementation implements UserService {
     @Transactional(readOnly = true)
     @Override
     public List<UserDTO> findAllUsers() {
-        List<UserEntity> users = userRepository.findAll();
+        List<SecurityUserEntity> users = userRepository.findAll();
         return userDtoMapper.toDtoList(users);
     }
 
     @Transactional(readOnly = true)
     @Override
     public UserDTO findUserById(Long id) {
-        UserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        SecurityUserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
         return userDtoMapper.toDto(user);
     }
 
     @Transactional
     @Override
     public UserDTO updateUser(Long id, UpdateUserDTO dto) {
-        UserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        SecurityUserEntity user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
 
         //Update user props
         user.setFirstName(dto.firstName());
@@ -47,7 +48,7 @@ public class UserServiceImplementation implements UserService {
         user.setEmail(dto.email());
         user.setRole(dto.role());
 
-        UserEntity updatedUser = userRepository.save(user);
+        SecurityUserEntity updatedUser = userRepository.save(user);
         return userDtoMapper.toDto(updatedUser);
     }
 
