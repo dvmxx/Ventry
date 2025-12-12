@@ -33,4 +33,4 @@ services:
       SPRING_PROFILES_ACTIVE: prod
 
 volumes:
-  - postgres-data
+  postgres-data:
