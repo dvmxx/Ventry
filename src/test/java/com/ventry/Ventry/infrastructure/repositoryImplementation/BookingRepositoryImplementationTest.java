@@ -55,13 +55,9 @@ public class BookingRepositoryImplementationTest {
 
         testBooking = new Booking(
                 new EventId(1L), //assumption that event with ID 1 exists
-                testCustomerId,
+                new CustomerId(1L),
                 LocalDateTime.now(),
-                "PayPal",
-                2,
-                1,
-                new BigDecimal("150.00"),
-                new BigDecimal("30.00")
+                new BigDecimal("150.00")
         );
     }
 
@@ -76,7 +72,6 @@ public class BookingRepositoryImplementationTest {
         assertNotNull(savedBooking);
         assertNotNull(savedBooking.getId());
         assertEquals(new EventId(1L), savedBooking.getEventId());
-        assertEquals("PayPal", savedBooking.getPaymentMethod());
         assertEquals(2, savedBooking.getNumberOfParticipants());
 
         //CustomerId should be preserved

@@ -9,6 +9,7 @@ import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.EventCategoryId;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
@@ -26,7 +27,9 @@ import org.springframework.web.server.ResponseStatusException;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -75,10 +78,24 @@ public class BookingServiceImplementationTest {
     @BeforeEach
     void init() {
         // Given: Set up test data
-        testEvent = new Event();
+        testEvent = new Event(
+                "Test Organizer",
+                "Test Event",
+                "Description",
+                5,  // minParticipants
+                20,  // maxParticipants
+                "Test Location",
+                LocalDate.of(2025, 12, 1),
+                LocalDate.of(2025, 12, 2),
+                LocalTime.of(10, 0),
+                LocalTime.of(18, 0),
+                new BigDecimal("100.00"),
+                new EventCategoryId(1L),
+                "Requirements",
+                "Equipment"
+        );
         testEvent.setId(new EventId(1L));
         testEvent.setPrice(new BigDecimal("100.00"));
-        testEvent.setAdditionalPackagePrice(new BigDecimal("20.00"));
         testEvent.setMaxParticipants(50);
 
         CreateCustomerDTO customerDTO = new CreateCustomerDTO(
@@ -95,9 +112,8 @@ public class BookingServiceImplementationTest {
         createBookingDTO = new CreateBookingDTO(
                 1L,
                 customerDTO,
-                "Visa",
-                2,
-                1);
+                List.of(participant1DTO, participant2DTO)
+        );
 
         CustomerId customerId = new CustomerId(1L);
 
@@ -105,11 +121,8 @@ public class BookingServiceImplementationTest {
                 new EventId(1L),
                 customerId,
                 LocalDateTime.now(),
-                "Visa",
-                2,
-                1,
-                new BigDecimal("200.00"),
-                new BigDecimal("20.00"));
+                new BigDecimal("200.00")
+        );
 
         testBooking.setId(new BookingId(100L));
 

@@ -27,9 +27,7 @@ public class BookingTest {
                 new EventId(5L),
                 customerId,
                 LocalDateTime.of(2025, 12, 1, 14, 0),
-                "Mastercard",
-                new BigDecimal("400.00"),
-                new BigDecimal("75.00")
+                new BigDecimal("400.00")
         );
     }
 
@@ -41,9 +39,7 @@ public class BookingTest {
         assertNotNull(booking);
         assertEquals(new EventId(5L), booking.getEventId());
         assertEquals(customerId, booking.getCustomerId());
-        assertEquals("Mastercard", booking.getPaymentMethod());
         assertEquals(new BigDecimal("400.00"), booking.getParticipantsPrice());
-        assertEquals(new BigDecimal("75.00"), booking.getPackagesPrice());
     }
 
     @Test
@@ -129,29 +125,6 @@ public class BookingTest {
         assertEquals(newDate, booking.getBookingDate());
     }
 
-    @Test
-    void setPaymentMethod_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setPaymentMethod("American Express");
-
-        //Then
-        assertEquals("American Express", booking.getPaymentMethod());
-    }
-
-    @Test
-    void setPrices_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setParticipantsPrice(new BigDecimal("1000.00"));
-        booking.setPackagesPrice(new BigDecimal("200.00"));
-
-        //Then
-        assertEquals(new BigDecimal("1000.00"), booking.getParticipantsPrice());
-        assertEquals(new BigDecimal("200.00"), booking.getPackagesPrice());
-    }
 
     @Test
     void createBooking_WithDefaultConstructor() {
