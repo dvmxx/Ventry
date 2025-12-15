@@ -89,11 +89,6 @@ public class BookingDtoMapperTest {
         assertEquals(200L, result.id());
         assertEquals(10L, result.eventId());
         assertEquals(0, result.numberOfParticipants());
-        assertEquals(new BigDecimal("300.00"), result.participantsPrice());
-        assertEquals(new BigDecimal("50"), result.packagesPrice());
-
-        //Verify calc totalPrice
-        assertEquals(new BigDecimal("350.00"), result.totalPrice());
 
         //Customer mapping is ignored in mapper
         assertNull(result.customer());
@@ -131,7 +126,6 @@ public class BookingDtoMapperTest {
         assertNotNull(result);
         assertEquals(2, result.size());
         assertEquals(200L, result.get(0).id());
-        assertEquals(new BigDecimal("350.00"), result.get(0).totalPrice());
     }
 
     @Test

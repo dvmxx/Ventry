@@ -72,11 +72,11 @@ public class BookingRepositoryImplementationTest {
         assertNotNull(savedBooking);
         assertNotNull(savedBooking.getId());
         assertEquals(new EventId(1L), savedBooking.getEventId());
-        assertEquals(2, savedBooking.getNumberOfParticipants());
+        assertEquals(0, savedBooking.getNumberOfParticipants());
 
         //CustomerId should be preserved
         assertNotNull(savedBooking.getCustomerId());
-        assertEquals(testCustomerId, savedBooking.getCustomerId());
+        assertEquals(new CustomerId(1L), savedBooking.getCustomerId());
     }
 
     @Test
@@ -92,7 +92,7 @@ public class BookingRepositoryImplementationTest {
         assertNotNull(foundBooking);
         assertNotNull(foundBooking.getId());
         assertEquals(bookingId, foundBooking.getId());
-        assertEquals("PayPal", foundBooking.getPaymentMethod());
+        assertEquals(new BigDecimal("150.00"), foundBooking.getBookingPrice());
         assertFalse(foundBooking.isEmpty());
     }
 
@@ -133,11 +133,7 @@ public class BookingRepositoryImplementationTest {
                 new EventId(1L),
                 customerId2,
                 LocalDateTime.now(),
-                "Mastercard",
-                3,
-                0,
-                new BigDecimal("225.00"),
-                BigDecimal.ZERO
+                new BigDecimal("75.00")  // bookingPrice per participant
         );
         bookingRepository.saveBooking(booking2);
 

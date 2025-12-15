@@ -39,7 +39,7 @@ public class BookingTest {
         assertNotNull(booking);
         assertEquals(new EventId(5L), booking.getEventId());
         assertEquals(customerId, booking.getCustomerId());
-        assertEquals(new BigDecimal("400.00"), booking.getParticipantsPrice());
+        assertEquals(new BigDecimal("400.00"), booking.getBookingPrice());
     }
 
     @Test
