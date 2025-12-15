@@ -1,25 +1,32 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.*;
+import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
+import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
+import com.ventry.Ventry.application.exception.BookingNotFoundException;
+import com.ventry.Ventry.application.exception.EventCapacityExceededException;
+import com.ventry.Ventry.application.exception.EventNotFoundException;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
+import com.ventry.Ventry.application.service.PaymentService;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.booking.Participant;
+import com.ventry.Ventry.domain.booking.ParticipantId;
 import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import com.ventry.Ventry.domain.event.EventCategoryId;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.domain.repository.BookingRepository;
-import com.ventry.Ventry.domain.repository.CustomerRepository;
-import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.payment.PaymentStatus;
+import com.ventry.Ventry.domain.repository.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.web.server.ResponseStatusException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -55,6 +62,15 @@ public class BookingServiceImplementationTest {
 
     @Mock
     private CustomerDtoMapper customerDtoMapper;
+
+    @Mock
+    ParticipantRepository participantRepository;
+
+    @Mock
+    AdditionalPackageRepository additionalPackageRepository;
+
+    @Mock
+    PaymentService paymentService;
 
     private Event testEvent;
     private CreateBookingDTO createBookingDTO;
@@ -225,7 +241,25 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); // any kind of event
+        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking);
+        when(participantRepository.save(any(Participant.class))).thenAnswer(invocation -> {
+            Participant p = invocation.getArgument(0);
+            p.setId(new ParticipantId(1L));
+            return p;
+        });
+        when(additionalPackageRepository.findById(any(AdditionalPackageId.class))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(invocation.getArgument(0));
+            pkg.setPrice(new BigDecimal("10.00"));
+            return pkg;
+        });
+        PaymentResponseDTO successPayment = new PaymentResponseDTO(
+                "TXN-123",
+                PaymentStatus.COMPLETED,
+                "Payment successful",
+                new BigDecimal("220.00")
+        );
+        when(paymentService.processPayment(any(PaymentRequestDTO.class))).thenReturn(successPayment);
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
 
         // When
@@ -270,7 +304,7 @@ public class BookingServiceImplementationTest {
         );
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(EventNotFoundException.class, () -> {
             bookingService.createBooking(invalidDto);
         });
 
@@ -286,7 +320,7 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(1); // 1 spot left
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(BookingNotFoundException.class, () -> {
             bookingService.createBooking(createBookingDTO); // try to book 2
         });
 
@@ -320,7 +354,7 @@ public class BookingServiceImplementationTest {
         when(bookingRepository.findBookingById(new BookingId(999L))).thenReturn(emptyBooking);
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(EventCapacityExceededException.class, () -> {
             bookingService.findBookingById(999L);
         });
 
@@ -374,7 +408,25 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        // intercept save booking call then verify calculated prices
+        when(participantRepository.save(any(Participant.class))).thenAnswer(invocation -> {
+            Participant p = invocation.getArgument(0);
+            p.setId(new ParticipantId(1L));
+            return p;
+        });
+        when(additionalPackageRepository.findById(any(AdditionalPackageId.class))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(invocation.getArgument(0));
+            pkg.setPrice(new BigDecimal("10.00"));
+            return pkg;
+        });
+        PaymentResponseDTO successPayment = new PaymentResponseDTO(
+                "TXN-123",
+                PaymentStatus.COMPLETED,
+                "Payment successful",
+                new BigDecimal("220.00")
+        );
+        when(paymentService.processPayment(any(PaymentRequestDTO.class))).thenReturn(successPayment);
+
         when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> {
             Booking booking = invocation.getArgument(0);
             return booking;
@@ -387,7 +439,7 @@ public class BookingServiceImplementationTest {
 
         // Then
         assertNotNull(result);
-        verify(bookingRepository).saveBooking(any(Booking.class));
+        verify(bookingRepository, times(2)).saveBooking(any(Booking.class));
     }
 
     @Test

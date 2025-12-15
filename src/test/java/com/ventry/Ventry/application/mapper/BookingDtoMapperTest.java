@@ -90,8 +90,8 @@ public class BookingDtoMapperTest {
         assertEquals(10L, result.eventId());
         assertEquals(0, result.numberOfParticipants());
 
-        //Customer mapping is ignored in mapper
-        assertNull(result.customer());
+        //Customer mapping load from repo
+        assertNotNull(result.customer());
     }
 
     @Test
