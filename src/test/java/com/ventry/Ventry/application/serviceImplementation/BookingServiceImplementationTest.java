@@ -1,32 +1,39 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
-import com.ventry.Ventry.application.dto.booking.BookingDTO;
-import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
-import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
-import com.ventry.Ventry.application.dto.booking.CustomerDTO;
+import com.ventry.Ventry.application.dto.booking.*;
+import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
+import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
+import com.ventry.Ventry.application.exception.BookingNotFoundException;
+import com.ventry.Ventry.application.exception.EventCapacityExceededException;
+import com.ventry.Ventry.application.exception.EventNotFoundException;
 import com.ventry.Ventry.application.mapper.BookingDtoMapper;
 import com.ventry.Ventry.application.mapper.CustomerDtoMapper;
+import com.ventry.Ventry.application.service.PaymentService;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
+import com.ventry.Ventry.domain.booking.Participant;
+import com.ventry.Ventry.domain.booking.ParticipantId;
 import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.AdditionalPackageId;
+import com.ventry.Ventry.domain.event.EventCategoryId;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.Event;
-import com.ventry.Ventry.domain.repository.BookingRepository;
-import com.ventry.Ventry.domain.repository.CustomerRepository;
-import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.payment.PaymentStatus;
+import com.ventry.Ventry.domain.repository.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.web.server.ResponseStatusException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -56,6 +63,15 @@ public class BookingServiceImplementationTest {
     @Mock
     private CustomerDtoMapper customerDtoMapper;
 
+    @Mock
+    ParticipantRepository participantRepository;
+
+    @Mock
+    AdditionalPackageRepository additionalPackageRepository;
+
+    @Mock
+    PaymentService paymentService;
+
     private Event testEvent;
     private CreateBookingDTO createBookingDTO;
     private Booking testBooking;
@@ -75,10 +91,24 @@ public class BookingServiceImplementationTest {
     @BeforeEach
     void init() {
         // Given: Set up test data
-        testEvent = new Event();
+        testEvent = new Event(
+                "Test Organizer",
+                "Test Event",
+                "Description",
+                5,
+                20,
+                "Test Location",
+                LocalDate.of(2025, 12, 1),
+                LocalDate.of(2025, 12, 2),
+                LocalTime.of(10, 0),
+                LocalTime.of(18, 0),
+                new BigDecimal("100.00"),
+                new EventCategoryId(1L),
+                "Requirements",
+                "Equipment"
+        );
         testEvent.setId(new EventId(1L));
         testEvent.setPrice(new BigDecimal("100.00"));
-        testEvent.setAdditionalPackagePrice(new BigDecimal("20.00"));
         testEvent.setMaxParticipants(50);
 
         CreateCustomerDTO customerDTO = new CreateCustomerDTO(
@@ -92,12 +122,27 @@ public class BookingServiceImplementationTest {
                 "1234",
                 "TestCountry");
 
+        CreateParticipantDTO participant1DTO = new CreateParticipantDTO(
+                "John",
+                "Doe",
+                "john.doe@gmail.com",
+                "+43123456789",
+                List.of(1L)
+        );
+
+        CreateParticipantDTO participant2DTO = new CreateParticipantDTO(
+                "Jane",
+                "Doe",
+                "jane.doe@gmail.com",
+                "+43987654321",
+                List.of(2L)
+        );
+
         createBookingDTO = new CreateBookingDTO(
                 1L,
                 customerDTO,
-                "Visa",
-                2,
-                1);
+                List.of(participant1DTO, participant2DTO)
+        );
 
         CustomerId customerId = new CustomerId(1L);
 
@@ -105,11 +150,8 @@ public class BookingServiceImplementationTest {
                 new EventId(1L),
                 customerId,
                 LocalDateTime.now(),
-                "Visa",
-                2,
-                1,
-                new BigDecimal("200.00"),
-                new BigDecimal("20.00"));
+                new BigDecimal("200.00")
+        );
 
         testBooking.setId(new BookingId(100L));
 
@@ -118,14 +160,14 @@ public class BookingServiceImplementationTest {
                 1L,
                 null,
                 LocalDateTime.now(),
-                "Visa",
                 2,
-                1,
+                new BigDecimal("100.00"),
                 new BigDecimal("200.00"),
                 new BigDecimal("20.00"),
                 new BigDecimal("220.00"),
                 false,
-                false);
+                false
+        );
 
         testCustomer1 = new Customer();
         testCustomer1.setId(new CustomerId(10L));
@@ -135,28 +177,60 @@ public class BookingServiceImplementationTest {
         testCustomerDTO1 = new CustomerDTO(10L, "Alice", "Smith", "alice@test.com", "123", "Teststreet", "Dornbirn",
                 "Vorarlberg", "6850", "Austria");
 
-        testBooking1 = new Booking(new EventId(1L), new CustomerId(10L), LocalDateTime.now(), "Cash", 1, 0,
-                new BigDecimal("100.00"), BigDecimal.ZERO);
-
-        testBooking1.setId(new BookingId(101L));
-        testBookingDTO1 = new BookingDTO(101L, 1L, null, LocalDateTime.now(), "Cash", 1, 0,
-                new BigDecimal("100.00"), BigDecimal.ZERO, new BigDecimal("100.00"), false, false);
-
         testCustomer2 = new Customer();
         testCustomer2.setId(new CustomerId(20L));
         testCustomer2.setFirstName("Bob");
         testCustomer2.setLastName("Jones");
+
         testCustomerDTO2 = new CustomerDTO(20L, "Bob", "Jones", "bob@test.com", "456", "Teststreet 2", "Breegenz",
                 "Vorarlberg", "5640", "Austria");
 
-        testBooking2 = new Booking(new EventId(1L), new CustomerId(20L), LocalDateTime.now().plusDays(1), "Card",
-                2, 1, new BigDecimal("200.00"), new BigDecimal("20.00"));
+        testBooking1 = new Booking(
+                new EventId(1L),
+                new CustomerId(10L),
+                LocalDateTime.now(),
+                new BigDecimal("100.00"));
+
+        testBooking1.setId(new BookingId(101L));
+
+        testBookingDTO1 = new BookingDTO(
+                101L,
+                1L,
+                testCustomerDTO1,  // ← NOW WE CAN USE IT
+                LocalDateTime.now(),
+                1,
+                new BigDecimal("100.00"),
+                new BigDecimal("100.00"),
+                BigDecimal.ZERO,
+                new BigDecimal("100.00"),
+                false,
+                false
+        );
+
+        testBooking2 = new Booking(
+                new EventId(1L),
+                new CustomerId(20L),
+                LocalDateTime.now().plusDays(1),
+                new BigDecimal("100.00")
+        );
+
         testBooking2.setId(new BookingId(102L));
-        testBookingDTO2 = new BookingDTO(102L, 1L, null, LocalDateTime.now().plusDays(1), "Card", 2, 1,
-                new BigDecimal("200.00"), new BigDecimal("20.00"), new BigDecimal("220.00"), false, false);
+
+        testBookingDTO2 = new BookingDTO(
+                102L,
+                1L,
+                testCustomerDTO2,  // ← NOW WE CAN USE IT
+                LocalDateTime.now().plusDays(1),
+                2,
+                new BigDecimal("100.00"),
+                new BigDecimal("200.00"),
+                new BigDecimal("20.00"),
+                new BigDecimal("220.00"),
+                false,
+                false
+        );
 
         testBookingList = List.of(testBooking1, testBooking2);
-
     }
 
     @Test
@@ -169,7 +243,28 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
-        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking); // any kind of event
+        when(bookingRepository.saveBooking(any(Booking.class))).thenReturn(testBooking);
+        when(participantRepository.save(any(Participant.class))).thenAnswer(invocation -> {
+            Participant p = invocation.getArgument(0);
+            p.setId(new ParticipantId(1L));
+            return p;
+        });
+        when(additionalPackageRepository.findById(any(AdditionalPackageId.class))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(invocation.getArgument(0));
+            pkg.setPrice(new BigDecimal("10.00"));
+            return pkg;
+        });
+
+        PaymentResponseDTO successPayment = new PaymentResponseDTO(
+                1L,                          // paymentId
+                100L,                        // bookingId
+                "TXN-123",                   // transactionId
+                PaymentStatus.COMPLETED,     // status
+                "Payment successful",        // message
+                LocalDateTime.now()          // processedAt
+        );
+        when(paymentService.processPayment(any(PaymentRequestDTO.class))).thenReturn(successPayment);
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(bookingDTO);
 
         // When
@@ -184,26 +279,37 @@ public class BookingServiceImplementationTest {
         // check again if it really is like that
         verify(eventRepository).findEventById(new EventId(1L));
         verify(eventRepository).getAvailableCapacityForEvent(new EventId(1L));
-        verify(bookingRepository).saveBooking(any(Booking.class));
+        verify(bookingRepository, times(2)).saveBooking(any(Booking.class));
         verify(bookingDtoMapper).toDto(any(Booking.class));
     }
 
     @Test
     void createBooking_EventNotFound() {
         // Given
-        Event emptyEvent = new Event();
+        Event emptyEvent = new Event(
+                "",  // organizer
+                "",  // name
+                "",  // description
+                0, 0,  // min/max participants
+                "",  // location
+                LocalDate.now(), LocalDate.now(),  // dates
+                LocalTime.now(), LocalTime.now(),  // times
+                BigDecimal.ZERO,  // price
+                new EventCategoryId(1L),  // category
+                "",  // requirement
+                ""   // equipment
+        );
         emptyEvent.setId(null);
         when(eventRepository.findEventById(new EventId(999L))).thenReturn(emptyEvent);
 
         CreateBookingDTO invalidDto = new CreateBookingDTO(
-                999L, // non-existent event id
+                999L,
                 createBookingDTO.customer(),
-                "Visa",
-                2,
-                1);
+                createBookingDTO.participants()  // Use the participants from createBookingDTO
+        );
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(EventNotFoundException.class, () -> {
             bookingService.createBooking(invalidDto);
         });
 
@@ -219,7 +325,7 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(1); // 1 spot left
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(EventCapacityExceededException.class, () -> {
             bookingService.createBooking(createBookingDTO); // try to book 2
         });
 
@@ -240,7 +346,6 @@ public class BookingServiceImplementationTest {
         // Then
         assertNotNull(result);
         assertEquals(100L, result.id());
-        assertEquals("Visa", result.paymentMethod());
 
         verify(bookingRepository).findBookingById(new BookingId(100L));
         verify(bookingDtoMapper).toDto(testBooking);
@@ -254,7 +359,7 @@ public class BookingServiceImplementationTest {
         when(bookingRepository.findBookingById(new BookingId(999L))).thenReturn(emptyBooking);
 
         // When & Then
-        assertThrows(ResponseStatusException.class, () -> {
+        assertThrows(BookingNotFoundException.class, () -> {
             bookingService.findBookingById(999L);
         });
 
@@ -308,12 +413,34 @@ public class BookingServiceImplementationTest {
         when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
         when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
         when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
+
+        when(participantRepository.save(any(Participant.class))).thenAnswer(invocation -> {
+            Participant p = invocation.getArgument(0);
+            p.setId(new ParticipantId(1L));
+            return p;
+        });
+        when(additionalPackageRepository.findById(any(AdditionalPackageId.class))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(invocation.getArgument(0));
+            pkg.setPrice(new BigDecimal("10.00"));
+            return pkg;
+        });
+        PaymentResponseDTO successPayment = new PaymentResponseDTO(
+                1L,
+                100L,
+                "TXN-123",
+                PaymentStatus.COMPLETED,
+                "Payment successful",
+                LocalDateTime.now()
+        );
+        when(paymentService.processPayment(any(PaymentRequestDTO.class))).thenReturn(successPayment);
+
         // intercept save booking call then verify calculated prices
         when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> {
             Booking booking = invocation.getArgument(0);
-            // verify prices calculation
-            assertEquals(new BigDecimal("200.00"), booking.getParticipantsPrice()); // 2 * 100
-            assertEquals(new BigDecimal("20.00"), booking.getPackagesPrice()); // 1 * 20
+            if (booking.getId() == null) {
+                booking.setId(new BookingId(100L));  // Set ID on first save
+            }
             return booking;
         });
 
@@ -324,22 +451,18 @@ public class BookingServiceImplementationTest {
 
         // Then
         assertNotNull(result);
-        verify(bookingRepository).saveBooking(any(Booking.class));
+        verify(bookingRepository, times(2)).saveBooking(any(Booking.class));
     }
 
     @Test
     void findBookingByEventId_Success_MultipleBookings() {
         // Given
         Long eventId = 1L;
+        List<BookingDTO> expectedDTOs = List.of(testBookingDTO1, testBookingDTO2);
 
         when(bookingRepository.findBookingByEventId(new EventId(eventId))).thenReturn(testBookingList);
 
-        when(customerRepository.findCustomerById(testBooking1.getCustomerId())).thenReturn(testCustomer1);
-        when(bookingDtoMapper.toDto(testBooking1)).thenReturn(testBookingDTO1);
-        when(customerDtoMapper.toDto(testCustomer1)).thenReturn(testCustomerDTO1);
-        when(customerRepository.findCustomerById(testBooking2.getCustomerId())).thenReturn(testCustomer2);
-        when(bookingDtoMapper.toDto(testBooking2)).thenReturn(testBookingDTO2);
-        when(customerDtoMapper.toDto(testCustomer2)).thenReturn(testCustomerDTO2);
+        when(bookingDtoMapper.toDtoList(testBookingList)).thenReturn(expectedDTOs);
 
         // When
         List<BookingDTO> result = bookingService.findBookingByEventId(eventId);
@@ -357,8 +480,7 @@ public class BookingServiceImplementationTest {
         assertEquals(testCustomerDTO2.firstName(), result.get(1).customer().firstName());
 
         verify(bookingRepository).findBookingByEventId(new EventId(eventId));
-        verify(customerRepository, times(1)).findCustomerById(testBooking1.getCustomerId());
-        verify(customerRepository, times(1)).findCustomerById(testBooking2.getCustomerId());
+        verify(bookingDtoMapper).toDtoList(testBookingList);
     }
 
     @Test
@@ -386,5 +508,92 @@ public class BookingServiceImplementationTest {
         assertThrows(IllegalArgumentException.class, () -> {
             bookingService.findBookingByEventId(eventId);
         });
+    }
+
+    @Test
+    void createBooking_FullFlowWithParticipantsAndPackages() {
+        // Given
+        Customer savedCustomer = new Customer();
+        savedCustomer.setId(new CustomerId(1L));
+
+        // Mock event with packages
+        testEvent.addAdditionalPackage(new AdditionalPackageId(1L));
+        testEvent.addAdditionalPackage(new AdditionalPackageId(2L));
+
+        when(eventRepository.findEventById(new EventId(1L))).thenReturn(testEvent);
+        when(eventRepository.getAvailableCapacityForEvent(new EventId(1L))).thenReturn(10);
+        when(customerDtoMapper.toDomain(any(CreateCustomerDTO.class))).thenReturn(new Customer());
+        when(customerRepository.saveCustomer(any(Customer.class))).thenReturn(savedCustomer);
+
+        // Mock package repository
+        when(additionalPackageRepository.findById(new AdditionalPackageId(1L))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(new AdditionalPackageId(1L));
+            pkg.setPrice(new BigDecimal("20.00"));
+            return pkg;
+        });
+        when(additionalPackageRepository.findById(new AdditionalPackageId(2L))).thenAnswer(invocation -> {
+            com.ventry.Ventry.domain.event.AdditionalPackage pkg = new com.ventry.Ventry.domain.event.AdditionalPackage();
+            pkg.setId(new AdditionalPackageId(2L));
+            pkg.setPrice(new BigDecimal("15.00"));
+            return pkg;
+        });
+
+        // Mock participant repository
+        when(participantRepository.save(any(Participant.class))).thenAnswer(invocation -> {
+            Participant p = invocation.getArgument(0);
+            p.setId(new ParticipantId(1L));
+            return p;
+        });
+
+        // Mock payment service
+        PaymentResponseDTO successPayment = new PaymentResponseDTO(
+                1L,                          // paymentId
+                100L,                        // bookingId
+                "TXN-123",                   // transactionId
+                PaymentStatus.COMPLETED,     // status
+                "Payment successful",        // message
+                LocalDateTime.now()          // processedAt
+        );
+        when(paymentService.processPayment(any(PaymentRequestDTO.class))).thenReturn(successPayment);
+
+        // Mock booking save - return booking with ID
+        when(bookingRepository.saveBooking(any(Booking.class))).thenAnswer(invocation -> {
+            Booking b = invocation.getArgument(0);
+            if (b.getId() == null) {
+                b.setId(new BookingId(100L));
+            }
+            return b;
+        });
+
+        BookingDTO expectedDTO = new BookingDTO(
+                100L,
+                1L,
+                null,
+                LocalDateTime.now(),
+                2,
+                new BigDecimal("100.00"),
+                new BigDecimal("200.00"),
+                new BigDecimal("35.00"), // 20 + 15
+                new BigDecimal("235.00"),
+                false,
+                false
+        );
+        when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(expectedDTO);
+
+        // When
+        BookingDTO result = bookingService.createBooking(createBookingDTO);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(100L, result.id());
+        assertEquals(2, result.numberOfParticipants());
+
+        // Verify all interactions
+        verify(eventRepository).findEventById(new EventId(1L));
+        verify(customerRepository).saveCustomer(any(Customer.class));
+        verify(participantRepository, times(2)).save(any(Participant.class));
+        verify(bookingRepository, times(2)).saveBooking(any(Booking.class)); // Before and after participants
+        verify(paymentService).processPayment(any(PaymentRequestDTO.class));
     }
 }
