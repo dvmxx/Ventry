@@ -27,7 +27,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/bookings")
@@ -62,10 +61,10 @@ public class BookingTemplateProvider {
         return "booking/booking-list-by-event";
     }
 
-    @GetMapping("/create/{id}")
-    public String showBookingForm(@PathVariable Long id, BookingForm bookingForm, Model model) {
-        populateEventSummary(bookingForm, id);
-        populateAdditionalPackages(model, id);
+    @GetMapping("/create/{eventId}")
+    public String showBookingForm(@PathVariable Long eventId, BookingForm bookingForm, Model model) {
+        populateEventSummary(bookingForm, eventId);
+        populateAdditionalPackages(model, eventId);
         return "booking/booking-form";
     }
 
@@ -110,7 +109,6 @@ public class BookingTemplateProvider {
         model.addAttribute("additionalPackages", packages);
     }
 
-
     private void populateEventSummary(BookingForm bookingForm, Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));
         if (event == null || event.isEmpty()) {
@@ -119,7 +117,6 @@ public class BookingTemplateProvider {
 
         EventSummaryDTO summary = eventSummaryDtoMapper.toDto(event);
         bookingFormMapper.populateEventFields(bookingForm, summary);
-
 
         bookingForm.setPackagePrice(BigDecimal.ZERO);
     }
