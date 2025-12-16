@@ -1,6 +1,6 @@
 package com.ventry.Ventry.infrastructure.entity;
 
-import com.ventry.Ventry.security.user.UserRole;
+import com.ventry.Ventry.domain.user.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

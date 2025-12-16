@@ -1,6 +1,5 @@
 package com.ventry.Ventry.domain.user;
 
-import com.ventry.Ventry.security.user.UserRole;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;

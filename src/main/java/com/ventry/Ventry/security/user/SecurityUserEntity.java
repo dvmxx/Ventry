@@ -1,5 +1,6 @@
 package com.ventry.Ventry.security.user;
 
+import com.ventry.Ventry.domain.user.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

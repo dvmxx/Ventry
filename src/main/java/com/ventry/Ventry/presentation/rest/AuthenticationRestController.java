@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation.rest;
 
-import com.ventry.Ventry.security.user.SecurityUserEntity;
+import com.ventry.Ventry.infrastructure.entity.UserEntity;
+import com.ventry.Ventry.infrastructure.jpa.JPAUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -14,9 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ventry.Ventry.security.JwtUtils;
-import com.ventry.Ventry.security.user.JPASecurityUserRepository;
 import com.ventry.Ventry.security.user.LoginRequest;
-import com.ventry.Ventry.security.user.UserRole;
+import com.ventry.Ventry.domain.user.UserRole;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
@@ -29,7 +29,7 @@ public class AuthenticationRestController {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    JPASecurityUserRepository userRepository;
+    JPAUserRepository userRepository;
 
     @Autowired
     private JwtUtils jwtUtils;
@@ -38,12 +38,12 @@ public class AuthenticationRestController {
     private PasswordEncoder passwordEncoder;
 
     @PostMapping("/createUser")
-    public String registerUser(@RequestBody SecurityUserEntity user) {
+    public String registerUser(@RequestBody UserEntity user) {
         if (userRepository.existsByUsername(user.getUsername())) {
             return "User already exists!";
         }
 
-        final SecurityUserEntity newUser = new SecurityUserEntity(
+        final UserEntity newUser = new UserEntity(
                 user.getUsername(),
                 passwordEncoder.encode(user.getPassword()),
                 user.getLastName(),

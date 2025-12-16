@@ -1,6 +1,6 @@
 package com.ventry.Ventry.application.dto.user;
 
-import com.ventry.Ventry.security.user.UserRole;
+import com.ventry.Ventry.domain.user.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
