@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation.ui.template;
 
 
+import com.ventry.Ventry.application.dto.user.CreateUserDTO;
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.service.UserService;
@@ -62,9 +63,26 @@ public class UserTemplateProvider {
         return "redirect:/users";
     }
 
-    @PostMapping("/delete/{id}")
+    @PostMapping("/{id}/delete")
     public String deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
+        return "redirect:/users";
+    }
+
+    // 1. Das leere Formular anzeigen
+    @GetMapping("/create")
+    public String showCreateForm(Model model) {
+        model.addAttribute("createUserDTO", new CreateUserDTO("", "", "", "", ""));
+        return "user/create-user-form";
+    }
+
+    // 2. Den User tatsächlich in die DB speichern
+    @PostMapping("/create")
+    public String processCreateUser(CreateUserDTO createUserDTO) {
+        // Hier wird dein Service aufgerufen, der das Passwort hasht und die Entity speichert
+        userService.createUser(createUserDTO);
+
+        // Nach dem Speichern schicken wir den Admin zurück zur Liste
         return "redirect:/users";
     }
 }
