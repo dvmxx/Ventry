@@ -4,6 +4,7 @@ package com.ventry.Ventry.presentation.ui.template;
 import com.ventry.Ventry.application.dto.user.CreateUserDTO;
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
+import com.ventry.Ventry.application.exception.UserAlreadyExistsException;
 import com.ventry.Ventry.application.service.UserService;
 import com.ventry.Ventry.domain.user.UserRole;
 import com.ventry.Ventry.presentation.ui.form.UserForm;
@@ -82,12 +83,17 @@ public class UserTemplateProvider {
 
     @PostMapping("/create")
     public String processCreateUser(@Valid @ModelAttribute("userForm") UserForm form,
-                                    BindingResult bindingResult) {
+                                    BindingResult bindingResult,
+                                    Model model) {
         if (bindingResult.hasErrors()) {
             return "user/create-user-form";
         }
-
-        userService.createUser(userFormMapper.toCreateDto(form));
-        return "redirect:/users";
+        try {
+            userService.createUser(userFormMapper.toCreateDto(form));
+            return "redirect:/users";
+        } catch (UserAlreadyExistsException ex) {
+            bindingResult.rejectValue("username", "error.userForm", ex.getMessage());
+            return "user/create-user-form";
+        }
     }
 }
