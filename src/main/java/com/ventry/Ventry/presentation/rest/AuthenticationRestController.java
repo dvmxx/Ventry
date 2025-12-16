@@ -1,5 +1,7 @@
 package com.ventry.Ventry.presentation.rest;
 
+import com.ventry.Ventry.infrastructure.entity.UserEntity;
+import com.ventry.Ventry.infrastructure.jpa.JPAUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,10 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ventry.Ventry.security.JwtUtils;
-import com.ventry.Ventry.security.user.JPAUserRepository;
 import com.ventry.Ventry.security.user.LoginRequest;
-import com.ventry.Ventry.security.user.UserEntity;
-import com.ventry.Ventry.security.user.UserRole;
+import com.ventry.Ventry.domain.user.UserRole;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;

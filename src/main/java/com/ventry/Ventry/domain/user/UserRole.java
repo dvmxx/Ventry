@@ -1,4 +1,4 @@
-package com.ventry.Ventry.security.user;
+package com.ventry.Ventry.domain.user;
 
 public enum UserRole {
     ROLE_USER,

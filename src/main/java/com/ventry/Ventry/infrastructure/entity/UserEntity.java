@@ -1,21 +1,20 @@
-package com.ventry.Ventry.security.user;
+package com.ventry.Ventry.infrastructure.entity;
 
+import com.ventry.Ventry.domain.user.UserRole;
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
-@NoArgsConstructor
-@Table(name = "users") // singular "user" is a reserved keyword in postgres
 @Entity
+@Table(name="users")
 public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String username;
 
     private String password;
@@ -26,8 +25,10 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
-    public UserEntity(String username, String password, String lastName, String firstName, String email,
-                      UserRole role) {
+    protected UserEntity() {
+    }
+
+    public UserEntity(String username, String password, String lastName, String firstName, String email, UserRole role) {
         this.username = username;
         this.password = password;
         this.lastName = lastName;

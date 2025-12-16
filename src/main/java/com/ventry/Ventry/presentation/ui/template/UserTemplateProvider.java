@@ -4,7 +4,7 @@ package com.ventry.Ventry.presentation.ui.template;
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.service.UserService;
-import com.ventry.Ventry.security.user.UserRole;
+import com.ventry.Ventry.domain.user.UserRole;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;

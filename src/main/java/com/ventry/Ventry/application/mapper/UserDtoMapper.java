@@ -1,7 +1,7 @@
 package com.ventry.Ventry.application.mapper;
 
 import com.ventry.Ventry.application.dto.user.UserDTO;
-import com.ventry.Ventry.security.user.UserEntity;
+import com.ventry.Ventry.infrastructure.entity.UserEntity;
 import org.mapstruct.Mapper;
 
 import java.util.List;
