@@ -13,7 +13,7 @@
         </header>
 
         <div class="widget max-w-2xl">
-            <form th:action="@{/users/create}" th:object="${createUserDTO}" method="post">
+            <form th:action="@{/users/create}" th:object="${userForm}" method="post">
                 <div th:replace="~{fragments/content :: form(~{::fields}, 'Save User')}">
                     <div th:fragment="fields" class="flex flex-col gap-4">
 

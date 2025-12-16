@@ -6,6 +6,8 @@ import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.service.UserService;
 import com.ventry.Ventry.domain.user.UserRole;
+import com.ventry.Ventry.presentation.ui.form.UserForm;
+import com.ventry.Ventry.presentation.ui.mapper.UserFormMapper;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,6 +23,9 @@ public class UserTemplateProvider {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private UserFormMapper userFormMapper;
 
     @GetMapping
     public String listUsers(Model model) {
@@ -69,20 +74,20 @@ public class UserTemplateProvider {
         return "redirect:/users";
     }
 
-    // 1. Das leere Formular anzeigen
     @GetMapping("/create")
     public String showCreateForm(Model model) {
-        model.addAttribute("createUserDTO", new CreateUserDTO("", "", "", "", ""));
+        model.addAttribute("userForm", new UserForm());
         return "user/create-user-form";
     }
 
-    // 2. Den User tatsächlich in die DB speichern
     @PostMapping("/create")
-    public String processCreateUser(CreateUserDTO createUserDTO) {
-        // Hier wird dein Service aufgerufen, der das Passwort hasht und die Entity speichert
-        userService.createUser(createUserDTO);
+    public String processCreateUser(@Valid @ModelAttribute("userForm") UserForm form,
+                                    BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "user/create-user-form";
+        }
 
-        // Nach dem Speichern schicken wir den Admin zurück zur Liste
+        userService.createUser(userFormMapper.toCreateDto(form));
         return "redirect:/users";
     }
 }
