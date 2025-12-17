@@ -1,4 +1,13 @@
 package com.ventry.Ventry.application.dto.hiking;
 
-public record HikingNodeDTO() {
-}
+import com.ventry.Ventry.domain.hiking.NodeType;
+
+public record HikingNodeDTO(
+        String id,
+        String name,
+        Double latitude,
+        Double longitude,
+        Integer altitude,
+        String description,
+        NodeType nodeType
+) {}

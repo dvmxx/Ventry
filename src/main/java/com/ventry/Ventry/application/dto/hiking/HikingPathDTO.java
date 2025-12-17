@@ -1,4 +1,12 @@
 package com.ventry.Ventry.application.dto.hiking;
 
-public record HikingPathDTO() {
-}
+import com.ventry.Ventry.domain.hiking.PathDifficulty;
+
+public record HikingPathDTO(
+        String id,
+        String startNodeId,
+        String endNodeId,
+        PathDifficulty difficulty,
+        Double distance,
+        Integer elevationGain
+) {}
