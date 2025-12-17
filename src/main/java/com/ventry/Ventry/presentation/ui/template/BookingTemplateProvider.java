@@ -63,7 +63,7 @@ public class BookingTemplateProvider {
 
     @GetMapping("/create/{eventId}")
     public String showBookingForm(@PathVariable Long eventId, BookingForm bookingForm, Model model) {
-        populateEventSummary(bookingForm, eventId);
+        populateEventSummary(model, eventId);
         populateAdditionalPackages(model, eventId);
         return "booking/booking-form";
     }
@@ -74,7 +74,7 @@ public class BookingTemplateProvider {
         bookingForm.setEventId(id);
 
         if (bindingResult.hasErrors()) {
-            populateEventSummary(bookingForm, id);
+            populateEventSummary(model, id);
             populateAdditionalPackages(model, id);
             return "booking/booking-form";
         }
@@ -87,7 +87,7 @@ public class BookingTemplateProvider {
             return "redirect:/bookings/confirmation/" + booking.id();
 
         } catch (RuntimeException e) {
-            populateEventSummary(bookingForm, id);
+            populateEventSummary(model, id);
             populateAdditionalPackages(model, id);
 
             bindingResult.reject("booking", e.getMessage());
@@ -109,16 +109,16 @@ public class BookingTemplateProvider {
         model.addAttribute("additionalPackages", packages);
     }
 
-    private void populateEventSummary(BookingForm bookingForm, Long eventId) {
+    private void populateEventSummary(Model model, Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));
         if (event == null || event.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
+        model.addAttribute("eventSummary", eventSummaryDtoMapper.toDto(event));
+        // EventSummaryDTO summary = eventSummaryDtoMapper.toDto(event);
+        // bookingFormMapper.populateEventFields(bookingForm, summary);
 
-        EventSummaryDTO summary = eventSummaryDtoMapper.toDto(event);
-        bookingFormMapper.populateEventFields(bookingForm, summary);
-
-        bookingForm.setPackagePrice(BigDecimal.ZERO);
+        // bookingForm.setPackagePrice(BigDecimal.ZERO);
     }
 
 }
