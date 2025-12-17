@@ -36,7 +36,7 @@ public interface HikingRouteEntityMapper {
 
     //HikingRouteNode entity to HikingRoute domain
     @Mapping(target = "id", source = "id", qualifiedByName = "stringToRouteId")
-    @Mapping(target = "overallDifficulty", source = "overallDifficulty", qualifiedByName = "stringToDifficulty")
+    @Mapping(target = "overallDifficulty", ignore = true)
     @Mapping(target = "nodes", source = "waypoints")
     @Mapping(target = "paths", expression = "java(extractPathsFromWaypoints(entity.getWaypoints()))")
     HikingRoute toDomain(HikingRouteNode entity);

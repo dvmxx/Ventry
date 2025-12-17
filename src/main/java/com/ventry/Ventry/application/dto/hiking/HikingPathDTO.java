@@ -8,5 +8,7 @@ public record HikingPathDTO(
         String endNodeId,
         PathDifficulty difficulty,
         Double distance,
-        Integer elevationGain
+        Integer elevationGain,
+        Integer estimatedMinutes,
+        String surfaceType
 ) {}

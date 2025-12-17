@@ -1,6 +1,6 @@
 package com.ventry.Ventry.application.dto.hiking;
 
-import com.ventry.Ventry.domain.hiking.NodeType;
+import com.ventry.Ventry.domain.hiking.HikingNode.NodeType;
 
 public record HikingNodeDTO(
         String id,
