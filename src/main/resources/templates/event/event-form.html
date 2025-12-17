@@ -37,6 +37,15 @@
                             </select>
                         </label>
                         <label>
+                            <span>Hiking route</span>
+                            <select required th:field="*{hikingRouteId}">
+                                <option value="">None</option>
+                                <option th:each="route : ${hikingRoutes}" th:text="|${route.name} - ${route.region} (${route.overallDifficulty})|" th:value="${route.id}">
+                                </option>
+                            </select>
+                            <small class="text-gray-500">Select a pre-defined hiking route for this event. Participants can choose difficulty levels when booking.</small>
+                        </label>
+                        <label>
                             <span>Event organizer</span>
                             <input required th:field="*{organizer}" type="text">
                         </label>

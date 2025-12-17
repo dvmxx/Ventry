@@ -54,4 +54,6 @@ public class EventForm {
     private String equipment;
 
     private java.util.List<Long> additionalPackageIds;
+
+    private String hikingRouteId; //optional hiking route selection
 }
