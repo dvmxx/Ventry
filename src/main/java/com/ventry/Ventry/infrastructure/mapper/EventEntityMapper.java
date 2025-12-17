@@ -25,6 +25,7 @@ public interface EventEntityMapper {
     @Mapping(target = "id", source = "id", qualifiedByName = "mapToEventId")
     @Mapping(target = "categoryId", source = "categoryId", qualifiedByName = "mapToEventCategoryId")
     @Mapping(target = "additionalPackages", source = "additionalPackageIds")
+    @Mapping(target = "hikingRouteId", ignore = true)
     Event toDomain(EventEntity entity);
 
     List<Event> toDomainList(List<EventEntity> entityList);

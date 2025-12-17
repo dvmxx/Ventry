@@ -20,6 +20,7 @@ import com.ventry.Ventry.domain.customer.Customer;
 import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.event.EventId;
+import com.ventry.Ventry.domain.hiking.PathDifficulty;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
@@ -119,6 +120,11 @@ public class BookingServiceImplementation implements BookingService {
                 LocalDateTime.now(),
                 event.getPrice()
         );
+
+        if (dto.selectedPathDifficulty() != null && !dto.selectedPathDifficulty().isBlank()) {
+            booking.setSelectedPathDifficulty(PathDifficulty.valueOf(dto.selectedPathDifficulty()));
+        }
+
         logger.info("Booking created with customerId: {}", booking.getCustomerId().value());
 
         //save booking

@@ -55,5 +55,7 @@ public record CreateEventDTO(
         @Size(max = 500, message = "Equipment must be less than 500 characters")
         String equipment,
 
-        List<Long> additionalPackageIds
+        List<Long> additionalPackageIds,
+
+        String hikingRouteId //for hiking
 ) {}

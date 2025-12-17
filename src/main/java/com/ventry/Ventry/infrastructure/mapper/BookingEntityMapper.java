@@ -32,6 +32,7 @@ public interface BookingEntityMapper {
     @Mapping(target = "customerId", source = "customer.id")
     @Mapping(target = "participants", ignore = true)
     @Mapping(target = "bookingPrice", source = "bookingPrice")
+    @Mapping(target = "selectedPathDifficulty", ignore = true)
     Booking toDomain(BookingEntity entity);
 
     @AfterMapping

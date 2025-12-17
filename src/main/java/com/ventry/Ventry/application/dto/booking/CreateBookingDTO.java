@@ -16,5 +16,7 @@ public record CreateBookingDTO(
         @NotNull(message = "Participants are required")
         @Size(min = 1, message = "At least one participant is required")
         @Valid
-        List<CreateParticipantDTO> participants
+        List<CreateParticipantDTO> participants,
+
+        String selectedPathDifficulty
 ) {}

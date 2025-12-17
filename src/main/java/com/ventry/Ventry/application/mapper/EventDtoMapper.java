@@ -102,4 +102,13 @@ public abstract class EventDtoMapper {
                 .map(AdditionalPackageId::value)
                 .collect(Collectors.toList()) : new ArrayList<>();
     }
+
+    // Mapping for HikingRouteId
+    protected String mapHikingRouteIdToString(com.ventry.Ventry.domain.hiking.HikingRouteId hikingRouteId) {
+        return hikingRouteId != null ? hikingRouteId.value() : null;
+    }
+
+    protected com.ventry.Ventry.domain.hiking.HikingRouteId mapStringToHikingRouteId(String hikingRouteId) {
+        return hikingRouteId != null && !hikingRouteId.isBlank() ? com.ventry.Ventry.domain.hiking.HikingRouteId.of(hikingRouteId) : null;
+    }
 }

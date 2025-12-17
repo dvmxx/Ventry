@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,6 +39,11 @@ public class EventServiceImplementation implements EventService {
         }
         // DTO to Domain
         Event event = eventDtoMapper.toDomain(dto);
+
+        // Optional hiking route if provided
+        if (dto.hikingRouteId() != null && !dto.hikingRouteId().isBlank()) {
+            event.setHikingRouteId(HikingRouteId.of(dto.hikingRouteId()));
+        }
 
         // Save
         Event savedEvent = eventRepository.saveEvent(event);

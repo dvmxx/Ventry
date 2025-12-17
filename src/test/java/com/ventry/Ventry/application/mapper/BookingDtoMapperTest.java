@@ -73,7 +73,8 @@ public class BookingDtoMapperTest {
         createBookingDTO = new CreateBookingDTO(
                 10L,
                 customerDTO,
-                List.of(participant1, participant2)
+                List.of(participant1, participant2),
+                null
         );
     }
 
