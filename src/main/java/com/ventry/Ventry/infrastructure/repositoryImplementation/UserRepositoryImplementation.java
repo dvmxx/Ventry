@@ -64,4 +64,14 @@ public class UserRepositoryImplementation implements UserRepository {
                 .map(entity -> userEntityMapper.toDomain(entity))
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaUserRepository.existsById(id);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaUserRepository.deleteById(id);
+    }
 }

@@ -11,7 +11,6 @@ public class User {
 
     @EqualsAndHashCode.Include
     private Long id;
-
     private String username;
     private String password;
     private String lastName;
@@ -29,5 +28,4 @@ public class User {
         this.email = email;
         this.role = role;
     }
-
 }
