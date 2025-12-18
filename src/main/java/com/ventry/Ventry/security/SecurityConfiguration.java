@@ -50,6 +50,7 @@ class SecurityConfiguration {
                 "*.jpeg",
                 "*.svg",
                 "*.ico",
+                "*.mp4",
                 "/*.png",
                 "/*.svg",
                 "/*.ico");

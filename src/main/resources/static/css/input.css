@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @plugin "@tailwindcss/forms";
 
@@ -6,88 +6,91 @@
  * General styles
  */
 
-h1, h2, h3, h4 {
-    @apply font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text pb-1;
+h1,
+h2,
+h3,
+h4 {
+  @apply font-bold text-green-800 pb-1;
 }
 
 h1 {
-    @apply text-4xl;
+  @apply text-4xl;
 }
 
 h2 {
-    @apply text-3xl;
+  @apply text-3xl;
 }
 
 h3 {
-    @apply text-2xl;
+  @apply text-2xl;
 }
 
 h4 {
-    @apply text-lg;
+  @apply text-lg;
 }
 
 hgroup p {
-    @apply text-lg text-gray-600;
+  @apply text-lg text-gray-600;
 }
 
-strong, b {
-    @apply font-bold text-pink-500;
+strong,
+b {
+  @apply font-bold text-green-800;
 }
 
-svg, img {
-    display: block;
-    max-width: 100%;
-    height: auto;
+svg,
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
-
 
 /* ----------------------------------------------------------------------------
  * Layout & Utilities
  */
 
 .wrapper {
-    @apply max-w-[100rem] mx-auto w-full px-4;
-}
-
-.gradient-pink {
-    @apply bg-linear-to-br from-pink-50 to-purple-50;
+  @apply max-w-[100rem] mx-auto w-full px-4;
 }
 
 .widget {
-    @apply bg-linear-to-br from-pink-50 to-purple-50 rounded p-16 border-2 border-pink-200 shadow-lg;
+  @apply bg-[#f5f4e9] p-16;
 }
 
 .dropdown-widget {
-    @apply bg-linear-to-br from-pink-50 to-purple-50 rounded border-2 border-pink-200 shadow-lg p-4;
+  @apply bg-[#f5f4e9] p-4;
 }
 
+.button {
+  @apply px-6 py-3 transition duration-300 shadow-xl hover:shadow rounded font-semibold w-fit cursor-pointer;
+}
 
 .button-primary {
-    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white px-6 py-3 rounded font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 shadow-xl hover:shadow w-fit cursor-pointer;
+  @apply bg-lime-400 text-green-800 border-2 border-lime-400 hover:bg-transparent hover:text-inherit;
 }
 
 .actions {
-    @apply flex justify-end;
+  @apply flex justify-end;
 
-    & a {
-        @apply py-4 p-1;
-    }
+  & a {
+    @apply py-4 p-1;
+  }
 
-    & a[href*='edit'] svg {
-        @apply stroke-yellow-500;
-    }
+  & a[href*="edit"] svg {
+    @apply stroke-yellow-500;
+  }
 
-    & a[href*='create'] svg {
-        @apply stroke-purple-500;
-    }
+  & a[href*="create"] svg {
+    @apply stroke-lime-400;
+  }
 
-    & a[href*='delete'] svg {
-        @apply stroke-red-500;
-    }
+  & a[href*="delete"] svg {
+    @apply stroke-red-500;
+  }
 
-    & a[href*='cancel'] svg {
-        @apply stroke-orange-500;
-    }
+  & a[href*="cancel"] svg {
+    @apply stroke-orange-500;
+  }
 }
 
 /* ----------------------------------------------------------------------------
@@ -95,36 +98,36 @@ svg, img {
  */
 
 table {
-    @apply w-full border-collapse mb-8 border border-gray-300;
+  @apply w-full border-collapse mb-8 border border-gray-300;
 }
 
 thead {
-    @apply border-b border-gray-300 bg-gray-50;
+  @apply border-b border-gray-300 bg-gray-50;
 }
 
 thead th {
-    @apply p-4 text-sm font-semibold ;
+  @apply p-4 text-sm font-semibold;
 }
 
 tbody tr:nth-child(even) {
-    @apply bg-gray-50;
+  @apply bg-gray-50;
 }
 
 tbody tr:hover {
-    @apply bg-pink-100;
+  @apply bg-emerald-50;
 }
 
 tbody td > :not(a),
 tbody td > a {
-    @apply px-4 py-3 block;
+  @apply px-4 py-3 block;
 }
 
 table a {
-    @apply text-pink-500 hover:underline;
+  @apply text-green-800 hover:underline;
 }
 
 table .actions {
-    @apply p-0;
+  @apply p-0;
 }
 
 /* ----------------------------------------------------------------------------
@@ -132,35 +135,33 @@ table .actions {
  */
 
 form {
-    @apply mb-8;
+  @apply mb-8;
 }
 
 label {
-    @apply cursor-pointer block select-none mb-4;
+  @apply cursor-pointer block select-none mb-4;
 }
 
 label > span {
-    @apply font-medium;
+  @apply font-medium;
 }
 
-label:has(input[type='checkbox'], input[type='radio']) {
-    @apply flex items-center mb-0;
+label:has(input[type="checkbox"], input[type="radio"]) {
+  @apply flex items-center mb-0;
 }
 
 label:has([required]) > span:after {
-    @apply ml-1 text-pink-500;
-    content: '*';
+  @apply ml-1 text-pink-500;
+  content: "*";
 }
 
 input,
 select,
 textarea {
-    @apply block w-full mt-1 p-2 border border-gray-300 rounded;
+  @apply rounded block w-full mt-1 p-2 border border-gray-300 focus:ring-0 focus:border-green-800 focus:outline-none;
 }
 
-input[type='checkbox'],
-input[type='radio'] {
-    @apply inline w-auto mr-2 mt-0;
+input[type="checkbox"],
+input[type="radio"] {
+  @apply inline w-auto mr-2 mt-0;
 }
-
-
