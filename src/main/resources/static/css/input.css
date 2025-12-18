@@ -58,7 +58,7 @@ img {
 }
 
 .dropdown-widget {
-  @apply bg-[#f5f4e9] p-4;
+  @apply bg-[#f5f4e9] p-4 shadow-xl;
 }
 
 .button {
