@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@Transactional
+@Transactional("neo4jTransactionManager")
 public class HikingRouteServiceImplementation implements HikingRouteService {
 
     @Autowired

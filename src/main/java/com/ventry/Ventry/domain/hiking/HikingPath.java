@@ -33,7 +33,7 @@ public class HikingPath {
         this.distance = distance != null ? distance : 0.0;
         this.elevationGain = elevationGain != null ? elevationGain : 0;
         this.estimatedMinutes = estimatedMinutes != null ? estimatedMinutes : 0;
-        this.surfaceType = surfaceType = surfaceType != null ? surfaceType : "TRAIL";
+        this.surfaceType = surfaceType != null ? surfaceType : "TRAIL";
     }
 
     //is good for beginners

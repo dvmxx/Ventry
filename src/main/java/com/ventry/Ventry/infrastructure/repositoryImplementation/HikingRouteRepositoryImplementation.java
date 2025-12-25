@@ -1,6 +1,7 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
 
+import com.ventry.Ventry.domain.hiking.HikingNode;
 import com.ventry.Ventry.domain.hiking.HikingRoute;
 import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import com.ventry.Ventry.domain.hiking.PathDifficulty;
@@ -35,7 +36,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
     public HikingRoute findRouteById(HikingRouteId id) {
         return neo4jRepository.findRouteWithDetails(id.value())
                 .map(mapper::toDomain)
-                .orElse(createEmptyRoute()); //return empty instead of null
+                .orElse(createEmptyRoute()); //return empty route with ID "empty"
     }
 
     @Override
@@ -61,14 +62,25 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
         return mapper.toDomain(saved);
     }
 
-    //create empty HikingRoute
+    //create empty HikingRoute for "not found" scenarios
     private HikingRoute createEmptyRoute() {
+        // Create a dummy node to satisfy validation
+        HikingNode dummyNode = new HikingNode(
+                "dummy",
+                "Not Found",
+                0.0,
+                0.0,
+                0,
+                "Route not found",
+                HikingNode.NodeType.WAYPOINT
+        );
+
         return new HikingRoute(
-                null,
+                HikingRouteId.of("empty"),
+                "Not Found",
                 "",
                 "",
-                "",
-                List.of(),
+                List.of(dummyNode),
                 List.of(),
                 0,
                 0

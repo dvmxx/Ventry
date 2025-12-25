@@ -33,7 +33,7 @@ public class HikingNode {
         this.longitude = longitude;
         this.altitude = altitude != null ? altitude : 0;
         this.description = description;
-        this.nodeType = nodeType != null ? nodeType : nodeType.WAYPOINT;
+        this.nodeType = nodeType != null ? nodeType : NodeType.WAYPOINT;
     }
 
     //check if start
