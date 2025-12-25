@@ -57,7 +57,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
 
     @Override
     public HikingRoute findRouteById(HikingRouteId id) {
-        return neo4jRepository.findRouteWithDetails(id.value())
+        return neo4jRepository.findById(id.value())
                 .map(mapper::toDomain)
                 .orElse(createEmptyRoute()); //return empty route with ID "empty"
     }
