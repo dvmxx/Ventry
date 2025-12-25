@@ -77,6 +77,7 @@ class SecurityConfiguration {
                         .requestMatchers("/error").permitAll() // Allow error page
                         .requestMatchers("/events").permitAll() // Allow event list page
                         .requestMatchers("/events/**").permitAll() // Allow event detail pages
+                        .requestMatchers("/api/hiking-route/**").permitAll() //Allow hiking route API
                         .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
                         .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
                         .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR") // Admin-only API

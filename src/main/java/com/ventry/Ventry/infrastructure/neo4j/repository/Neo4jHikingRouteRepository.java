@@ -13,9 +13,10 @@ import java.util.Optional;
 public interface Neo4jHikingRouteRepository extends Neo4jRepository<HikingRouteNode, String> {
 
     //find route with all its waypoints, returns complete graph
-    @Query("MATCH (r:HikingRoute {id: $routeId})-[:HAS_WAYPOINT]->(w:Waypoint) " +
-            "OPTIONAL MATCH (w)-[p:CONNECTS_TO]->(target:Waypoint) " +
-            "RETURN r, collect(w), collect(p), collect(target)")
+    @Query("MATCH (r:HikingRoute {id: $routeId}) " +
+            "OPTIONAL MATCH (r)-[:HAS_WAYPOINT]->(w:Waypoint) " +
+            "OPTIONAL MATCH(w)-[conn:CONNECTS_TO]->(target:Waypoint) " +
+            "RETURN r, collect(w) as waypoints, collect(conn) as connections, collect(target) as targets")
     Optional<HikingRouteNode> findRouteWithDetails(@Param("routeId") String routeId);
 
     //basic info, find all routes
@@ -23,9 +24,10 @@ public interface Neo4jHikingRouteRepository extends Neo4jRepository<HikingRouteN
     List<HikingRouteNode> findAllBasicRoutes();
 
     //complete info, routes with wp + path
-    @Query("MATCH (r:HikingRoute)-[:HAS_WAYPOINT]->(w:Waypoint) " +
-            "OPTIONAL MATCH (w)-[p:CONNECTS_TO]->(target:Waypoint) " +
-            "RETURN r, collect(w), collect(p), collect(target)")
+    @Query("MATCH (r:HikingRoute) " +
+            "OPTIONAL MATCH (r)-[:HAS_WAYPOINT]->(w:Waypoint) " +
+            "OPTIONAL MATCH(w)-[conn:CONNECTS_TO]->(target:Waypoint) " +
+            "RETURN r, collect(w) as waypoints, collect(conn) as connections, collect(target) as targets")
     List<HikingRouteNode> findAllRoutesWithDetails();
 
     //routes by region

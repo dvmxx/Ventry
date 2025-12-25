@@ -56,27 +56,30 @@ public interface HikingRouteEntityMapper {
     //extract paths from waypoint connections
     default List<HikingPath>
     extractPathsFromWaypoints(List<WaypointNode> waypoints) {
-        if (waypoints == null) return new ArrayList<>();
+        if (waypoints == null || waypoints.isEmpty()) return new ArrayList<>();
 
         return waypoints.stream()
+                .filter(waypoint -> waypoint != null)
                 .flatMap(waypoint -> {
-                    if (waypoint.getConnections() == null) return java.util.stream.Stream.empty();
+                    if (waypoint.getConnections() == null || waypoint.getConnections().isEmpty()) {
+                        return java.util.stream.Stream.empty();
+                    }
 
                     return waypoint.getConnections().stream()
-                                    .map(pathRel -> {
-                                        HikingPath path = toPathDomain(pathRel);
-                                        // Set start node ID manually
-                                        return new HikingPath(
-                                                path.getId(),
-                                                waypoint.getId(),  //startNodeId
-                                                path.getEndNodeId(),
-                                                path.getDifficulty(),
-                                                path.getDistance(),
-                                                path.getElevationGain(),
-                                                path.getEstimatedMinutes(),
-                                                path.getSurfaceType()
-                                        );
-                                    });
+                            .filter(pathRel -> pathRel != null && pathRel.getTargetWaypoint() != null)
+                            .map(pathRel -> new HikingPath(
+                                    pathRel.getPathId(),
+                                    waypoint.getId(),
+
+                                    pathRel.getTargetWaypoint().getId(),
+
+                                    PathDifficulty.valueOf(pathRel.getDifficulty()),
+                                    pathRel.getDistance(),
+                                    pathRel.getElevationGain(),
+
+                                    pathRel.getEstimatedMinutes(),
+                                    pathRel.getSurfaceType()
+                            ));
                 })
                 .collect(Collectors.toList());
     }
