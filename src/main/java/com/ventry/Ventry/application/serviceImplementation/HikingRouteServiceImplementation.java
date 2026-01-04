@@ -11,9 +11,7 @@ import com.ventry.Ventry.domain.repository.HikingRouteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional("neo4jTransactionManager")
@@ -28,10 +26,7 @@ public class HikingRouteServiceImplementation implements HikingRouteService {
     @Override
     public List<HikingRouteDTO> getAllRoutes() {
         List<HikingRoute> routes = hikingRouteRepository.findAllRoutes();
-
-        return routes.stream()
-                .map(mapper::toDto)
-                .collect(Collectors.toList());
+        return mapper.toDtoList(routes);
     }
 
     @Override
@@ -47,26 +42,19 @@ public class HikingRouteServiceImplementation implements HikingRouteService {
     }
 
     @Override
-    public List<HikingRouteDTO>
-    getRoutesByDifficulty(PathDifficulty difficulty) {
+    public List<HikingRouteDTO> getRoutesByDifficulty(PathDifficulty difficulty) {
         List<HikingRoute> routes = hikingRouteRepository.findRoutesByDifficulty(difficulty);
-        return routes.stream()
-                .map(mapper::toDto)
-                .collect(Collectors.toList());
+        return mapper.toDtoList(routes);
     }
 
     @Override
-    public List<HikingRouteDTO>
-    getRoutesByRegion(String region) {
+    public List<HikingRouteDTO> getRoutesByRegion(String region) {
         List<HikingRoute> routes = hikingRouteRepository.findRoutesByRegion(region);
-        return routes.stream()
-                .map(mapper::toDto)
-                .collect(Collectors.toList());
+        return mapper.toDtoList(routes);
     }
 
     @Override
-    public HikingRouteDTO
-    createRoute(HikingRouteDTO routeDTO) {
+    public HikingRouteDTO createRoute(HikingRouteDTO routeDTO) {
         HikingRoute route = mapper.toDomain(routeDTO);
         HikingRoute savedRoute = hikingRouteRepository.saveRoute(route);
         return mapper.toDto(savedRoute);

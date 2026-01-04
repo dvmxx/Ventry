@@ -64,7 +64,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
 
     @Override
     public List<HikingRoute> findRoutesByDifficulty(PathDifficulty difficulty) {
-        List<HikingRouteNode> entities = neo4jRepository.findByDifficulty(difficulty.name());
+        List<HikingRouteNode> entities = neo4jRepository.findByDifficulty(difficulty);
         return entities.stream()
                 .map(mapper::toDomain)
                 .collect(Collectors.toList());
@@ -88,7 +88,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
         routeEntity.setRegion(route.getRegion());
         routeEntity.setTotalDistance(route.getTotalDistance());
         routeEntity.setTotalElevation(route.getTotalElevation());
-        routeEntity.setOverallDifficulty(route.getOverallDifficulty().name());
+        routeEntity.setOverallDifficulty(route.getOverallDifficulty());
 
         // Step 2: Create waypoint entities
         List<WaypointNode> waypointEntities = new ArrayList<>();
@@ -105,7 +105,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
 
             waypointEntity.setAltitude(node.getAltitude());
             waypointEntity.setDescription(node.getDescription());
-            waypointEntity.setNodeType(node.getNodeType().name());
+            waypointEntity.setNodeType(node.getNodeType());
             waypointEntity.setConnections(new ArrayList<>());
 
             waypointEntities.add(waypointEntity);
@@ -120,7 +120,7 @@ public class HikingRouteRepositoryImplementation implements HikingRouteRepositor
             if (startWaypoint != null && targetWaypoint != null) {
                 PathRelationship pathEntity = new PathRelationship();
                 pathEntity.setPathId(path.getId());
-                pathEntity.setDifficulty(path.getDifficulty().name());
+                pathEntity.setDifficulty(path.getDifficulty());
 
                 pathEntity.setDistance(path.getDistance());
                 pathEntity.setElevationGain(path.getElevationGain());

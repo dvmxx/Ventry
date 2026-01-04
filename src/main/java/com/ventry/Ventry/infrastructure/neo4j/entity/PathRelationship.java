@@ -6,6 +6,7 @@ import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Id;
 import org.springframework.data.neo4j.core.schema.RelationshipProperties;
 import org.springframework.data.neo4j.core.schema.TargetNode;
+import com.ventry.Ventry.domain.hiking.PathDifficulty;
 
 import java.math.BigDecimal;
 
@@ -17,9 +18,8 @@ public class PathRelationship {
     @Id
     @GeneratedValue
     private Long id; //neo4j auto gen relationship ids
-
     private String pathId; //business id
-    private String difficulty; //easy, medium, hard, expert
+    private PathDifficulty difficulty; //easy, medium, hard, expert
     private Double distance;
     private Integer elevationGain;
     private Integer estimatedMinutes;
@@ -28,7 +28,7 @@ public class PathRelationship {
     @TargetNode
     private WaypointNode targetWaypoint;
 
-    public PathRelationship(String pathId, String difficulty, Double distance, Integer elevationGain, Integer estimatedMinutes, String surfaceType, WaypointNode targetWaypoint) {
+    public PathRelationship(String pathId, PathDifficulty difficulty, Double distance, Integer elevationGain, Integer estimatedMinutes, String surfaceType, WaypointNode targetWaypoint) {
         this.pathId = pathId;
         this.difficulty = difficulty;
         this.distance = distance;

@@ -18,19 +18,16 @@ public interface HikingRouteEntityMapper {
 
     //HikingRoute domain to HikingRouteNode entity
     @Mapping(target = "id", source = "id.value")
-    @Mapping(target = "overallDifficulty", source = "overallDifficulty", qualifiedByName = "difficultyToString")
     @Mapping(target = "waypoints", source = "nodes")
     HikingRouteNode toEntity(HikingRoute hikingRoute);
 
     //HikingNode domain to WaypointNode entity
-    @Mapping(target = "nodeType", source = "nodeType", qualifiedByName = "nodeTypeToString")
     @Mapping(target = "connections", ignore = true)  // Handled separately
     WaypointNode toWaypointEntity(HikingNode node);
 
     //HikingPath domain to PathRelationship entity
     @Mapping(target = "id", ignore = true)  //Neo4j auto-generates
     @Mapping(target = "pathId", source = "id")
-    @Mapping(target = "difficulty", source = "difficulty", qualifiedByName = "difficultyToString")
     @Mapping(target = "targetWaypoint", ignore = true) // Set programmatically
     PathRelationship toPathEntity(HikingPath path);
 
@@ -42,12 +39,10 @@ public interface HikingRouteEntityMapper {
     HikingRoute toDomain(HikingRouteNode entity);
 
     //WaypointNode entity to HikingNode domain
-    @Mapping(target = "nodeType", source = "nodeType", qualifiedByName = "stringToNodeType")
     HikingNode toNodeDomain(WaypointNode waypoint);
 
     //PathRelationship entity to HikingPath domain
     @Mapping(target = "id", source = "pathId")
-    @Mapping(target = "difficulty", source = "difficulty", qualifiedByName = "stringToDifficulty")
     @Mapping(target = "startNodeId", ignore = true)  // Set programmatically
     @Mapping(target = "endNodeId", source = "targetWaypoint.id")
     HikingPath toPathDomain(PathRelationship pathRel);
@@ -73,7 +68,7 @@ public interface HikingRouteEntityMapper {
 
                                     pathRel.getTargetWaypoint().getId(),
 
-                                    PathDifficulty.valueOf(pathRel.getDifficulty()),
+                                    pathRel.getDifficulty(),
                                     pathRel.getDistance(),
                                     pathRel.getElevationGain(),
 
@@ -82,27 +77,6 @@ public interface HikingRouteEntityMapper {
                             ));
                 })
                 .collect(Collectors.toList());
-    }
-
-    //mapping methods
-    @Named("difficultyToString")
-    default String difficultyToString(PathDifficulty difficulty) {
-        return difficulty != null ? difficulty.name() : null;
-    }
-
-    @Named("stringToDifficulty")
-    default PathDifficulty stringToDifficulty(String difficulty) {
-        return difficulty != null ? PathDifficulty.valueOf(difficulty) : null;
-    }
-
-    @Named("nodeTypeToString")
-    default String nodeTypeToString(HikingNode.NodeType nodeType) {
-        return nodeType != null ? nodeType.name() : null;
-    }
-
-    @Named("stringToNodeType")
-    default HikingNode.NodeType stringToNodeType(String nodeType) {
-        return nodeType != null ? HikingNode.NodeType.valueOf(nodeType) : null;
     }
 
     @Named("stringToRouteId")

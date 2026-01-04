@@ -1,5 +1,6 @@
 package com.ventry.Ventry.infrastructure.neo4j.repository;
 
+import com.ventry.Ventry.domain.hiking.PathDifficulty;
 import com.ventry.Ventry.infrastructure.neo4j.entity.HikingRouteNode;
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.data.neo4j.repository.query.Query;
@@ -36,5 +37,5 @@ public interface Neo4jHikingRouteRepository extends Neo4jRepository<HikingRouteN
 
     //routes by difficulty
     @Query("MATCH (r:HikingRoute) WHERE r.overallDifficulty = $difficulty RETURN r")
-    List<HikingRouteNode> findByDifficulty(@Param("difficulty") String difficulty);
+    List<HikingRouteNode> findByDifficulty(@Param("difficulty") PathDifficulty difficulty);
 }

@@ -10,6 +10,8 @@ import com.ventry.Ventry.domain.hiking.HikingRoute;
 import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import org.mapstruct.*;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface HikingRouteDtoMapper {
 
@@ -22,6 +24,8 @@ public interface HikingRouteDtoMapper {
     HikingNode toDomain(HikingNodeDTO dto);
     HikingPathDTO toDto(HikingPath path);
     HikingPath toDomain(HikingPathDTO dto);
+    List<HikingRouteDTO> toDtoList(List<HikingRoute> routes);
+    List<HikingRoute> toDomainList(List<HikingRouteDTO> dtos);
 
     @Named("stringToRouteId")
     default HikingRouteId stringToRouteId(String id) {
