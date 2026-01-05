@@ -14,5 +14,6 @@ public record BookingDTO(
         BigDecimal packagesPrice,
         BigDecimal totalPrice,
         boolean checkedIn,
-        boolean checkedOut
+        boolean checkedOut,
+        String selectedPathDifficulty //for hiking
 ) {}

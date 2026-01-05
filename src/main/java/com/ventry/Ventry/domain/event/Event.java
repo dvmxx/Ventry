@@ -1,5 +1,6 @@
 package com.ventry.Ventry.domain.event;
 
+import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -33,6 +34,7 @@ public class Event {
     private String requirement;
     private String equipment;
     private List<AdditionalPackageId> additionalPackages;
+    private HikingRouteId hikingRouteId; //only for hiking events
 
     public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
                  String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,

@@ -141,7 +141,8 @@ public class BookingServiceImplementationTest {
         createBookingDTO = new CreateBookingDTO(
                 1L,
                 customerDTO,
-                List.of(participant1DTO, participant2DTO)
+                List.of(participant1DTO, participant2DTO),
+                null
         );
 
         CustomerId customerId = new CustomerId(1L);
@@ -166,7 +167,8 @@ public class BookingServiceImplementationTest {
                 new BigDecimal("20.00"),
                 new BigDecimal("220.00"),
                 false,
-                false
+                false,
+                null
         );
 
         testCustomer1 = new Customer();
@@ -204,7 +206,8 @@ public class BookingServiceImplementationTest {
                 BigDecimal.ZERO,
                 new BigDecimal("100.00"),
                 false,
-                false
+                false,
+                null
         );
 
         testBooking2 = new Booking(
@@ -227,7 +230,8 @@ public class BookingServiceImplementationTest {
                 new BigDecimal("20.00"),
                 new BigDecimal("220.00"),
                 false,
-                false
+                false,
+                null
         );
 
         testBookingList = List.of(testBooking1, testBooking2);
@@ -305,7 +309,8 @@ public class BookingServiceImplementationTest {
         CreateBookingDTO invalidDto = new CreateBookingDTO(
                 999L,
                 createBookingDTO.customer(),
-                createBookingDTO.participants()  // Use the participants from createBookingDTO
+                createBookingDTO.participants(),  // Use the participants from createBookingDTO
+                null
         );
 
         // When & Then
@@ -577,7 +582,8 @@ public class BookingServiceImplementationTest {
                 new BigDecimal("35.00"), // 20 + 15
                 new BigDecimal("235.00"),
                 false,
-                false
+                false,
+                null
         );
         when(bookingDtoMapper.toDto(any(Booking.class))).thenReturn(expectedDTO);
 

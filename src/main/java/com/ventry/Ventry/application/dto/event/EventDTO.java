@@ -26,5 +26,6 @@ public record EventDTO(
         String requirement,
         String equipment,
         List<Long> additionalPackageIds,
-        List<String> images
+        List<String> images,
+        String hikingRouteId //for hiking
 ) {};

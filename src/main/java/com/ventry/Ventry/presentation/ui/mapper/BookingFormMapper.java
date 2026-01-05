@@ -19,6 +19,7 @@ public interface BookingFormMapper {
     @Mapping(target = "eventId", source = "eventId")
     @Mapping(target = "customer", source = "customer")
     @Mapping(target = "participants", source = "participants")
+    @Mapping(target = "selectedPathDifficulty", ignore = true)
     CreateBookingDTO toDto(BookingForm form);
 
     @Mapping(target = "additionalPackageIds", source = "selectedPackages")

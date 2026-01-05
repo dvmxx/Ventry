@@ -2,6 +2,7 @@ package com.ventry.Ventry.domain.booking;
 
 import com.ventry.Ventry.domain.customer.CustomerId;
 import com.ventry.Ventry.domain.event.EventId;
+import com.ventry.Ventry.domain.hiking.PathDifficulty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,8 @@ public class Booking {
 
     private LocalDateTime bookingDate;
     private BigDecimal bookingPrice;
+
+    private PathDifficulty selectedPathDifficulty; //for hiking routes
 
     public Booking(EventId eventId, CustomerId customerId, LocalDateTime bookingDate, BigDecimal bookingPrice) {
         this.eventId = eventId;

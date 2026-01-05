@@ -1,0 +1,86 @@
+package com.ventry.Ventry.infrastructure.neo4j.mapper;
+
+import com.ventry.Ventry.domain.hiking.*;
+import com.ventry.Ventry.infrastructure.neo4j.entity.HikingRouteNode;
+import com.ventry.Ventry.infrastructure.neo4j.entity.PathRelationship;
+import com.ventry.Ventry.infrastructure.neo4j.entity.WaypointNode;
+import com.ventry.Ventry.infrastructure.neo4j.entity.HikingRouteNode;
+import com.ventry.Ventry.infrastructure.neo4j.entity.PathRelationship;
+import com.ventry.Ventry.infrastructure.neo4j.entity.WaypointNode;
+import org.mapstruct.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Mapper(componentModel = "spring")
+public interface HikingRouteEntityMapper {
+
+    //HikingRoute domain to HikingRouteNode entity
+    @Mapping(target = "id", source = "id.value")
+    @Mapping(target = "waypoints", source = "nodes")
+    HikingRouteNode toEntity(HikingRoute hikingRoute);
+
+    //HikingNode domain to WaypointNode entity
+    @Mapping(target = "connections", ignore = true)  // Handled separately
+    WaypointNode toWaypointEntity(HikingNode node);
+
+    //HikingPath domain to PathRelationship entity
+    @Mapping(target = "id", ignore = true)  //Neo4j auto-generates
+    @Mapping(target = "pathId", source = "id")
+    @Mapping(target = "targetWaypoint", ignore = true) // Set programmatically
+    PathRelationship toPathEntity(HikingPath path);
+
+    //HikingRouteNode entity to HikingRoute domain
+    @Mapping(target = "id", source = "id", qualifiedByName = "stringToRouteId")
+    @Mapping(target = "overallDifficulty", ignore = true)
+    @Mapping(target = "nodes", source = "waypoints")
+    @Mapping(target = "paths", expression = "java(extractPathsFromWaypoints(entity.getWaypoints()))")
+    HikingRoute toDomain(HikingRouteNode entity);
+
+    //WaypointNode entity to HikingNode domain
+    HikingNode toNodeDomain(WaypointNode waypoint);
+
+    //PathRelationship entity to HikingPath domain
+    @Mapping(target = "id", source = "pathId")
+    @Mapping(target = "startNodeId", ignore = true)  // Set programmatically
+    @Mapping(target = "endNodeId", source = "targetWaypoint.id")
+    HikingPath toPathDomain(PathRelationship pathRel);
+
+
+    //extract paths from waypoint connections
+    default List<HikingPath>
+    extractPathsFromWaypoints(List<WaypointNode> waypoints) {
+        if (waypoints == null || waypoints.isEmpty()) return new ArrayList<>();
+
+        return waypoints.stream()
+                .filter(waypoint -> waypoint != null)
+                .flatMap(waypoint -> {
+                    if (waypoint.getConnections() == null || waypoint.getConnections().isEmpty()) {
+                        return java.util.stream.Stream.empty();
+                    }
+
+                    return waypoint.getConnections().stream()
+                            .filter(pathRel -> pathRel != null && pathRel.getTargetWaypoint() != null)
+                            .map(pathRel -> new HikingPath(
+                                    pathRel.getPathId(),
+                                    waypoint.getId(),
+
+                                    pathRel.getTargetWaypoint().getId(),
+
+                                    pathRel.getDifficulty(),
+                                    pathRel.getDistance(),
+                                    pathRel.getElevationGain(),
+
+                                    pathRel.getEstimatedMinutes(),
+                                    pathRel.getSurfaceType()
+                            ));
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Named("stringToRouteId")
+    default HikingRouteId stringToRouteId(String id) {
+        return id != null ? HikingRouteId.of(id) : null;
+    }
+}
