@@ -21,18 +21,27 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.SessionAttributes;
+import org.springframework.web.bind.support.SessionStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 
 @Controller
 @RequestMapping("/bookings")
+@SessionAttributes("bookingForm")
 public class BookingTemplateProvider {
 
     private static final Logger logger = LoggerFactory.getLogger(BookingTemplateProvider.class);
+
+    @ModelAttribute("bookingForm")
+    public BookingForm bookingForm() {
+        return new BookingForm();
+    }
 
     @Autowired
     BookingService bookingService;
@@ -61,41 +70,74 @@ public class BookingTemplateProvider {
         return "booking/booking-list-by-event";
     }
 
-    @GetMapping("/create/{eventId}")
-    public String showBookingForm(@PathVariable Long eventId, BookingForm bookingForm, Model model) {
+    @GetMapping("/create/{eventId}/step/{step}")
+    public String showStep(@PathVariable Long eventId,
+            @PathVariable int step,
+            @ModelAttribute("bookingForm") BookingForm bookingForm,
+            Model model) {
+
+        bookingForm.setEventId(eventId);
         populateEventSummary(model, eventId);
         populateAdditionalPackages(model, eventId);
-        return "booking/booking-form";
+
+        return "booking/booking-form-step-" + step;
     }
 
-    @PostMapping("/create/{id}")
-    public String handleBookingForm(@PathVariable Long id, @Valid BookingForm bookingForm, BindingResult bindingResult,
-            Model model) {
-        bookingForm.setEventId(id);
-
-        if (bindingResult.hasErrors()) {
-            populateEventSummary(model, id);
-            populateAdditionalPackages(model, id);
-            return "booking/booking-form";
-        }
-
-        try {
-            CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
-            BookingDTO booking = bookingService.createBooking(dto);
-
-            // Use redirect to commit transaction before rendering confirmation
-            return "redirect:/bookings/confirmation/" + booking.id();
-
-        } catch (RuntimeException e) {
-            populateEventSummary(model, id);
-            populateAdditionalPackages(model, id);
-
-            bindingResult.reject("booking", e.getMessage());
-            logger.error("Error creating booking", e);
-
-            return "booking/booking-form";
-        }
+    @PostMapping("/create/{eventId}/step/1")
+    public String processStep1(@ModelAttribute("bookingForm") BookingForm form, @PathVariable Long eventId) {
+        return "redirect:/bookings/create/" + eventId + "/step/2";
     }
+
+    @PostMapping("/create/{eventId}/step/2")
+    public String processStep2(@ModelAttribute("bookingForm") BookingForm form, @PathVariable Long eventId) {
+        return "redirect:/bookings/create/" + eventId + "/step/3";
+    }
+
+    @PostMapping("/create/{eventId}/finish")
+    public String completeBooking(@ModelAttribute("bookingForm") BookingForm form,
+            SessionStatus status) {
+        bookingService.createBooking(bookingFormMapper.toDto(form));
+        status.setComplete();
+        return "redirect:/bookings/confirmation/success";
+    }
+
+    // @GetMapping("/create/{eventId}")
+    // public String showBookingForm(@PathVariable Long eventId, BookingForm
+    // bookingForm, Model model) {
+    // populateEventSummary(model, eventId);
+    // populateAdditionalPackages(model, eventId);
+    // return "booking/booking-form";
+    // }
+
+    // @PostMapping("/create/{id}")
+    // public String handleBookingForm(@PathVariable Long id, @Valid BookingForm
+    // bookingForm, BindingResult bindingResult,
+    // Model model) {
+    // bookingForm.setEventId(id);
+
+    // if (bindingResult.hasErrors()) {
+    // populateEventSummary(model, id);
+    // populateAdditionalPackages(model, id);
+    // return "booking/booking-form";
+    // }
+
+    // try {
+    // CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
+    // BookingDTO booking = bookingService.createBooking(dto);
+
+    // // Use redirect to commit transaction before rendering confirmation
+    // return "redirect:/bookings/confirmation/" + booking.id();
+
+    // } catch (RuntimeException e) {
+    // populateEventSummary(model, id);
+    // populateAdditionalPackages(model, id);
+
+    // bindingResult.reject("booking", e.getMessage());
+    // logger.error("Error creating booking", e);
+
+    // return "booking/booking-form";
+    // }
+    // }
 
     @GetMapping("/confirmation/{bookingId}")
     public String showBookingConfirmation(@PathVariable Long bookingId, Model model) {
