@@ -98,7 +98,18 @@ public class BookingTemplateProvider {
             SessionStatus status) {
         bookingService.createBooking(bookingFormMapper.toDto(form));
         status.setComplete();
-        return "redirect:/bookings/confirmation/success";
+
+        try {
+            CreateBookingDTO dto = bookingFormMapper.toDto(form);
+            BookingDTO booking = bookingService.createBooking(dto);
+
+            status.setComplete(); // clear session buffer
+
+            return "redirect:/bookings/confirmation/" + booking.id();
+        } catch (RuntimeException e) {
+            logger.error("Error finalizing booking", e);
+            return "booking/booking-form-step-3";
+        }
     }
 
     // @GetMapping("/create/{eventId}")

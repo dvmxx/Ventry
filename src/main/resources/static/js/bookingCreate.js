@@ -1,6 +1,5 @@
 let participantIndex = 0;
 
-// Participant section
 const addBtn = document.getElementById('add-participant-btn');
 if (addBtn) {
   addBtn.addEventListener('click', () => {
@@ -13,13 +12,11 @@ function addParticipant(data = null) {
   if (!participantsList) return;
 
   const participantRow = document.createElement('div');
-  participantRow.classList.add('participant-row', 'grid', 'grid-cols-2', 'gap-4', 'mb-4', 'p-4', 'border', 'rounded');
+  participantRow.classList.add('participant-row', 'grid', 'grid-cols-2', 'gap-4', 'mb-4', 'p-4', 'rounded');
   participantRow.setAttribute('data-index', participantIndex);
 
-  // Prepare packages HTML
   let packagesHtml = '';
   additionalPackages.forEach((pkg) => {
-    // Check if this package was already selected (for session persistence)
     const isChecked = data && data.selectedPackages && data.selectedPackages.includes(pkg.id.toString()) ? 'checked' : '';
 
     packagesHtml += `
@@ -71,7 +68,6 @@ function removeParticipant(button) {
   calculateTotal();
 }
 
-// Crucial for Spring: If a middle row is removed, indexes must be 0, 1, 2...
 function reindexParticipants() {
   const rows = document.querySelectorAll('.participant-row');
   participantIndex = 0;
@@ -96,7 +92,6 @@ function calculateTotal() {
   let totalParticipants = rows.length;
   let totalParticipantPrice = totalParticipants * eventPrice;
 
-  // Update Summary Widget
   const countElem = document.getElementById('participant-count');
   const priceElem = document.getElementById('participant-price');
   if (countElem) countElem.textContent = totalParticipants;
@@ -104,7 +99,6 @@ function calculateTotal() {
 
   let totalPackagesPrice = 0;
 
-  // Checkboxes inside participant rows
   document.querySelectorAll('.participant-row input[type="checkbox"]:checked').forEach((checkbox) => {
     const pkg = additionalPackages.find((p) => p.id == checkbox.value);
     if (pkg) totalPackagesPrice += pkg.price;
@@ -115,13 +109,10 @@ function calculateTotal() {
   if (totalDisplay) totalDisplay.textContent = totalPrice.toFixed(2) + '€';
 }
 
-// Initialization Logic
 document.addEventListener('DOMContentLoaded', () => {
   if (existingParticipants && existingParticipants.length > 0) {
-    // Restore from session
     existingParticipants.forEach((p) => addParticipant(p));
   } else {
-    // Fresh start
     if (document.getElementById('participants-list')) {
       addParticipant();
     }

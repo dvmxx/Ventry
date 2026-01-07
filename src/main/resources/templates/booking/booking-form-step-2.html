@@ -14,7 +14,7 @@
       <header class="flex justify-between items-start mb-8">
         <hgroup>
           <h1>Create a Booking</h1>
-          <p>Fill in the details to create a new outdoor activity event</p>
+          <p>Fill in the details to create a new booking</p>
         </hgroup>
       </header>
       <div class="grid grid-cols-3 gap-8">
@@ -25,7 +25,7 @@
             <span>Add Participant</span>
           </button>
           <div class="flex justify-between mt-10">
-            <a th:href="@{/bookings/create/{id}/step/1(id=${eventSummary.id})}" class="button-secondary">Back</a>
+            <a th:href="@{/bookings/create/{id}/step/1(id=${eventSummary.id})}" class="button-primary">Back</a>
             <button type="submit" class="button-primary">Continue to Payment</button>
           </div>
         </form>

@@ -6,7 +6,7 @@
       <header class="flex justify-between items-start mb-8">
         <hgroup>
           <h1>Create a Booking</h1>
-          <p>Fill in the details to create a new outdoor activity event</p>
+          <p>Fill in the details to create a new booking</p>
         </hgroup>
       </header>
       <div class="grid grid-cols-3 gap-8">
@@ -15,14 +15,14 @@
           <p class="mb-6 text-gray-600">Please review your details before finishing.</p>
 
           <div class="flex gap-4 mt-10">
-            <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-secondary">Back</a>
-            <button type="submit" name="action" value="split" class="button-primary">Split Invoice</button>
-            <button type="submit" name="action" value="full" class="button-primary">Pay All In One</button>
+            <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-primary">Back</a>
+            <button type="submit" name="paymentType" value="split" class="button-primary">Split Invoice</button>
+            <button type="submit" name="paymentType" value="full" class="button-primary">Pay All In One</button>
           </div>
         </form>
+        <!-- Event details -->
         <div class="widget">
           <div>
-            <!-- Event details -->
             <div class="row-span-5 mb-8">
               <h3>About this event</h3>
               <!-- Event category removed - would need lookup to display name from ID -->
