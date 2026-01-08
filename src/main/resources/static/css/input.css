@@ -94,6 +94,57 @@ img {
 }
 
 /* ----------------------------------------------------------------------------
+ * Logo
+ */
+
+.logo .base {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.logo .tri {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@starting-style {
+  .logo .base {
+    opacity: 0;
+    transform: translateY(50%);
+  }
+
+  .logo .tri {
+    opacity: 0;
+    transform: translateY(25%);
+  }
+}
+
+logo .tri:nth-of-type(1) {
+  transition-delay: 0.1s;
+}
+.logo .tri:nth-of-type(2) {
+  transition-delay: 0.2s;
+}
+.logo .tri:nth-of-type(3) {
+  transition-delay: 0.3s;
+}
+.logo .tri:nth-of-type(4) {
+  transition-delay: 0.4s;
+}
+.logo .tri:nth-of-type(5) {
+  transition-delay: 0.5s;
+}
+.logo .tri:nth-of-type(6) {
+  transition-delay: 0.6s;
+}
+.logo .tri:nth-of-type(7) {
+  transition-delay: 0.7s;
+}
+
+/* ----------------------------------------------------------------------------
  * Tables
  */
 
