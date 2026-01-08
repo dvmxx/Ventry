@@ -1,8 +1,6 @@
 package com.ventry.Ventry.domain.invoice;
 
-import java.io.Serializable;
-
-public record InvoiceId(Long value) implements Serializable {
+public record InvoiceId(Long value) {
     public InvoiceId {
         if (value == null || value <= 0) {
             throw new IllegalArgumentException("Invoice ID must be a positive number");

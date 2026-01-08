@@ -1,6 +1,7 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.*;
+import com.ventry.Ventry.application.dto.invoice.InvoiceDTO;
 import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
 import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
 import com.ventry.Ventry.application.exception.BookingNotFoundException;
@@ -11,6 +12,7 @@ import com.ventry.Ventry.application.exception.ParticipantNotFoundException;
 import com.ventry.Ventry.application.exception.PaymentFailedException;
 import com.ventry.Ventry.application.mapper.*;
 import com.ventry.Ventry.application.service.BookingService;
+import com.ventry.Ventry.application.service.InvoiceService;
 import com.ventry.Ventry.application.service.PaymentService;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
@@ -21,9 +23,11 @@ import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.hiking.PathDifficulty;
+import com.ventry.Ventry.domain.repository.AdditionalPackageRepository;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.domain.repository.ParticipantRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
 import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
 import org.slf4j.Logger;
@@ -72,10 +76,13 @@ public class BookingServiceImplementation implements BookingService {
     private PaymentService paymentService;
 
     @Autowired
-    private com.ventry.Ventry.domain.repository.ParticipantRepository participantRepository;
+    private ParticipantRepository participantRepository;
 
     @Autowired
-    private com.ventry.Ventry.domain.repository.AdditionalPackageRepository additionalPackageRepository;
+    private AdditionalPackageRepository additionalPackageRepository;
+
+    @Autowired
+    private InvoiceService invoiceService;
 
     @Transactional
     @Override
@@ -238,6 +245,8 @@ public class BookingServiceImplementation implements BookingService {
         bookingForm.setEventId(eventId);
         CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
         BookingDTO savedBooking = createBooking(dto);
+        InvoiceDTO invoice = invoiceService.createInvoice(savedBooking);
+        logger.info("New invoice created: {}", invoice);
         return savedBooking.id();
     }
 
