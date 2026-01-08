@@ -103,7 +103,7 @@ public class BookingTemplateProvider {
             CreateBookingDTO dto = bookingFormMapper.toDto(form);
             BookingDTO booking = bookingService.createBooking(dto);
 
-            status.setComplete(); // clear session buffer
+            status.setComplete(); // clear session
 
             return "redirect:/bookings/confirmation/" + booking.id();
         } catch (RuntimeException e) {

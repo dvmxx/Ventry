@@ -16,8 +16,7 @@
 
           <div class="flex gap-4 mt-10">
             <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-primary">Back</a>
-            <button type="submit" name="paymentType" value="split" class="button-primary">Split Invoice</button>
-            <button type="submit" name="paymentType" value="full" class="button-primary">Pay All In One</button>
+            <button type="submit" value="full" class="button-primary">Complete Booking & Pay</button>
           </div>
         </form>
         <!-- Event details -->
