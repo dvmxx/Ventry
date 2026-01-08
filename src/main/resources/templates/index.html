@@ -1,132 +1,86 @@
 <!DOCTYPE html>
-<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+<html
+  th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}"
+  xmlns:th="http://www.thymeleaf.org"
+>
+  <title>Ventry</title>
 
-<title>Adventure Time</title>
+  <div th:fragment="content">
+    <div class="relative w-full h-[66vh] overflow-clip">
+      <video autoplay class="w-full h-full object-cover" loop muted playsinline>
+        <source th:src="@{/intro.mp4}" type="video/mp4" />
+      </video>
 
-<div th:fragment="content">
-
-    <header class="relative wrapper mt-32 mb-16">
-        <div class="w-[24rem] mx-auto bg-white z-20 relative" th:insert="~{fragments/layout :: logo}"></div>
-
-        <div class="bg-white relative z-20">
-            <h1 class="text-center block mb-8">Upcoming Events, down to explore</h1>
-            <p class="max-w-[70ch] text-center text-xl leading-relaxed mx-auto">Discover what’s
-                waiting for you in
-                <b>Vorarlberg’s
-                    great
-                    outdoors</b>.
-                From
-                mountain trails
-                and lakeside
-                gatherings to local outdoor festivals, our upcoming events connect you with the region’s most beautiful
-                places. Explore what’s next, <b>plan your adventure</b>, and enjoy unforgettable moments in nature.</p>
-        </div>
-
-        <!-- Floating sparkles -->
-        <div class="particle-container">
-            <div class="bg-white -bottom-10 w-full h-20 left-0 absolute"></div>
-            <span class="particle">✨</span>
-            <span class="particle">💖</span>
-            <span class="particle">✨</span>
-            <span class="particle">💜</span>
-            <span class="particle">✨</span>
-        </div>
-    </header>
-
-    <section class="wrapper pb-32 px-4">
-        <div class="grid grid-cols-3 gap-8">
-            <a class="group" th:each="event : ${events}" th:href="@{/events/{id}(id=${event.id})}">
-                <article class="gradient-pink rounded overflow-hidden border border-pink-200 shadow-lg group-hover:shadow transition-all duration-300">
-                    <header class="overflow-hidden aspect-video relative">
-                        <img class="object-cover aspect-video w-auto" loading="lazy" th:if="${!event.images.isEmpty()}" th:src="${event.images[0]}">
-                        <div class="absolute top-0 left-0 bg-linear-to-r from-pink-500 via-purple-500 to-pink-500 w-full h-full opacity-50 transition-all duration-300 group-hover:opacity-0"></div>
-                    </header>
-
-                    <div class="p-8">
-                        <h3 class="line-clamp-1" th:text="${event.name}"></h3>
-                        <time class="text-lg text-gray-600 font-medium mb-4 -mt-1 block" th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"></time>
-
-                        <p class="line-clamp-4 " th:text="${event.description}"></p>
-                    </div>
-                </article>
-            </a>
-        </div>
-
-        <div class="flex justify-center my-16 text-xl">
-            <a th:replace="~{fragments/content :: more('/events', 'See more events')}"></a>
-        </div>
-    </section>
-
-
-    <section class="border-t border-gray-300 py-32">
-        <div class="wrapper">
-            <h1 class="text-center mb-16">Where adventure meets numbers</h1>
-            <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">
-                Every great adventure starts with insight. At Ventry, <b>our data tells the story of a growing
-                community</b>
-                across Vorarlberg.
-                From the number of events curated to the bookings made and customers served. These numbers reflect real
-                moments, real connections, and the people who trust Ventry to guide their next adventure.
+      <div
+        class="absolute h-full w-full bg-green-800 top-0 left-0 opacity-80"
+      ></div>
+      <div class="absolute z-10 h-full w-full top-0 left-0">
+        <div class="wrapper h-full">
+          <div
+            class="flex items-center justify-center h-full flex-col gap-8 text-white"
+          >
+            <div class="w-32" th:insert="~{fragments/layout :: logo}"></div>
+            <p class="text-center leading-tight text-4xl font-bold text-white!">
+              People, places<br />possibilities.
             </p>
 
             <div>
-                <div class="flex justify-center gap-32 mt-16 text-center">
-                    <div>
-                        <h1 class="text-5xl!" id="counter-events"></h1>
-                        <div class="mt-2 text-xl">Events hosted</div>
-                    </div>
-                    <div>
-                        <h1 class="text-5xl!" id="counter-bookings"></h1>
-                        <div class="mt-2 text-xl">Bookings accomplished</div>
-                    </div>
-                    <div>
-                        <h1 class="text-5xl!" id="counter-customers"></h1>
-                        <div class="mt-2 text-xl">Customers satisfied</div>
-                    </div>
-                </div>
+              <!-- call-to-action button -->
+              <a class="button button-primary" href="#events">Browse events</a>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <section class="gradient-pink">
-        <div class="wrapper py-32">
-            <h1 class="text-center mb-16 text-5xl font-bold">The team behind Ventry</h1>
-            <p class="max-w-[70ch] text-center mx-auto text-xl leading-relaxed">Ventry is built by <b>a small team of
-                outdoor enthusiasts</b>,
-                developers, and designers who love exploring
-                Vorarlberg just as much as you do. We’re passionate about creating a simple, intuitive way for people to
-                discover local adventures without the hassle. </p>
+    <header class="bg-emerald-50" id="events">
+      <div class="wrapper py-32 px-4">
+        <h1 class="text-center block mb-8">Upcoming Events, down to explore</h1>
+        <p class="max-w-[70ch] text-center text-xl leading-relaxed mx-auto">
+          Discover what’s waiting for you in <b>Vorarlberg’s great outdoors</b>.
+          From mountain trails and lakeside gatherings to local outdoor
+          festivals, our upcoming events connect you with the region’s most
+          beautiful places. Explore what’s next, <b>plan your adventure</b>, and
+          enjoy unforgettable moments in nature.
+        </p>
+      </div>
+    </header>
 
-            <div class="grid grid-cols-3 gap-8 mt-16 mx-auto w-fit">
-                <th:block th:replace="~{fragments/content :: avatar('🦊', 'Dominik')}"></th:block>
-                <th:block th:replace="~{fragments/content :: avatar('🐰', 'Mirjam')}"></th:block>
-                <th:block th:replace="~{fragments/content :: avatar('🐻', 'Lukas')}"></th:block>
+    <section class="py-32">
+      <div class="wrapper grid grid-cols-3 gap-8">
+        <a
+          class="group"
+          th:each="event : ${events}"
+          th:href="@{/events/{id}(id=${event.id})}"
+        >
+          <article class="overflow-hidden">
+            <header class="overflow-hidden aspect-video relative">
+              <img
+                class="object-cover aspect-video w-auto"
+                loading="lazy"
+                th:if="${!event.images.isEmpty()}"
+                th:src="${event.images[0]}"
+              />
+            </header>
+
+            <div class="p-8">
+              <h3 class="line-clamp-1" th:text="${event.name}"></h3>
+              <time
+                class="text-lg text-gray-600 font-medium mb-4 -mt-1 block"
+                th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"
+              ></time>
+
+              <p class="line-clamp-4" th:text="${event.description}"></p>
             </div>
-            <div class="grid grid-cols-2 gap-8 mt-8 mx-auto w-fit">
-                <th:block th:replace="~{fragments/content :: avatar('🐺', 'Laurin')}"></th:block>
-                <th:block th:replace="~{fragments/content :: avatar('🐹', 'Manuel')}"></th:block>
-            </div>
-        </div>
+          </article>
+        </a>
+      </div>
+
+      <div class="flex justify-center my-16 text-xl">
+        <a
+          th:replace="~{fragments/content :: more('/events', 'See more events')}"
+        ></a>
+      </div>
     </section>
-
-    <script type="module">
-        import {CountUp} from '/js/countUp.min.js';
-
-        window.onload = function () {
-            const options = {
-                suffix: "+",
-                duration: 5,
-                enableScrollSpy: true
-            };
-
-            const counterEvents = new CountUp('counter-events', 2000, options);
-            const counterBookings = new CountUp('counter-bookings', 500000, options);
-            const counterCustomers = new CountUp('counter-customers', 300000, options);
-
-            counterEvents.start();
-            counterBookings.start();
-            counterCustomers.start();
-        }
-    </script>
-</div>
+  </div>
 </html>
