@@ -1,7 +1,6 @@
 package com.ventry.Ventry.application.serviceImplementation;
 
 import com.ventry.Ventry.application.dto.booking.*;
-import com.ventry.Ventry.application.dto.invoice.InvoiceDTO;
 import com.ventry.Ventry.application.dto.payment.PaymentRequestDTO;
 import com.ventry.Ventry.application.dto.payment.PaymentResponseDTO;
 import com.ventry.Ventry.application.exception.BookingNotFoundException;
@@ -28,8 +27,6 @@ import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.domain.repository.ParticipantRepository;
-import com.ventry.Ventry.presentation.ui.form.BookingForm;
-import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,12 +62,6 @@ public class BookingServiceImplementation implements BookingService {
 
     @Autowired
     private CheckInDtoMapper checkInDtoMapper;
-
-    @Autowired
-    private ParticipantDtoMapper participantDtoMapper;
-
-    @Autowired
-    private BookingFormMapper bookingFormMapper;
 
     @Autowired
     private PaymentService paymentService;
@@ -195,9 +186,15 @@ public class BookingServiceImplementation implements BookingService {
         logger.info("Second save completed - CustomerId: {}",
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
-        // to dto
+        // To Dto
+        BookingDTO savedBookingDto = bookingDtoMapper.toDto(savedBooking);
+
+        // Creating invoice for booking
+        logger.info("Generating invoice for newly created booking");
+        invoiceService.createInvoice(savedBookingDto);
+
         logger.info("=== END createBooking ===");
-        return bookingDtoMapper.toDto(savedBooking);
+        return savedBookingDto;
     }
 
     @Transactional
@@ -237,17 +234,6 @@ public class BookingServiceImplementation implements BookingService {
         List<Booking> bookings = bookingRepository.findAllBookings();
 
         return bookingDtoMapper.toDtoList(bookings);
-    }
-
-    @Transactional
-    @Override
-    public Long saveBooking(BookingForm bookingForm, Long eventId) {
-        bookingForm.setEventId(eventId);
-        CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
-        BookingDTO savedBooking = createBooking(dto);
-        InvoiceDTO invoice = invoiceService.createInvoice(savedBooking);
-        logger.info("New invoice created: {}", invoice);
-        return savedBooking.id();
     }
 
     @Transactional
