@@ -14,9 +14,46 @@
           <h3>Invoice & Payment</h3>
           <p class="mb-6 text-gray-600">Please review your details before finishing.</p>
 
-          <div class="flex gap-4 mt-10">
+          <div class="border-t border-pink-100 mb-8">
+            <h4 class="text-lg font-semibold mb-4 border-b pb-2">Booking Overview</h4>
+
+            <div class="flex justify-between py-2 border-b border-pink-100">
+              <span>
+                Participants (
+                <span th:text="${bookingForm.participants.size()}">0</span>
+                &times;
+                <span th:text="${eventSummary.price + '€'}">0</span>
+                )
+              </span>
+              <span class="font-medium" th:text="${bookingForm.participants.size() * eventSummary.price + '€'}">0</span>
+            </div>
+
+            <div th:each="summary : ${packageSummaries}">
+              <div class="flex justify-between py-2 border-b border-pink-100">
+                <span>
+                  <span th:text="${summary.name}">Package</span>
+                  (
+                  <span th:text="${summary.quantity}">0</span>
+                  &times;
+                  <span th:text="${summary.unitPrice + '€'}">0</span>
+                  )
+                </span>
+                <span class="font-medium" th:text="${summary.total + '€'}">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-between py-4" th:with="packageTotalSum=${#aggregates.sum(packageSummaries.![total])}">
+            <span class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text">Total Amount</span>
+            <span
+              class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text"
+              th:text="${(bookingForm.participants.size() * eventSummary.price) + (packageTotalSum != null ? packageTotalSum : 0) + '€'}">
+              0
+            </span>
+          </div>
+
+          <div class="flex justify-between mt-10">
             <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-primary">Back</a>
-            <button type="submit" value="full" class="button-primary">Complete Booking & Pay</button>
+            <button type="submit" class="button-primary">Complete Booking & Pay</button>
           </div>
         </form>
         <!-- Event details -->
@@ -24,7 +61,6 @@
           <div>
             <div class="row-span-5 mb-8">
               <h3>About this event</h3>
-              <!-- Event category removed - would need lookup to display name from ID -->
               <div class="flex py-2 items-center border-b border-pink-100">
                 <svg
                   class="size-6 text-purple-500"

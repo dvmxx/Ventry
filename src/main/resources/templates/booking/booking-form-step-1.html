@@ -51,9 +51,8 @@
         <div class="widget">
           <div>
             <!-- Event details -->
-            <div class="row-span-5 mb-8">
+            <div>
               <h3>About this event</h3>
-              <!-- Event category removed - would need lookup to display name from ID -->
               <div class="flex py-2 items-center border-b border-pink-100">
                 <svg
                   class="size-6 text-purple-500"
@@ -127,6 +126,8 @@
                   <div class="px-2 text-gray-700" th:text="*{eventSummary.location}"></div>
                 </div>
               </div>
+              <h3>Price</h3>
+              <div th:text="'Price per participant: ' + *{eventSummary.price} + '€'"></div>
             </div>
           </div>
         </div>

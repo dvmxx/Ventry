@@ -89,26 +89,43 @@ function calculateTotal() {
 
   const eventPrice = parseFloat(eventPriceElem.value) || 0;
   const rows = document.querySelectorAll('.participant-row');
-  let totalParticipants = rows.length;
-  let totalParticipantPrice = totalParticipants * eventPrice;
+  const totalParticipants = rows.length;
+  const totalParticipantPrice = totalParticipants * eventPrice;
 
-  const countElem = document.getElementById('participant-count');
-  const priceElem = document.getElementById('participant-price');
-  if (countElem) countElem.textContent = totalParticipants;
-  if (priceElem) priceElem.textContent = totalParticipantPrice.toFixed(2) + '€';
+  document.getElementById('participant-count').textContent = totalParticipants;
+  document.getElementById('participant-price').textContent = totalParticipantPrice.toFixed(2) + '€';
 
+  const packageCounts = {};
   let totalPackagesPrice = 0;
 
   document.querySelectorAll('.participant-row input[type="checkbox"]:checked').forEach((checkbox) => {
-    const pkg = additionalPackages.find((p) => p.id == checkbox.value);
-    if (pkg) totalPackagesPrice += pkg.price;
+    const pkgId = checkbox.value;
+    packageCounts[pkgId] = (packageCounts[pkgId] || 0) + 1;
+  });
+
+  const packageContainer = document.getElementById('package-summary-rows');
+  packageContainer.innerHTML = '';
+  Object.keys(packageCounts).forEach((pkgId) => {
+    const pkg = additionalPackages.find((p) => p.id == pkgId);
+    if (pkg) {
+      const count = packageCounts[pkgId];
+      const subtotal = count * pkg.price;
+      totalPackagesPrice += subtotal;
+
+      const rowHtml = `
+        <div class="grid grid-cols-3 text-gray-700">
+          <span>${pkg.name}</span>
+          <span class="">${count} × ${pkg.price.toFixed(2)}€</span>
+          <span class="text-right font-medium">${subtotal.toFixed(2)}€</span>
+        </div>`;
+      packageContainer.insertAdjacentHTML('beforeend', rowHtml);
+    }
   });
 
   const totalPrice = totalParticipantPrice + totalPackagesPrice;
   const totalDisplay = document.getElementById('total-price');
   if (totalDisplay) totalDisplay.textContent = totalPrice.toFixed(2) + '€';
 }
-
 document.addEventListener('DOMContentLoaded', () => {
   if (existingParticipants && existingParticipants.length > 0) {
     existingParticipants.forEach((p) => addParticipant(p));
