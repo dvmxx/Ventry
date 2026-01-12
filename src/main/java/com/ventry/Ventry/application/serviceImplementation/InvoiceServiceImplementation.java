@@ -15,6 +15,7 @@ import com.ventry.Ventry.domain.customer.CustomerId;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.invoice.Invoice;
+import com.ventry.Ventry.domain.invoice.InvoiceId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.domain.repository.InvoiceRepository;
 
@@ -53,13 +54,16 @@ public class InvoiceServiceImplementation implements InvoiceService {
 
     @Override
     public InvoiceDTO getInvoiceById(Long id) {
-        // TODO Auto-generated method stub
-        return null;
+        return invoiceDtoMapper.toDto(invoiceRepository.findById(new InvoiceId(id)));
     }
 
     @Override
     public List<InvoiceDTO> getAllInvoices() {
-        // TODO Auto-generated method stub
-        return null;
+        return invoiceDtoMapper.toDtoList(invoiceRepository.findAll());
+    }
+
+    @Override
+    public InvoiceDTO getInvoiceByBookingId(Long bookingId) {
+        return invoiceDtoMapper.toDto(invoiceRepository.findByBookingId(new BookingId(bookingId)));
     }
 }

@@ -35,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ventry.Ventry.domain.payment.PaymentStatus;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -117,6 +118,7 @@ public class BookingServiceImplementation implements BookingService {
                 LocalDateTime.now(),
                 event.getPrice());
 
+        // Set path if booking is for a hiking event
         if (dto.selectedPathDifficulty() != null && !dto.selectedPathDifficulty().isBlank()) {
             booking.setSelectedPathDifficulty(PathDifficulty.valueOf(dto.selectedPathDifficulty()));
         }
@@ -131,7 +133,7 @@ public class BookingServiceImplementation implements BookingService {
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
         // Create participants
-        List<Participant> participants = new java.util.ArrayList<>();
+        List<Participant> participants = new ArrayList<>();
         for (var participantDto : dto.participants()) {
             Participant participant = new Participant(
                     participantDto.firstName(),

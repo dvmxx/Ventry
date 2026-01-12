@@ -4,7 +4,6 @@ import com.ventry.Ventry.application.dto.booking.BookingConfirmationDTO;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.event.AdditionalPackageDTO;
-import com.ventry.Ventry.application.dto.event.EventSummaryDTO;
 import com.ventry.Ventry.application.dto.booking.PackageSummaryDTO;
 import com.ventry.Ventry.application.mapper.EventSummaryDtoMapper;
 import com.ventry.Ventry.application.service.AdditionalPackageService;
@@ -14,10 +13,8 @@ import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
 import com.ventry.Ventry.presentation.ui.form.BookingForm;
 import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
-import jakarta.validation.Valid;
 
 import java.util.List;
-import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -84,6 +81,7 @@ public class BookingTemplateProvider {
         List<AdditionalPackageDTO> packages = additionalPackageService.findByEvent(eventId);
         model.addAttribute("additionalPackages", packages);
 
+        // Booking summary mapping
         if (step == 3) {
             List<PackageSummaryDTO> summaries = packages.stream()
                     .<PackageSummaryDTO>map(pkg -> {
@@ -146,11 +144,6 @@ public class BookingTemplateProvider {
     }
 
     // Helper functions
-
-    // private void populateAdditionalPackages(Model model, Long eventId) {
-    // var packages = additionalPackageService.findByEvent(eventId);
-    // model.addAttribute("additionalPackages", packages);
-    // }
 
     private void populateEventSummary(Model model, Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));

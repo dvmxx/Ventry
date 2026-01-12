@@ -10,5 +10,7 @@ public interface InvoiceService {
 
     public InvoiceDTO getInvoiceById(Long id);
 
+    public InvoiceDTO getInvoiceByBookingId(Long bookingId);
+
     public List<InvoiceDTO> getAllInvoices();
 }

@@ -5,6 +5,9 @@ import com.ventry.Ventry.domain.invoice.Invoice;
 import com.ventry.Ventry.domain.invoice.InvoiceId;
 import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.customer.CustomerId;
+
+import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -19,6 +22,8 @@ public interface InvoiceDtoMapper {
     @Mapping(source = "bookingId", target = "bookingId", qualifiedByName = "mapBookingId")
     @Mapping(source = "customerId", target = "customerId", qualifiedByName = "mapCustomerId")
     InvoiceDTO toDto(Invoice invoice);
+
+    List<InvoiceDTO> toDtoList(List<Invoice> invoice);
 
     @Named("mapInvoiceId")
     default Long mapInvoiceId(InvoiceId id) {

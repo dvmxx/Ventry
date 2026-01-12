@@ -1,5 +1,6 @@
 package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
+import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.invoice.Invoice;
 import com.ventry.Ventry.domain.invoice.InvoiceId;
 import com.ventry.Ventry.domain.repository.InvoiceRepository;
@@ -50,5 +51,9 @@ public class InvoiceRepositoryImplementation implements InvoiceRepository {
     @Override
     public List<Invoice> findAll() {
         return invoiceEntityMapper.toDomainList(jpaInvoiceRepository.findAll());
+    }
+
+    public Invoice findByBookingId(BookingId bookingId) {
+        return invoiceEntityMapper.toDomain(jpaInvoiceRepository.findByBookingId(bookingId.value()));
     }
 }

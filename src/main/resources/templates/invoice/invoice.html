@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice - Ventry</title>
+    <link rel="stylesheet" th:href="@{/css/output.css}" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: white !important;
+          padding: 0 !important;
+        }
+        .widget {
+          border: none !important;
+          shadow: none !important;
+          p: 0 !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 p-4 md:p-10">
+    <div class="wrapper">
+      <div class="no-print mb-6 flex gap-4 justify-end" th:if="${invoice != null}">
+        <button onclick="window.print()" class="button button-primary">Print Invoice / Save PDF</button>
+        <a href="/bookings" class="button bg-gray-200 text-gray-700 hover:bg-gray-300">Back to Bookings</a>
+      </div>
+
+      <div th:if="${invoice != null}" class="widget shadow-2xl rounded-lg">
+        <div class="flex flex-col md:flex-row justify-between border-b-2 border-lime-400 pb-8 mb-8">
+          <div>
+            <h1 class="mb-0">VENTRY</h1>
+            <p class="text-gray-600 italic">Event Management Solutions</p>
+          </div>
+          <div class="text-right mt-4 md:mt-0">
+            <h4 class="text-green-800 uppercase tracking-widest">Invoice</h4>
+            <p>
+              <strong>No:</strong>
+              <span th:text="'#INV-' + ${invoice.id()}">#INV-001</span>
+            </p>
+            <p>
+              <strong>Date:</strong>
+              <span th:text="${#temporals.format(invoice.issuedAt(), 'dd MMM yyyy')}">Date</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 mb-12">
+          <div>
+            <h3>Billed To</h3>
+            <div class="info-content border-l-4 border-lime-400 pl-4">
+              <p class="text-xl" th:text="${booking.customer.firstName + ' ' + booking.customer.lastName}">Customer Name</p>
+              <p class="text-gray-600" th:text="${booking.customer.email}">customer@email.com</p>
+            </div>
+          </div>
+          <div class="md:text-right">
+            <h3>Event Details</h3>
+            <div class="info-content">
+              <p>
+                <strong>Event:</strong>
+                <span th:text="${invoice.eventName()}">Event Name</span>
+              </p>
+              <p>
+                <strong>Date:</strong>
+                <span th:text="${#temporals.format(invoice.eventStartDate(), 'MMMM dd, yyyy')}">Date</span>
+              </p>
+              <p>
+                <strong>Location:</strong>
+                <span th:text="${invoice.eventLocation()}">Location</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="text-left">Description</th>
+              <th class="text-right">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <p class="font-bold text-green-800">Base Booking Fee</p>
+                <small class="text-gray-500" th:text="'Referencing Booking ID: ' + ${invoice.bookingId()}"></small>
+              </td>
+              <td class="text-right align-middle font-semibold" th:text="${#numbers.formatCurrency(invoice.baseBookingAmount())}">$0.00</td>
+            </tr>
+            <tr th:if="${invoice.additionalPackagesAmount() > 0}">
+              <td>
+                <p class="font-bold text-green-800">Additional Services & Packages</p>
+              </td>
+              <td class="text-right align-middle font-semibold" th:text="${#numbers.formatCurrency(invoice.additionalPackagesAmount())}">$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="flex flex-col items-end pt-6">
+          <div class="w-full md:w-1/3 border-t-2 border-gray-300 pt-4">
+            <div class="flex justify-between mb-2">
+              <span class="text-gray-600">Subtotal:</span>
+              <span th:text="${#numbers.formatCurrency(invoice.totalAmount())}">$0.00</span>
+            </div>
+            <div class="flex justify-between items-center py-2 bg-lime-400 px-4 rounded">
+              <span class="text-green-900 font-bold text-xl uppercase">Total Due:</span>
+              <span class="text-green-900 font-bold text-2xl" th:text="${#numbers.formatCurrency(invoice.totalAmount())}">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-20 text-center border-t border-gray-200 pt-8">
+          <p class="text-gray-500 text-sm">
+            Thank you for choosing Ventry. Please quote
+            <strong>
+              Booking #
+              <span th:text="${invoice.bookingId()}"></span>
+            </strong>
+            in all correspondence.
+          </p>
+        </div>
+      </div>
+
+      <div th:if="${invoice == null}" class="widget text-center">
+        <h2 class="text-red-600">Invoice Data Unavailable</h2>
+        <p class="mb-6">We could not retrieve the invoice for this booking ID.</p>
+        <a href="/bookings" class="button button-primary inline-block">Return to Dashboard</a>
+      </div>
+    </div>
+  </body>
+</html>
