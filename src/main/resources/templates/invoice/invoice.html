@@ -7,17 +7,65 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       @media print {
-        .no-print {
-          display: none !important;
+        @page {
+          size: auto;
+          margin: 5mm;
         }
+
         body {
           background: white !important;
           padding: 0 !important;
+          font-size: 12px;
         }
+
+        .no-print {
+          display: none !important;
+        }
+
         .widget {
+          padding: 20px !important;
+          margin: 0 !important;
+          box-shadow: none !important;
+          background: transparent !important;
           border: none !important;
-          shadow: none !important;
-          p: 0 !important;
+        }
+
+        table {
+          page-break-inside: auto;
+        }
+        tr {
+          page-break-inside: avoid;
+          page-break-after: auto;
+        }
+
+        h1 {
+          font-size: 1.5rem !important;
+        }
+        h2 {
+          font-size: 1.25rem !important;
+        }
+        h3 {
+          font-size: 1.1rem !important;
+        }
+
+        .logo .base,
+        .logo .tri,
+        h1,
+        h2,
+        h3,
+        h4,
+        strong,
+        b {
+          opacity: 1 !important;
+          transform: none !important;
+          color: #064e3b !important;
+          transition: none !important;
+        }
+
+        .bg-lime-400 {
+          background-color: #a3e635 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
         }
       }
     </style>
