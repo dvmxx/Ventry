@@ -11,6 +11,7 @@ import com.ventry.Ventry.application.exception.ParticipantNotFoundException;
 import com.ventry.Ventry.application.exception.PaymentFailedException;
 import com.ventry.Ventry.application.mapper.*;
 import com.ventry.Ventry.application.service.BookingService;
+import com.ventry.Ventry.application.service.InvoiceService;
 import com.ventry.Ventry.application.service.PaymentService;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
@@ -21,11 +22,11 @@ import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import com.ventry.Ventry.domain.event.Event;
 import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.hiking.PathDifficulty;
+import com.ventry.Ventry.domain.repository.AdditionalPackageRepository;
 import com.ventry.Ventry.domain.repository.BookingRepository;
 import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.domain.repository.EventRepository;
-import com.ventry.Ventry.presentation.ui.form.BookingForm;
-import com.ventry.Ventry.presentation.ui.mapper.BookingFormMapper;
+import com.ventry.Ventry.domain.repository.ParticipantRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ventry.Ventry.domain.payment.PaymentStatus;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -63,19 +65,16 @@ public class BookingServiceImplementation implements BookingService {
     private CheckInDtoMapper checkInDtoMapper;
 
     @Autowired
-    private ParticipantDtoMapper participantDtoMapper;
-
-    @Autowired
-    private BookingFormMapper bookingFormMapper;
-
-    @Autowired
     private PaymentService paymentService;
 
     @Autowired
-    private com.ventry.Ventry.domain.repository.ParticipantRepository participantRepository;
+    private ParticipantRepository participantRepository;
 
     @Autowired
-    private com.ventry.Ventry.domain.repository.AdditionalPackageRepository additionalPackageRepository;
+    private AdditionalPackageRepository additionalPackageRepository;
+
+    @Autowired
+    private InvoiceService invoiceService;
 
     @Transactional
     @Override
@@ -92,7 +91,7 @@ public class BookingServiceImplementation implements BookingService {
             throw new EventNotFoundException(dto.eventId());
         }
 
-        //check cap
+        // check cap
         logger.info("Checking capacity...");
         int numberOfParticipants = dto.participants().size();
         logger.info("Number of participants: {}", numberOfParticipants);
@@ -104,7 +103,6 @@ public class BookingServiceImplementation implements BookingService {
         }
         logger.info("Capacity check passed");
 
-
         // Save customer first to get ID
         logger.info("About to convert customer DTO to domain...");
         Customer customer = customerDtoMapper.toDomain(dto.customer());
@@ -113,21 +111,21 @@ public class BookingServiceImplementation implements BookingService {
         Customer savedCustomer = customerRepository.saveCustomer(customer);
         logger.info("Customer saved with ID: {}", savedCustomer.getId().value());
 
-        //create booking
+        // create booking
         Booking booking = new Booking(
                 new EventId(dto.eventId()),
                 savedCustomer.getId(),
                 LocalDateTime.now(),
-                event.getPrice()
-        );
+                event.getPrice());
 
+        // Set path if booking is for a hiking event
         if (dto.selectedPathDifficulty() != null && !dto.selectedPathDifficulty().isBlank()) {
             booking.setSelectedPathDifficulty(PathDifficulty.valueOf(dto.selectedPathDifficulty()));
         }
 
         logger.info("Booking created with customerId: {}", booking.getCustomerId().value());
 
-        //save booking
+        // save booking
         logger.info("Calling first saveBooking...");
         Booking savedBooking = bookingRepository.saveBooking(booking);
         logger.info("First save returned - Booking ID: {}, CustomerId: {}",
@@ -135,14 +133,13 @@ public class BookingServiceImplementation implements BookingService {
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
         // Create participants
-        List<Participant> participants = new java.util.ArrayList<>();
+        List<Participant> participants = new ArrayList<>();
         for (var participantDto : dto.participants()) {
             Participant participant = new Participant(
                     participantDto.firstName(),
                     participantDto.lastName(),
                     participantDto.email(),
-                    participantDto.phone()
-            );
+                    participantDto.phone());
 
             // Assign individual packages to participant
             if (participantDto.additionalPackageIds() != null) {
@@ -151,8 +148,7 @@ public class BookingServiceImplementation implements BookingService {
                     if (additionalPackage.getId() != null) {
                         participant.bookPackage(
                                 new AdditionalPackageId(packageId),
-                                additionalPackage.getPrice()
-                        );
+                                additionalPackage.getPrice());
                     }
                 }
             }
@@ -175,7 +171,8 @@ public class BookingServiceImplementation implements BookingService {
 
         // check payment status
         if (paymentResponse.status() != PaymentStatus.COMPLETED) {
-            throw new PaymentFailedException(paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
+            throw new PaymentFailedException(
+                    paymentResponse.message() + "(Transaction: " + paymentResponse.transactionId() + ")");
         }
 
         // Save participants and add them to the booking
@@ -184,7 +181,6 @@ public class BookingServiceImplementation implements BookingService {
             savedBooking.addParticipant(savedParticipant.getId());
         }
 
-
         // Update booking with participant IDs
         logger.info("Calling second saveBooking - CustomerId before save: {}",
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
@@ -192,9 +188,15 @@ public class BookingServiceImplementation implements BookingService {
         logger.info("Second save completed - CustomerId: {}",
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
-        //to dto
+        // To Dto
+        BookingDTO savedBookingDto = bookingDtoMapper.toDto(savedBooking);
+
+        // Creating invoice for booking
+        logger.info("Generating invoice for newly created booking");
+        invoiceService.createInvoice(savedBookingDto);
+
         logger.info("=== END createBooking ===");
-        return bookingDtoMapper.toDto(savedBooking);
+        return savedBookingDto;
     }
 
     @Transactional
@@ -237,18 +239,8 @@ public class BookingServiceImplementation implements BookingService {
     }
 
     @Transactional
-    @Override
-    public Long saveBooking(BookingForm bookingForm, Long eventId) {
-        bookingForm.setEventId(eventId);
-        CreateBookingDTO dto = bookingFormMapper.toDto(bookingForm);
-        BookingDTO savedBooking = createBooking(dto);
-        return savedBooking.id();
-    }
-
-    @Transactional
     public List<ParticipantDTO> findParticipantByBookingId(Long bookingId) {
-        List<Participant> participants =
-                participantRepository.findByBookingId(new BookingId(bookingId));
+        List<Participant> participants = participantRepository.findByBookingId(new BookingId(bookingId));
 
         // Map to DTOs
         return participants.stream()
@@ -263,10 +255,8 @@ public class BookingServiceImplementation implements BookingService {
                         p.getBookedPackages().stream()
                                 .map(ap -> new BookedPackageDTO(
                                         ap.packageId().value(),
-                                        ap.price()
-                                ))
-                                .toList()
-                ))
+                                        ap.price()))
+                                .toList()))
                 .toList();
     }
 
@@ -284,8 +274,7 @@ public class BookingServiceImplementation implements BookingService {
             throw new BookingNotFoundException(bookingId);
         }
 
-        Participant participant =
-                participantRepository.findById(new ParticipantId(participantId));
+        Participant participant = participantRepository.findById(new ParticipantId(participantId));
         if (participant == null || participant.getId() == null) {
             throw new ParticipantNotFoundException(participantId);
         }
@@ -302,8 +291,7 @@ public class BookingServiceImplementation implements BookingService {
             throw new BookingNotFoundException(bookingId);
         }
 
-        Participant participant =
-                participantRepository.findById(new ParticipantId(participantId));
+        Participant participant = participantRepository.findById(new ParticipantId(participantId));
         if (participant == null || participant.getId() == null) {
             throw new ParticipantNotFoundException(participantId);
         }
@@ -338,7 +326,6 @@ public class BookingServiceImplementation implements BookingService {
             checkedParticipants += bookingRepository.countParticipantsByBookingId(booking.getId());
             presentParticipants += bookingRepository.countPresentParticipantsByBookingId(booking.getId());
         }
-
 
         List<Booking> openBookingList = bookingRepository.findNotCheckedInBookingByEventId(new EventId(eventId));
         int openBookings = openBookingList.size();

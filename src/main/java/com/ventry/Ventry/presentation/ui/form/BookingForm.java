@@ -1,5 +1,6 @@
 package com.ventry.Ventry.presentation.ui.form;
 
+import com.ventry.Ventry.application.dto.event.AdditionalPackageDTO;
 import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -52,4 +53,5 @@ public class BookingForm {
     public BookingEntity toBooking() {
         return new BookingEntity();
     }
+
 }
