@@ -55,20 +55,6 @@ class AuthTokenFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    // Function for parsing the JWT out of the request header
-    private String parseJwt(HttpServletRequest request) {
-
-        // Get the header for authorization
-        String requestHeader = request.getHeader("Authorization");
-
-        // Check the header for "Bearer "
-        if (requestHeader != null && requestHeader.startsWith("Bearer ")) {
-            // Return the token
-            return requestHeader.substring(7); // "Bearer " has 7 characters
-        }
-        return null;
-    }
-
     private String parseJwtFromCookie(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
 
