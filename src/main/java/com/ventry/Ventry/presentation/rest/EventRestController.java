@@ -17,7 +17,10 @@ public class EventRestController {
     EventService eventService; //instead of repo
 
     @GetMapping("/List")
-    public List<EventDTO> getEventList() {
+    public List<EventDTO> getEventList(@RequestParam(required = false) String name) {
+        if (name != null && !name.isEmpty()) {
+            return eventService.findByName(name);
+        }
         return eventService.findAll(); //for dtos
     }
 

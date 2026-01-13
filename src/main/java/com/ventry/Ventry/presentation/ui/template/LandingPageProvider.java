@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/")
@@ -15,8 +16,13 @@ public class LandingPageProvider {
     EventService eventService;
 
     @GetMapping()
-    public String index(Model model) {
-        model.addAttribute("events", eventService.findAll().stream().limit(9).toList());
+    public String index(Model model, @RequestParam(required = false) String name) {
+        if (name != null && !name.isEmpty()) {
+            model.addAttribute("events", eventService.findByName(name));
+        } else {
+            model.addAttribute("events", eventService.findAll().stream().limit(9).toList());
+        }
+        model.addAttribute("name", name);
         return "index";
     }
 }

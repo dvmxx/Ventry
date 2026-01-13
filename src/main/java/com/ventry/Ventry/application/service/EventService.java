@@ -14,6 +14,8 @@ public interface EventService {
 
     List<EventDTO> findEventByStartDate(LocalDate date);
 
+    List<EventDTO> findByName(String name);
+
     List<EventDTO> findAll();
 
     List<String> getEventImages(EventId eventId);

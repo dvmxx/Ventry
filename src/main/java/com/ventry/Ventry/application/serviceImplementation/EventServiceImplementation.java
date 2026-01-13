@@ -74,6 +74,13 @@ public class EventServiceImplementation implements EventService {
 
     @Transactional
     @Override
+    public List<EventDTO> findByName(String name) {
+        List<Event> events = eventRepository.findByName(name);
+        return eventDtoMapper.toDtoList(events);
+    }
+
+    @Transactional
+    @Override
     public List<EventDTO> findAll() {
         List<Event> events = eventRepository.listAllEvents();
 

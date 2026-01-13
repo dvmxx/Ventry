@@ -14,4 +14,6 @@ import java.util.List;
 public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
 
     public List<EventEntity> findEventByStartDate(LocalDate startDate, Sort sort);
+
+    List<EventEntity> findByNameContainingIgnoreCase(String name);
 }

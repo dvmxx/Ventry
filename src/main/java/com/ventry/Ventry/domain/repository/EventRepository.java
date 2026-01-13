@@ -16,6 +16,8 @@ public interface EventRepository {
 
     public List<Event> findEventByStartDate(LocalDate startDate);
 
+    public List<Event> findByName(String name);
+
     public List<Event> listAllEvents();
 
     public int getAvailableCapacityForEvent(EventId eventId);

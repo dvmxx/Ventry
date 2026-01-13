@@ -69,6 +69,12 @@ public class EventRepositoryImplementation implements EventRepository {
         return eventList;
     }
 
+    @Override
+    public List<Event> findByName(String name) {
+        List<EventEntity> entityList = jpaEventRepository.findByNameContainingIgnoreCase(name);
+        return eventEntityMapper.toDomainList(entityList);
+    }
+
 
     @Override
     public List<Event> listAllEvents() {
