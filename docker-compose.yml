@@ -9,18 +9,10 @@ services:
       POSTGRES_DB: ventry # Default database name
     # Port mapping
     ports:
-      - '5432:5432'
+      - "5432:5432"
     # Volume mapping for the database
     volumes:
-      - postgres-data:/var/lib/postgresql/data
-
-  # adventurepay:
-  #   image: adventurepay:0.0.1-SNAPSHOT
-  #   container_name: adventurepay_prod
-  #   restart: unless-stopped
-  #   ports:
-  #     - '8081:8081'
-
+      - ./data:/var/lib/postgresql/data
   ventry:
     image: 10.0.40.203:5000/ventry-repository:latest
     container_name: ventry_prod
@@ -28,9 +20,6 @@ services:
     depends_on:
       - postgres
     ports:
-      - '80:8080'
+      - "80:8080"
     environment:
       SPRING_PROFILES_ACTIVE: prod
-
-volumes:
-  postgres-data:

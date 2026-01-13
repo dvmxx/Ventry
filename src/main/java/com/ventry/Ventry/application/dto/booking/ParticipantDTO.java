@@ -1,9 +1,15 @@
 package com.ventry.Ventry.application.dto.booking;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 public record ParticipantDTO(
-        String firstName,
-        String lastName,
-        boolean present,
-        boolean equipmentHandedOut,
-        boolean additionalPackageHandedOut
+    Long id,
+    String firstName,
+    String lastName,
+    String email,
+    String phone,
+    LocalDateTime checkedInAt,
+    LocalDateTime checkedOutAt,
+    List<BookedPackageDTO> bookedPackages
 ) {}

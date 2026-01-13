@@ -1,41 +1,38 @@
 package com.ventry.Ventry.infrastructure.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "participant")
 @Entity
 public class ParticipantEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long bookingId;
     private String firstName;
     private String lastName;
-    private boolean present;
-    private boolean equipmentReserved;
-    private boolean equipmentHandedOut;
-    private boolean additionalPackageReserved;
-    private boolean additionalPackageHandedOut;
+    private String email;
+    private String phone;
+    private LocalDateTime checkedInAt;
+    private LocalDateTime checkedOutAt;
 
-    public ParticipantEntity(Long id, Long bookingId, String firstName, String lastName, boolean present,
-                             boolean equipmentReserved, boolean equipmentHandedOut, boolean additionalPackageReserved,
-                             boolean additionalPackageHandedOut) {
-        this.id = id;
-        this.bookingId = bookingId;
+    @ElementCollection
+    @CollectionTable(name = "participant_booked_package", joinColumns = @JoinColumn(name = "participant_id"))
+    private List<BookedPackageEntity> bookedPackages = new ArrayList<>();
+
+    public ParticipantEntity(String firstName, String lastName, String email, String phone) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.present = present;
-        this.equipmentReserved = equipmentReserved;
-        this.equipmentHandedOut = equipmentHandedOut;
-        this.additionalPackageReserved = additionalPackageReserved;
-        this.additionalPackageHandedOut = additionalPackageHandedOut;
+        this.email = email;
+        this.phone = phone;
     }
 }

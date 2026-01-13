@@ -8,10 +8,13 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "event")
 @Entity
 public class EventEntity {
     @Id
@@ -29,15 +32,18 @@ public class EventEntity {
     private LocalTime startTime;
     private LocalTime endTime;
     private BigDecimal price;
-    private String category;
+    private Long categoryId;
     private String requirement;
     private String equipment;
-    private String additionalPackage;
-    private BigDecimal additionalPackagePrice;
+
+    @ElementCollection
+    @CollectionTable(name = "event_additional_package", joinColumns = @JoinColumn(name = "event_id"))
+    @Column(name = "additional_package_id")
+    private List<Long> additionalPackageIds = new ArrayList<>();
 
     public EventEntity(String organizer, String name, String description, int minParticipants, int maxParticipants,
-            String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-            BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
+                       String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
+                       BigDecimal price, Long categoryId, String requirement, String equipment) {
         this.organizer = organizer;
         this.name = name;
         this.description = description;
@@ -49,10 +55,8 @@ public class EventEntity {
         this.startTime = startTime;
         this.endTime = endTime;
         this.price = price;
-        this.category = category;
+        this.categoryId = categoryId;
         this.requirement = requirement;
         this.equipment = equipment;
-        this.additionalPackage = additionalPackage;
-        this.additionalPackagePrice = new BigDecimal("0.0");
     }
 }

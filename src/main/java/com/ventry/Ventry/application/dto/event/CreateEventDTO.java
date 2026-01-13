@@ -1,13 +1,12 @@
 package com.ventry.Ventry.application.dto.event;
 
-import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
-@ValidDateRange
 public record CreateEventDTO(
         @NotBlank(message = "Name is required")
         @Size(max = 100, message = "Name must be less than 100 characters")
@@ -41,8 +40,8 @@ public record CreateEventDTO(
         @PositiveOrZero(message = "Price must be zero or more")
         BigDecimal price,
 
-        @NotBlank(message = "Category is required")
-        String category,
+        @NotNull(message = "Category is required")
+        Long categoryId,
 
         @PositiveOrZero(message = "Minimum participants must be zero or more")
         int minParticipants,
@@ -56,6 +55,7 @@ public record CreateEventDTO(
         @Size(max = 500, message = "Equipment must be less than 500 characters")
         String equipment,
 
-        @Size(max = 200, message = "Additional package must be less than 200 characters")
-        String additionalPackage
+        List<Long> additionalPackageIds,
+
+        String hikingRouteId //for hiking
 ) {}

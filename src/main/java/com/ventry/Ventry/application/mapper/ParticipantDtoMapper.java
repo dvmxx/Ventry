@@ -1,17 +1,15 @@
 package com.ventry.Ventry.application.mapper;
 
-import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
-import com.ventry.Ventry.application.dto.booking.CustomerDTO;
 import com.ventry.Ventry.application.dto.booking.ParticipantDTO;
 import com.ventry.Ventry.domain.booking.Participant;
-import com.ventry.Ventry.domain.customer.Customer;
-import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.booking.ParticipantId;
+import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {AdditionalPackageDtoMapper.class})
 public interface ParticipantDtoMapper {
 
     //Domain to DTO
@@ -19,10 +17,15 @@ public interface ParticipantDtoMapper {
     List<ParticipantDTO> toDtoList(List<Participant> domainList);
 
     //DTO to domain
-    @Mapping(target = "bookingId", ignore = true)
-    @Mapping(target = "equipmentReserved", ignore = true)
-    @Mapping(target = "additionalPackageReserved", ignore = true)
     Participant toDomain(ParticipantDTO dto);
     List<Participant> toDomainList(List<ParticipantDTO> dtoList);
 
+    default Long map(ParticipantId value) {
+        return value != null ? value.value() : null;
+    }
+
+    default ParticipantId mapParticipantId(Long value) {
+        return value != null ? new ParticipantId(value) : null;
+    }
 }
+

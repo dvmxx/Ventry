@@ -8,12 +8,12 @@ public record BookingDTO(
         Long eventId,
         CustomerDTO customer,
         LocalDateTime bookingDate,
-        String paymentMethod,
         int numberOfParticipants,
-        int numberOfPackages,
+        BigDecimal bookingPrice,
         BigDecimal participantsPrice,
         BigDecimal packagesPrice,
         BigDecimal totalPrice,
         boolean checkedIn,
-        boolean checkedOut
+        boolean checkedOut,
+        String selectedPathDifficulty //for hiking
 ) {}

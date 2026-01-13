@@ -1,6 +1,7 @@
 package com.ventry.Ventry.presentation.rest;
 
 
+import com.ventry.Ventry.application.dto.user.CreateUserDTO;
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.service.UserService;
@@ -39,4 +40,10 @@ public class UserManagementRestController {
     public void deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
     }
+
+    @PostMapping
+    public UserDTO createUser(@Valid @RequestBody CreateUserDTO dto) {
+        return userService.createUser(dto);
+    }
+
 }

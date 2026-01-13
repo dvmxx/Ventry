@@ -3,6 +3,7 @@ package com.ventry.Ventry.application.mapper;
 import com.ventry.Ventry.application.dto.booking.BookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateBookingDTO;
 import com.ventry.Ventry.application.dto.booking.CreateCustomerDTO;
+import com.ventry.Ventry.application.dto.booking.CreateParticipantDTO;
 import com.ventry.Ventry.domain.booking.Booking;
 import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.customer.CustomerId;
@@ -37,11 +38,7 @@ public class BookingDtoMapperTest {
                 new EventId(10L),
                 customerId,
                 LocalDateTime.of(2025, 11, 25, 10, 30),
-                "Visa",
-                3,
-                2,
-                new BigDecimal("300.00"),
-                new BigDecimal("50")
+                new BigDecimal("300.00")
         );
         testBooking.setId(new BookingId(200L));
 
@@ -57,12 +54,27 @@ public class BookingDtoMapperTest {
                 "Österreich"
         );
 
+        CreateParticipantDTO participant1 = new CreateParticipantDTO(
+                "John",
+                "Doe",
+                "john.doe@gmail.com",
+                "+43123456789",
+                List.of(1L, 2L)
+        );
+
+        CreateParticipantDTO participant2 = new CreateParticipantDTO(
+                "Jane",
+                "Doe",
+                "jane.doe@gmail.com",
+                "+43123456789",
+                List.of(3L)
+        );
+
         createBookingDTO = new CreateBookingDTO(
                 10L,
                 customerDTO,
-                "Visa",
-                3,
-                2
+                List.of(participant1, participant2),
+                null
         );
     }
 
@@ -77,17 +89,10 @@ public class BookingDtoMapperTest {
         assertNotNull(result);
         assertEquals(200L, result.id());
         assertEquals(10L, result.eventId());
-        assertEquals("Visa", result.paymentMethod());
-        assertEquals(3, result.numberOfParticipants());
-        assertEquals(2, result.numberOfPackages());
-        assertEquals(new BigDecimal("300.00"), result.participantsPrice());
-        assertEquals(new BigDecimal("50"), result.packagesPrice());
+        assertEquals(0, result.numberOfParticipants());
 
-        //Verify calc totalPrice
-        assertEquals(new BigDecimal("350.00"), result.totalPrice());
-
-        //Customer mapping is ignored in mapper
-        assertNull(result.customer());
+        //Customer mapping load from repo
+        assertNotNull(result.customer());
     }
 
     @Test
@@ -101,13 +106,10 @@ public class BookingDtoMapperTest {
         assertNotNull(result);
         assertNull(result.getId()); //@Mapping(target = "id", ignore = true)
         assertNull(result.getBookingDate()); //@Mapping(target = "bookingDate", ignore = true)
-        assertNull(result.getParticipantsPrice()); //calced in service
-        assertNull(result.getPackagesPrice()); //calced in service
+
 
         assertEquals(new EventId(10L), result.getEventId());
-        assertEquals("Visa", result.getPaymentMethod());
-        assertEquals(3, result.getNumberOfParticipants());
-        assertEquals(2, result.getNumberOfPackages());
+        assertEquals(0, result.getNumberOfParticipants());
 
         //CustomerId mapping is ignored in mapper (set by service layer)
         assertNull(result.getCustomerId());
@@ -125,7 +127,6 @@ public class BookingDtoMapperTest {
         assertNotNull(result);
         assertEquals(2, result.size());
         assertEquals(200L, result.get(0).id());
-        assertEquals(new BigDecimal("350.00"), result.get(0).totalPrice());
     }
 
     @Test

@@ -1,20 +1,36 @@
 package com.ventry.Ventry.domain.event;
 
-public enum EventCategory {
-    HIKING("Hiking"),
-    SWIMMING("Swimming"),
-    CYCLING("Cycling"),
-    CAMPING("Camping"),
-    SKIING("Skiing"),
-    CLIMBING("Climbing");
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-    private final String displayName;
+@Data
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class EventCategory {
+    @EqualsAndHashCode.Include
+    private EventCategoryId id;
 
-    EventCategory(String displayName) {
-        this.displayName = displayName;
+    private String name;
+    private String description;
+
+    public EventCategory(EventCategoryId id, String name, String description) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
     }
 
-    public String getDisplayName() {
-        return displayName;
+    public EventCategoryId getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public boolean isEmpty() {
+        return name == null || name.isEmpty();
     }
 }

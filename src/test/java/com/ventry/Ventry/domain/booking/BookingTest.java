@@ -5,12 +5,14 @@ package com.ventry.Ventry.domain.booking;
 
 import com.ventry.Ventry.domain.booking.BookingId;
 import com.ventry.Ventry.domain.customer.CustomerId;
+import com.ventry.Ventry.domain.event.AdditionalPackageId;
 import com.ventry.Ventry.domain.event.EventId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,11 +29,7 @@ public class BookingTest {
                 new EventId(5L),
                 customerId,
                 LocalDateTime.of(2025, 12, 1, 14, 0),
-                "Mastercard",
-                4,
-                3,
-                new BigDecimal("400.00"),
-                new BigDecimal("75.00")
+                new BigDecimal("400.00")
         );
     }
 
@@ -43,11 +41,20 @@ public class BookingTest {
         assertNotNull(booking);
         assertEquals(new EventId(5L), booking.getEventId());
         assertEquals(customerId, booking.getCustomerId());
-        assertEquals("Mastercard", booking.getPaymentMethod());
-        assertEquals(4, booking.getNumberOfParticipants());
-        assertEquals(3, booking.getNumberOfPackages());
-        assertEquals(new BigDecimal("400.00"), booking.getParticipantsPrice());
-        assertEquals(new BigDecimal("75.00"), booking.getPackagesPrice());
+        assertEquals(new BigDecimal("400.00"), booking.getBookingPrice());
+    }
+
+    @Test
+    void addParticipant_Success() {
+        //Given in @BeforeEach
+        ParticipantId participantId = new ParticipantId(1L);
+
+        //When
+        booking.addParticipant(participantId);
+
+        //Then
+        assertEquals(1, booking.getNumberOfParticipants());
+        assertTrue(booking.getParticipants().contains(participantId));
     }
 
     @Test
@@ -120,51 +127,6 @@ public class BookingTest {
         assertEquals(newDate, booking.getBookingDate());
     }
 
-    @Test
-    void setPaymentMethod_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setPaymentMethod("American Express");
-
-        //Then
-        assertEquals("American Express", booking.getPaymentMethod());
-    }
-
-    @Test
-    void setNumberOfParticipants_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setNumberOfParticipants(3);
-
-        //Then
-        assertEquals(3, booking.getNumberOfParticipants());
-    }
-
-    @Test
-    void setNumberOfPackages_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setNumberOfPackages(5);
-
-        //Then
-        assertEquals(5, booking.getNumberOfPackages());
-    }
-
-    @Test
-    void setPrices_Success() {
-        //Given in @BeforeEach
-
-        //When
-        booking.setParticipantsPrice(new BigDecimal("1000.00"));
-        booking.setPackagesPrice(new BigDecimal("200.00"));
-
-        //Then
-        assertEquals(new BigDecimal("1000.00"), booking.getParticipantsPrice());
-        assertEquals(new BigDecimal("200.00"), booking.getPackagesPrice());
-    }
 
     @Test
     void createBooking_WithDefaultConstructor() {
@@ -176,5 +138,146 @@ public class BookingTest {
         assertNull(emptyBooking.getId());
         assertNull(emptyBooking.getEventId());
         assertNull(emptyBooking.getCustomerId());
+    }
+
+    @Test
+    void calculatePrice_WithMultipleParticipantsAndPackages() {
+        //Given
+        Participant participant1 = new Participant("John", "Doe", "john@test.com", "+43111");
+        participant1.bookPackage(new AdditionalPackageId(1L), new BigDecimal("20.00"));
+        participant1.bookPackage(new AdditionalPackageId(2L), new BigDecimal("15.00"));
+
+        Participant participant2 = new Participant("Jane", "Doe", "jane@test.com", "+43222");
+        participant2.bookPackage(new AdditionalPackageId(3L), new BigDecimal("10.00"));
+
+        List<Participant> participants = List.of(participant1, participant2);
+
+        //When
+        Booking.BookingPriceDetails priceDetails = booking.calculatePrice(participants);
+
+        //Then
+        // bookingPrice is 400.00 per participant, so 2 * 400.00 = 800.00
+        assertEquals(new BigDecimal("800.00"), priceDetails.participantsPrice());
+        // packages: 20 + 15 + 10 = 45.00
+        assertEquals(new BigDecimal("45.00"), priceDetails.packagesPrice());
+        // total: 800 + 45 = 845.00
+        assertEquals(new BigDecimal("845.00"), priceDetails.totalPrice());
+    }
+
+    @Test
+    void calculatePrice_WithNoPackages() {
+        //Given
+        Participant participant1 = new Participant("John", "Doe", "john@test.com", "+43111");
+        Participant participant2 = new Participant("Jane", "Doe", "jane@test.com", "+43222");
+        List<Participant> participants = List.of(participant1, participant2);
+
+        //When
+        Booking.BookingPriceDetails priceDetails = booking.calculatePrice(participants);
+
+        //Then
+        assertEquals(new BigDecimal("800.00"), priceDetails.participantsPrice());
+        assertEquals(BigDecimal.ZERO, priceDetails.packagesPrice());
+        assertEquals(new BigDecimal("800.00"), priceDetails.totalPrice());
+    }
+
+    @Test
+    void calculatePrice_EmptyParticipantList() {
+        //Given
+        List<Participant> emptyList = List.of();
+
+        //When
+        Booking.BookingPriceDetails priceDetails = booking.calculatePrice(emptyList);
+
+        //Then
+        assertEquals(new BigDecimal("0.00"), priceDetails.participantsPrice());
+        assertEquals(BigDecimal.ZERO, priceDetails.packagesPrice());
+        assertEquals(new BigDecimal("0.00"), priceDetails.totalPrice());
+    }
+
+    @Test
+    void checkInParticipant_Success() {
+        //Given
+        ParticipantId participantId = new ParticipantId(1L);
+        booking.addParticipant(participantId);
+
+        Participant participant = new Participant("John", "Doe", "john@test.com", "+43111");
+        participant.setId(participantId);
+
+        //When
+        booking.checkInParticipant(participant);
+
+        //Then
+        assertNotNull(participant.getCheckedInAt());
+    }
+
+    @Test
+    void checkInParticipant_NotInBooking_ThrowsException() {
+        //Given
+        Participant participant = new Participant("John", "Doe", "john@test.com", "+43111");
+        participant.setId(new ParticipantId(999L)); // Not in booking
+
+        //When & Then
+        assertThrows(IllegalArgumentException.class, () -> {
+            booking.checkInParticipant(participant);
+        });
+    }
+
+    @Test
+    void checkOutParticipant_Success() {
+        //Given
+        ParticipantId participantId = new ParticipantId(1L);
+        booking.addParticipant(participantId);
+
+        Participant participant = new Participant("John", "Doe", "john@test.com", "+43111");
+        participant.setId(participantId);
+        participant.checkIn();
+
+        //When
+        booking.checkOutParticipant(participant);
+
+        //Then
+        assertNotNull(participant.getCheckedOutAt());
+    }
+
+    @Test
+    void checkOutParticipant_NotInBooking_ThrowsException() {
+        //Given
+        Participant participant = new Participant("John", "Doe", "john@test.com", "+43111");
+        participant.setId(new ParticipantId(999L)); // Not in booking
+        participant.checkIn();
+
+        //When & Then
+        assertThrows(IllegalArgumentException.class, () -> {
+            booking.checkOutParticipant(participant);
+        });
+    }
+
+    @Test
+    void removeParticipant_Success() {
+        //Given
+        ParticipantId participantId = new ParticipantId(1L);
+        booking.addParticipant(participantId);
+
+        //When
+        booking.removeParticipant(participantId);
+
+        //Then
+        assertEquals(0, booking.getNumberOfParticipants());
+        assertFalse(booking.getParticipants().contains(participantId));
+    }
+
+    @Test
+    void getParticipants_ReturnsImmutableCopy() {
+        //Given
+        ParticipantId participantId = new ParticipantId(1L);
+        booking.addParticipant(participantId);
+
+        //When
+        List<ParticipantId> participants = booking.getParticipants();
+
+        //Then
+        assertThrows(UnsupportedOperationException.class, () -> {
+            participants.add(new ParticipantId(2L));
+        });
     }
 }

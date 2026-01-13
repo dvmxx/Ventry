@@ -11,8 +11,10 @@ import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
 public interface CustomerEntityMapper {
 
     @Mapping(target = "userId", ignore = true)
+    @Mapping(target = "id", ignore = true)
     CustomerEntity toEntity(Customer domain);
 
+    @Mapping(target = "id", expression = "java(mapToCustomerId(entity.getId()))")
     Customer toDomain(CustomerEntity entity);
 
     default CustomerId mapToCustomerId(Long id) {

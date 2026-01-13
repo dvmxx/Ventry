@@ -28,14 +28,28 @@
                         </label>
                         <label>
                             <span>Event category</span>
-                            <select required th:field="*{category}">
+                            <select required th:field="*{categoryId}" id="categoryId">
                                 <option value="">-</option>
                                 <option th:each="cat : ${eventCategories}"
-                                        th:text="${cat.displayName}"
-                                        th:value="${cat}">
+                                        th:text="${cat.name}"
+                                        th:value="${cat.id}">
                                 </option>
                             </select>
                         </label>
+                        <div id="hiking-route-container" class="hidden">
+                            <label>
+                                <span>Hiking route</span>
+                                <select th:field="*{hikingRouteId}" id="hiking-route-select">
+                                    <option value="">None</option>
+                                    <option th:each="route : ${hikingRoutes}"
+                                            th:text="|${route.name} - ${route.region} (${route.overallDifficulty})|"
+                                            th:value="${route.id}">
+                                    </option>
+                                </select>
+                                <small class="text-gray-500">Select a pre-defined hiking route for this event.</small>
+                            </label>
+                        </div>
+
                         <label>
                             <span>Event organizer</span>
                             <input required th:field="*{organizer}" type="text">
@@ -84,6 +98,10 @@
                                 <input min="0" required th:field="*{price}" type="number">
                             </label>
                         </div>
+                        <div id="route-visualization" class="hidden widget mt-4">
+                            <h3 class="text-sm font-semibold mb-3 text-gray-700">Route Preview</h3>
+                            <div id="route-map" class="text-sm"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -94,6 +112,7 @@
             </th:block>
 
         </form>
+        <script th:src="@{/js/hikingRouteForm.js}"></script>
     </div>
 </div>
 

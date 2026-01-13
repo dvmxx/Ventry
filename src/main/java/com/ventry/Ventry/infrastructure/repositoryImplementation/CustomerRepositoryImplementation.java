@@ -5,6 +5,8 @@ import com.ventry.Ventry.domain.repository.CustomerRepository;
 import com.ventry.Ventry.infrastructure.entity.CustomerEntity;
 import com.ventry.Ventry.infrastructure.jpa.JPACustomerRepository;
 import com.ventry.Ventry.infrastructure.mapper.CustomerEntityMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -15,6 +17,8 @@ import java.util.stream.Collectors;
 @Repository
 public class CustomerRepositoryImplementation implements CustomerRepository {
 
+    private static final Logger logger = LoggerFactory.getLogger(CustomerRepositoryImplementation.class);
+
     @Autowired
     JPACustomerRepository jpaCustomerRepository;
 
@@ -23,9 +27,15 @@ public class CustomerRepositoryImplementation implements CustomerRepository {
 
     @Override
     public Customer saveCustomer(Customer customer) {
+        logger.info("CustomerRepository.saveCustomer called");
+        logger.info("About to call customerEntityMapper.toEntity...");
         CustomerEntity customerEntity = customerEntityMapper.toEntity(customer);
+        logger.info("Entity created, about to call jpaCustomerRepository.save...");
         CustomerEntity savedEntity = jpaCustomerRepository.save(customerEntity);
-        return customerEntityMapper.toDomain(savedEntity);
+        logger.info("Entity saved, about to call mapper.toDomain...");
+        Customer result = customerEntityMapper.toDomain(savedEntity);
+        logger.info("Returning customer with ID: {}", result.getId() != null ? result.getId().value() : "null");
+        return result;
     }
 
     @Override

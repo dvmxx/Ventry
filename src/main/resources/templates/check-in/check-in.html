@@ -104,15 +104,15 @@
                             <th:block th:each="participant, iStat : *{participants}">
                                 <input class="col-span-2" type="text" th:field="*{participants[__${iStat.index}__].firstName}">
                                 <input class="col-span-2" type="text" th:field="*{participants[__${iStat.index}__].lastName}">
-                                <div class="flex justify-center">
-                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].present}">
-                                </div>
+<!--                                <div class="flex justify-center">-->
+<!--                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].present}">-->
+<!--                                </div>-->
                                 <div class="flex justify-center">
                                     <input type="checkbox">
                                 </div>
-                                <div class="flex justify-center">
-                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].additionalPackageHandedOut}">
-                                </div>
+<!--                                <div class="flex justify-center">-->
+<!--                                    <input type="checkbox" th:field="*{participants[__${iStat.index}__].additionalPackageHandedOut}">-->
+<!--                                </div>-->
                             </th:block>
                         </div>
                     </th:block>

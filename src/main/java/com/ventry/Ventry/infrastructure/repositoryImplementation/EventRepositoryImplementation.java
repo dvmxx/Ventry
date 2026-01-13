@@ -2,18 +2,19 @@ package com.ventry.Ventry.infrastructure.repositoryImplementation;
 
 import java.time.LocalDate;
 import java.util.*;
-
-import com.ventry.Ventry.infrastructure.entity.BookingEntity;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Repository;
+import java.util.stream.Collectors;
 
 import com.ventry.Ventry.domain.event.Event;
+import com.ventry.Ventry.domain.event.EventId;
 import com.ventry.Ventry.domain.repository.EventRepository;
+import com.ventry.Ventry.infrastructure.entity.BookingEntity;
 import com.ventry.Ventry.infrastructure.entity.EventEntity;
 import com.ventry.Ventry.infrastructure.jpa.JPABookingRepository;
 import com.ventry.Ventry.infrastructure.jpa.JPAEventRepository;
 import com.ventry.Ventry.infrastructure.mapper.EventEntityMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Repository;
 
 @Repository
 public class EventRepositoryImplementation implements EventRepository {
@@ -29,14 +30,24 @@ public class EventRepositoryImplementation implements EventRepository {
 
     @Override
     public Event saveEvent(Event event) {
+        // Map event to entity
+        EventEntity entity = eventEntityMapper.toEntity(event);
+
+        // Set additional package IDs
+        List<Long> packageIds = event.getAdditionalPackages().stream()
+                .map(id -> id.value())
+                .collect(Collectors.toList());
+        entity.setAdditionalPackageIds(packageIds);
+
         // Save mapped event with the jpa repository
-        EventEntity entity = jpaEventRepository.save(eventEntityMapper.toEntity(event));
+        EventEntity savedEntity = jpaEventRepository.save(entity);
+
         // return the newly created entity as a domain object
-        return eventEntityMapper.toDomain(entity);
+        return eventEntityMapper.toDomain(savedEntity);
     }
 
     @Override
-    public Event findEventById(com.ventry.Ventry.domain.event.EventId eventId) {
+    public Event findEventById(EventId eventId) {
         Optional<EventEntity> entityOptional = jpaEventRepository.findById(eventId.value());
 
         // Checking if event is present
@@ -44,8 +55,8 @@ public class EventRepositoryImplementation implements EventRepository {
             return eventEntityMapper.toDomain(entityOptional.get());
         }
 
-        // Returns an empty object if the event does not exist
-        return new Event();
+        // Returns null if the event does not exist
+        return null;
     }
 
     public List<Event> findEventByStartDate(LocalDate startDate) {
@@ -56,6 +67,12 @@ public class EventRepositoryImplementation implements EventRepository {
 
         // eventList is empty if no events are found
         return eventList;
+    }
+
+    @Override
+    public List<Event> findByName(String name) {
+        List<EventEntity> entityList = jpaEventRepository.findByNameContainingIgnoreCase(name);
+        return eventEntityMapper.toDomainList(entityList);
     }
 
 
@@ -71,7 +88,12 @@ public class EventRepositoryImplementation implements EventRepository {
     }
 
     @Override
-    public int getAvailableCapacityForEvent(com.ventry.Ventry.domain.event.EventId eventId) {
+    public int getAvailableCapacityForEvent(EventId eventId) {
+        // Return 0 if eventId is null (event not persisted yet)
+        if (eventId == null) {
+            return 0;
+        }
+
         // Get booking count
         int bookingCount = jpaBookingRepository.sumParticipantsByEventId(eventId.value());
 

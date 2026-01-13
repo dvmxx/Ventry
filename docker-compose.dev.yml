@@ -14,10 +14,21 @@ services:
     volumes:
       - ./data:/var/lib/postgresql/data
 
-#  Spring Boot applications are run from IntelliJ in Development
-#  adventurepay:
-#    image: adventurepay:0.0.1-SNAPSHOT
-#    container_name: adventurepay_dev
-#    restart: unless-stopped
-#    ports:
-#      - '9081:8081'
+  neo4j:
+    image: neo4j:5.14-community
+    container_name: neo4j_dev
+    restart: unless-stopped
+    ports:
+      - "7475:7474"  # HTTP UI
+      - "7688:7687"  # Bolt protocol
+    environment:
+      NEO4J_AUTH: neo4j/adminadmin
+      NEO4J_PLUGINS: '["apoc"]'
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+
+volumes:
+  postgres-data:
+  neo4j-data:
+  neo4j-logs:

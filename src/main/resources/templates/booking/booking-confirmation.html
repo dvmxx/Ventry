@@ -126,12 +126,6 @@
                         <div class="px-2" th:text="*{numberOfParticipants}"></div>
                         <div class="px-2" th:text="|*{participantsPrice}€|"></div>
                     </div>
-                    <div class="grid grid-cols-3 gap-4 flex justify-start items-center"
-                         th:if="*{numberOfPackages != 0}">
-                        <div class="px-2" th:text="*{event.additionalPackage}"></div>
-                        <div class="px-2" th:text="*{numberOfPackages}"></div>
-                        <div class="px-2" th:text="|*{packagesPrice}€|"></div>
-                    </div>
 
                     <hr class="mb-2 mt-2">
 

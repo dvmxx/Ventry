@@ -1,6 +1,5 @@
 package com.ventry.Ventry.presentation.ui.form;
 
-import com.ventry.Ventry.application.validation.ValidDateRange;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +15,6 @@ import java.time.LocalTime;
 @Setter
 @ToString
 @NoArgsConstructor
-@ValidDateRange
 public class EventForm {
 
     @NotBlank(message = "Name is required")
@@ -26,7 +24,6 @@ public class EventForm {
     private String location;
     private String description;
     private String organizer;
-    private String category;
 
     @PositiveOrZero(message = "Minimum participants must be zero or more")
     private int minParticipants;
@@ -50,7 +47,13 @@ public class EventForm {
     @PositiveOrZero(message = "Price must be zero or more")
     private BigDecimal price;
 
+    @NotNull(message = "Category is required")
+    private Long categoryId;
+
     private String requirement;
     private String equipment;
-    private String additionalPackage;
+
+    private java.util.List<Long> additionalPackageIds;
+
+    private String hikingRouteId; //optional hiking route selection
 }

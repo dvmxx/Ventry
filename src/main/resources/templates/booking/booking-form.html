@@ -16,63 +16,72 @@
             <th:block th:fragment="fields">
 
                 <div class="grid grid-cols-2 gap-8 mb-8">
-                    <!-- Customer Information Card -->
+                    <!-- Customer and Participants Information -->
                     <div>
+                        <!-- Customer Information -->
                         <div class="grid grid-cols-2 gap-4">
                             <label>
                                 <span>First Name</span>
-                                <input placeholder="Avery" required th:field="*{firstName}" type="text">
+                                <input placeholder="Avery" required th:field="*{customer.firstName}" type="text">
                             </label>
                             <label>
                                 <span>Last Name</span>
-                                <input placeholder="Morgan" required th:field="*{lastName}" type="text">
+                                <input placeholder="Morgan" required th:field="*{customer.lastName}" type="text">
                             </label>
                         </div>
                         <label>
                             <span>Email</span>
-                            <input placeholder="Avery.Morgan@mymail.com" required th:field="*{email}" type="text">
+                            <input placeholder="Avery.Morgan@mymail.com" required th:field="*{customer.email}" type="text">
                         </label>
                         <label>
                             <span>Phone</span>
-                            <input placeholder="+1 415 555 0132" required th:field="*{phone}" type="tel">
+                            <input placeholder="+1 415 555 0132" required th:field="*{customer.phone}" type="tel">
                         </label>
                         <label>
                             <span>Street and number</span>
-                            <input placeholder="Hochschulstraße 1" required th:field="*{address}" type="text">
+                            <input placeholder="Hochschulstraße 1" required th:field="*{customer.address}" type="text">
                         </label>
                         <div class="grid grid-cols-2 gap-4">
                             <label>
                                 <span>City</span>
-                                <input placeholder="Dornbirn" required th:field="*{city}" type="text">
+                                <input placeholder="Dornbirn" required th:field="*{customer.city}" type="text">
                             </label>
                             <label>
                                 <span>Zipcode</span>
-                                <input placeholder="6850" required th:field="*{zip}" type="number">
+                                <input placeholder="6850" required th:field="*{customer.zip}" type="number">
                             </label>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <label>
                                 <span>State</span>
-                                <input placeholder="Vorarlberg" required th:field="*{state}" type="text">
+                                <input placeholder="Vorarlberg" required th:field="*{customer.state}" type="text">
                             </label>
                             <label>
                                 <span>Country</span>
-                                <input placeholder="Austria" required th:field="*{country}" type="text">
+                                <input placeholder="Austria" required th:field="*{customer.country}" type="text">
                             </label>
+                        </div>
+                        <!-- Participants Section -->
+                        <div id="participants-section">
+                            <h3>Participants</h3>
+                            <div id="participants-list">
+                                <!-- Participant row will be inserted here -->
+                            </div>
+                            <button type="button" id="add-participant-btn" class="btn btn-sm btn-outline mt-4">
+                                <svg class="size-6 text-purple-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Add Participant</span>
+                            </button>
                         </div>
                     </div>
 
+                    <!-- Event Details and Booking Summary -->
                     <div>
                         <!-- Event Details Card -->
                         <div class="row-span-5 mb-8">
                             <h3>About this event</h3>
-                            <div class="flex py-2 items-center border-b border-pink-100">
-                                <svg class="size-6 text-pink-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M6 6h.008v.008H6V6Z" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <div class="px-2 text-gray-700" th:text="*{eventCategory}"></div>
-                            </div>
+                            <!-- Event category removed - would need lookup to display name from ID -->
                             <div class="flex py-2 items-center border-b border-pink-100">
                                 <svg class="size-6 text-purple-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" stroke-linecap="round" stroke-linejoin="round"/>
@@ -107,21 +116,6 @@
                                     <div class="px-2 text-gray-700" th:text="*{eventLocation}"></div>
                                 </div>
                             </div>
-                            <div class="py-2 border-t border-pink-100">
-                                <h4>Requirements</h4>
-                                <div class="text-gray-700" th:text="*{eventRequirement}" th:unless="*{eventRequirement == '' || eventRequirement == null}"></div>
-                                <div class="text-green-600" th:if="*{eventRequirement == '' || eventRequirement == null}">
-                                    No
-                                    requirements
-                                </div>
-                            </div>
-                            <div class="py-2 border-t border-pink-100">
-                                <h4>Needed equipment</h4>
-                                <div class="text-gray-700" th:text="*{eventEquipment}" th:unless="*{eventEquipment == '' || eventEquipment == null}"></div>
-                                <div class="text-green-600" th:if="*{eventEquipment == '' || eventEquipment == null}">No
-                                    equipment needed
-                                </div>
-                            </div>
                         </div>
 
                         <!-- Pricing Card -->
@@ -138,55 +132,130 @@
                                     <div class="px-2 font-semibold text-gray-700">Participants</div>
                                     <div class="px-2 text-xs text-gray-500" th:text="|(*{eventFreeParticipants} available)|"></div>
                                 </div>
-                                <input min="0" oninput="calculateTotal()" placeholder="1" required th:field="*{participants}" type="number">
+                                <div class="px-2" id="participant-count">0</div>
                                 <div class="px-2 text-gray-700" th:text="| *{eventPrice}€ |"></div>
-                                <div class="px-2 font-bold text-pink-600" id="participantPrice" th:text="| *{participantPrice}€ |"></div>
+                                <div class="px-2 font-bold text-pink-600" id="participant-price">0.00€</div>
                             </div>
-                            <div class="grid grid-cols-4 gap-4 flex justify-start items-center mb-4" th:if="*{eventAdditionalPackagePrice != 0}">
-                                <div class="px-2 font-semibold text-gray-700" th:text="*{eventAdditionalPackage}"></div>
-                                <input class="border-2 border-pink-200 focus:border-pink-400 rounded-lg px-3 py-2 text-center focus:outline-none transition-colors" min="0" oninput="calculateTotal()" placeholder="1" th:field="*{additionalPackageAmount}" type="number">
-                                <div class="px-2 text-gray-700" th:text="| *{eventAdditionalPackagePrice}€ |"></div>
-                                <div class="px-2 font-bold text-pink-600" id="packagePrice" th:text="| *{packagePrice}€ |"></div>
+
+                            <!-- Additional Packages Section -->
+                            <div id="additional-packages-section">
+                                <div th:each="pkg : ${additionalPackages}" class="grid grid-cols-4 gap-4 flex justify-start items-center mb-4">
+                                    <div class="px-2 font-semibold text-gray-700" th:text="${pkg.name}"></div>
+                                    <input type="checkbox" th:id="'package_' + ${pkg.id}" th:value="${pkg.id}" onchange="calculateTotal()">
+                                    <div class="px-2 text-gray-700" th:text="| ${pkg.price}€ |"></div>
+                                    <div class="px-2 font-bold text-pink-600" th:id="'package_price_' + ${pkg.id}">0.00€</div>
+                                </div>
                             </div>
+
 
                             <hr class="mb-4 mt-4 border-pink-200">
 
                             <div class="grid grid-cols-2 gap-4 flex items-center">
                                 <div class="text-2xl font-bold text-gray-800 ml-2 flex justify-start">Total</div>
-                                <div class="text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text mr-2 flex justify-end leading-tight pb-1" id="price" th:text="|*{price}€|"></div>
+                                <div class="text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text mr-2 flex justify-end leading-tight pb-1" id="total-price">0.00€</div>
                             </div>
 
                             <input id="eventPrice" th:value="*{eventPrice}" type="hidden">
-                            <input id="eventAdditionalPackagePrice" th:value="*{eventAdditionalPackagePrice}" type="hidden">
                         </div>
                     </div>
                 </div>
             </th:block>
         </form>
 
-        <script>
-            function calculateTotal() {
-                const participants = parseInt(document.getElementById('participants').value) || 0;
-                const additionalPackageAmountInput = document.getElementById('additionalPackageAmount');
-                const additionalPackageAmount = additionalPackageAmountInput ? parseInt(additionalPackageAmountInput.value) || 0 : 0;
-                const eventPrice = parseFloat(document.getElementById('eventPrice').value) || 0;
-                const eventAdditionalPackagePrice = parseFloat(document.getElementById('eventAdditionalPackagePrice').value) || 0;
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            const additionalPackages = /*[[${additionalPackages}]]*/ [];
+            let participantIndex = 0;
 
-                const participantPrice = (participants * eventPrice);
-                const packagePrice = (additionalPackageAmount * eventAdditionalPackagePrice);
-                const price = participantPrice + packagePrice;
+            document.getElementById('add-participant-btn').addEventListener('click', () => {
+                addParticipant();
+            });
 
-                document.getElementById('participantPrice').textContent = participantPrice.toFixed(2) + '€';
+            function addParticipant() {
+                const participantsList = document.getElementById('participants-list');
+                const participantRow = document.createElement('div');
+                participantRow.classList.add('participant-row', 'grid', 'grid-cols-2', 'gap-4', 'mb-4');
+                participantRow.setAttribute('data-index', participantIndex);
 
-                const packagePriceElement = document.getElementById('packagePrice');
-                if (packagePriceElement) {
-                    packagePriceElement.textContent = packagePrice.toFixed(2) + '€';
-                }
+                let packagesHtml = '';
+                additionalPackages.forEach(pkg => {
+                    packagesHtml += `
+                        <div class="flex items-center">
+                            <input type="checkbox" id="participant_${participantIndex}_package_${pkg.id}" name="participants[${participantIndex}].selectedPackages" value="${pkg.id}" onchange="calculateTotal()">
+                            <label for="participant_${participantIndex}_package_${pkg.id}" class="ml-2">${pkg.name} (${pkg.price}€)</label>
+                        </div>
+                    `;
+                });
 
-                document.getElementById('price').textContent = price.toFixed(2) + '€';
+                participantRow.innerHTML = `
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" name="participants[${participantIndex}].firstName" placeholder="John" required>
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" name="participants[${participantIndex}].lastName" placeholder="Doe" required>
+                    </div>
+                    <div class="col-span-2">
+                        <label>Additional Packages</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${packagesHtml}
+                        </div>
+                    </div>
+                    <div class="col-span-2 flex justify-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeParticipant(this)">
+                            Remove
+                        </button>
+                    </div>
+                `;
+
+                participantsList.appendChild(participantRow);
+                participantIndex++;
+                calculateTotal();
             }
-        </script>
-    </div>
-</div>
 
-</html>
+            function removeParticipant(button) {
+                button.closest('.participant-row').remove();
+                calculateTotal();
+            }
+
+            function calculateTotal() {
+                const eventPrice = parseFloat(document.getElementById('eventPrice').value) || 0;
+                let totalParticipants = document.querySelectorAll('.participant-row').length;
+                let totalParticipantPrice = totalParticipants * eventPrice;
+
+                document.getElementById('participant-count').textContent = totalParticipants;
+                document.getElementById('participant-price').textContent = totalParticipantPrice.toFixed(2) + '€';
+
+                let totalPackagesPrice = 0;
+
+                // Additional packages
+                document.querySelectorAll('input[type="checkbox"][id^="package_"]').forEach(checkbox => {
+                    const pkgId = checkbox.value;
+                    const pkgPriceElement = document.getElementById(`package_price_${pkgId}`);
+                    const pkg = additionalPackages.find(p => p.id == pkgId);
+                    if (checkbox.checked) {
+                        totalPackagesPrice += pkg.price;
+                        pkgPriceElement.textContent = pkg.price.toFixed(2) + '€';
+                    } else {
+                        pkgPriceElement.textContent = '0.00€';
+                    }
+                });
+
+                document.querySelectorAll('input[type="checkbox"][id^="participant_"]').forEach(checkbox => {
+                    if (checkbox.checked) {
+                        const pkgId = checkbox.value;
+                        const pkg = additionalPackages.find(p => p.id == pkgId);
+                        totalPackagesPrice += pkg.price;
+                    }
+                });
+                
+                const totalPrice = totalParticipantPrice + totalPackagesPrice;
+                document.getElementById('total-price').textContent = totalPrice.toFixed(2) + '€';
+            }
+            
+            // Add one participant by default
+            addParticipant();
+            /*]]>*/
+        </script>
+

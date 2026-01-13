@@ -1,17 +1,18 @@
 package com.ventry.Ventry.domain.event;
 
+import com.ventry.Ventry.domain.hiking.HikingRouteId;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
-@NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Event {
     @EqualsAndHashCode.Include
@@ -29,15 +30,15 @@ public class Event {
     private LocalTime startTime;
     private LocalTime endTime;
     private BigDecimal price;
-    private String category;
+    private EventCategoryId categoryId;
     private String requirement;
     private String equipment;
-    private String additionalPackage;
-    private BigDecimal additionalPackagePrice;
+    private List<AdditionalPackageId> additionalPackages;
+    private HikingRouteId hikingRouteId; //only for hiking events
 
     public Event(String organizer, String name, String description, int minParticipants, int maxParticipants,
-            String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
-            BigDecimal price, String category, String requirement, String equipment, String additionalPackage) {
+                 String location, LocalDate startDate, LocalDate endDate, LocalTime startTime, LocalTime endTime,
+                 BigDecimal price, EventCategoryId categoryId, String requirement, String equipment) {
         this.organizer = organizer;
         this.name = name;
         this.description = description;
@@ -49,14 +50,32 @@ public class Event {
         this.startTime = startTime;
         this.endTime = endTime;
         this.price = price;
-        this.category = category;
+        this.categoryId = categoryId;
         this.requirement = requirement;
         this.equipment = equipment;
-        this.additionalPackage = additionalPackage;
+        this.additionalPackages = new ArrayList<>();
+    }
+
+    public void addAdditionalPackage(AdditionalPackageId additionalPackageId) {
+        this.additionalPackages.add(additionalPackageId);
+    }
+
+    public void removeAdditionalPackage(AdditionalPackageId additionalPackageId) {
+        this.additionalPackages.remove(additionalPackageId);
+    }
+
+    public List<AdditionalPackageId> getAdditionalPackages() {
+        return List.copyOf(this.additionalPackages);
     }
 
     // Method for turning date and time into human readable string
     public String calculateEventDuration() {
+        // Return default if any date/time is null
+        if (this.startDate == null || this.startTime == null ||
+                this.endDate == null || this.endTime == null) {
+            return "N/A";
+        }
+
         LocalDateTime startDateTime = LocalDateTime.of(this.startDate, this.startTime);
         LocalDateTime endDateTime = LocalDateTime.of(this.endDate, this.endTime);
 
@@ -95,4 +114,5 @@ public class Event {
     public boolean isEmpty() {
         return name.isEmpty();
     }
+
 }

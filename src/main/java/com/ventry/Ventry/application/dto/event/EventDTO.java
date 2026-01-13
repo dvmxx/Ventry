@@ -17,14 +17,15 @@ public record EventDTO(
         LocalTime startTime,
         LocalTime endTime,
         BigDecimal price,
-        String category,
+        Long categoryId,
+        String categoryName,
         int minParticipants,
         int maxParticipants,
         int availablePlaces,
         String duration,
         String requirement,
         String equipment,
-        String additionalPackage,
-        BigDecimal additionalPackagePrice,
-        List<String> images
+        List<Long> additionalPackageIds,
+        List<String> images,
+        String hikingRouteId //for hiking
 ) {};

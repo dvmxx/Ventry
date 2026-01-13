@@ -24,6 +24,7 @@ public abstract class CheckInDtoMapper {
     //Domain to DTO
     @Mapping(target = "firstName", source = "customerId", qualifiedByName = "getCustomerFirstName")
     @Mapping(target = "lastName", source = "customerId", qualifiedByName = "getCustomerLastName")
+    @Mapping(target = "numberOfPackages", ignore = true)
     public abstract CheckInBookingDTO toDto(Booking domain);
     public abstract List<CheckInBookingDTO> toDtoList(List<Booking> domain);
 

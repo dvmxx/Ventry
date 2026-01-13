@@ -8,14 +8,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
-
+import com.ventry.Ventry.application.exception.EventNotFoundException;
+import com.ventry.Ventry.application.exception.InvalidDateRangeException;
 import com.ventry.Ventry.application.dto.event.CreateEventDTO;
 import com.ventry.Ventry.application.dto.event.EventDTO;
 import com.ventry.Ventry.application.mapper.EventDtoMapper;
@@ -29,24 +30,24 @@ import com.ventry.Ventry.domain.repository.EventRepository;
 public class EventServiceImplementation implements EventService {
 
     @Autowired
-    private final ResourcePatternResolver resourceResolver;
-
-    @Autowired
     private EventRepository eventRepository;
 
     @Autowired
     private EventDtoMapper eventDtoMapper;
 
-    @Autowired
-    public EventServiceImplementation(ResourcePatternResolver resourceResolver) {
-        this.resourceResolver = resourceResolver;
-    }
-
     @Transactional
     @Override
     public EventDTO createEvent(CreateEventDTO dto) {
+        if (dto.endDate() != null && dto.startDate() != null && dto.endDate().isBefore(dto.startDate())) {
+            throw new InvalidDateRangeException("End date must be on or after start date");
+        }
         // DTO to Domain
         Event event = eventDtoMapper.toDomain(dto);
+
+        // Optional hiking route if provided
+        if (dto.hikingRouteId() != null && !dto.hikingRouteId().isBlank()) {
+            event.setHikingRouteId(HikingRouteId.of(dto.hikingRouteId()));
+        }
 
         // Save
         Event savedEvent = eventRepository.saveEvent(event);
@@ -60,8 +61,8 @@ public class EventServiceImplementation implements EventService {
     @Override
     public EventDTO findEventById(Long eventId) {
         Event event = eventRepository.findEventById(new EventId(eventId));
-        if (event.getId() == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        if (event == null || event.getId() == null) {
+            throw new EventNotFoundException(eventId);
         }
 
         return eventDtoMapper.toDto(event);
@@ -77,6 +78,13 @@ public class EventServiceImplementation implements EventService {
 
     @Transactional
     @Override
+    public List<EventDTO> findByName(String name) {
+        List<Event> events = eventRepository.findByName(name);
+        return eventDtoMapper.toDtoList(events);
+    }
+
+    @Transactional
+    @Override
     public List<EventDTO> findAll() {
         List<Event> events = eventRepository.listAllEvents();
 
@@ -85,53 +93,33 @@ public class EventServiceImplementation implements EventService {
 
     @Override
     public List<String> getEventImages(EventId eventId) {
-        String pattern = "classpath:static/uploads/events/" + eventId.value() + "/*.{jpg,jpeg,png,gif,webp}";
-
-        try {
-            Resource[] resources = resourceResolver.getResources(pattern);
-
-            if (resources.length == 0) {
-                return new ArrayList<>();
-            }
-            return Arrays.stream(resources)
-                    .map(resource -> {
-                        String fileName = resource.getFilename();
-                        return "/uploads/events/" + eventId.value() + "/" + fileName;
-                    })
-                    .collect(Collectors.toList());
-
-        } catch (IOException e) {
-            System.err.println("Error reading static resources from classpath: " + e.getMessage());
+        // Return empty list if eventId is null (event not persisted yet)
+        if (eventId == null) {
             return new ArrayList<>();
         }
-        // File uploadsDir = new File("src/main/resources/static/uploads/events/" +
-        // eventId.value());
 
-        // if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
-        // return new ArrayList<>();
-        // }
+        File uploadsDir = new File("src/main/resources/static/uploads/events/" + eventId.value());
 
-        // File[] files = uploadsDir.listFiles((dir, name) -> {
-        // String lowerName = name.toLowerCase();
-        // return lowerName.endsWith(".jpg") ||
-        // lowerName.endsWith(".jpeg") ||
-        // lowerName.endsWith(".png") ||
-        // lowerName.endsWith(".gif") ||
-        // lowerName.endsWith(".webp");
-        // });
+        if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
+            return new ArrayList<>();
+        }
 
-        // if (files == null || files.length == 0) {
-        // return new ArrayList<>();
-        // }
+        File[] files = uploadsDir.listFiles((dir, name) -> {
+            String lowerName = name.toLowerCase();
+            return lowerName.endsWith(".jpg") ||
+                    lowerName.endsWith(".jpeg") ||
+                    lowerName.endsWith(".png") ||
+                    lowerName.endsWith(".gif") ||
+                    lowerName.endsWith(".webp");
+        });
 
-        // return Arrays.stream(files)
-        // .map(file -> "/uploads/events/" + eventId.value() + "/" + file.getName())
-        // .collect(Collectors.toList());
-    }
+        if (files == null || files.length == 0) {
+            return new ArrayList<>();
+        }
 
-    @Override
-    public EventCategory[] getEventCategories() {
-        return EventCategory.values();
+        return Arrays.stream(files)
+                .map(file -> "/uploads/events/" + eventId.value() + "/" + file.getName())
+                .collect(Collectors.toList());
     }
 
 }
