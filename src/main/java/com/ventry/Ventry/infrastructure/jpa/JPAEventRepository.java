@@ -15,4 +15,8 @@ public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
     public List<EventEntity> findEventByStartDate(LocalDate startDate, Sort sort);
 
     List<EventEntity> findByNameContainingIgnoreCase(String name);
+
+    List<EventEntity> findByNameContainingIgnoreCaseAndPriceLessThanEqual(String name, Double price);
+
+    List<EventEntity> findByPriceLessThanEqual(Double price);
 }

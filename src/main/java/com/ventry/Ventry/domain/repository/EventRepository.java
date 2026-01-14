@@ -20,5 +20,9 @@ public interface EventRepository {
 
     public List<Event> listAllEvents();
 
+    public List<Event> findByNameAndPriceLessThanEqual(String name, Double price);
+
+    public List<Event> findByPriceLessThanEqual(Double price);
+
     public int getAvailableCapacityForEvent(EventId eventId);
 }

@@ -20,9 +20,9 @@ public class EventRestController {
     @GetMapping("/List")
     public List<EventDTO> getEventList(@RequestParam(required = false) String name) {
         if (name != null && !name.isEmpty()) {
-            return eventService.findByName(name);
+            return eventService.findByName(name, null);
         }
-        return eventService.findAll(); // for dtos
+        return eventService.findAll(null); // for dtos
     }
 
     @GetMapping("/{id}")

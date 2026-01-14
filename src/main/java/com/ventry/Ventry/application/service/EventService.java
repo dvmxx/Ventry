@@ -14,9 +14,11 @@ public interface EventService {
 
     List<EventDTO> findEventByStartDate(LocalDate date);
 
-    List<EventDTO> findByName(String name);
+    List<EventDTO> findByName(String name, Double maxPrice);
 
-    List<EventDTO> findAll();
+    List<EventDTO> findAll(Double maxPrice);
+
+    List<EventDTO> findAllFiltered(String name, Double maxPrice);
 
     List<String> getEventImages(EventId eventId);
 }

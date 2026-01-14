@@ -88,6 +88,18 @@ public class EventRepositoryImplementation implements EventRepository {
     }
 
     @Override
+    public List<Event> findByNameAndPriceLessThanEqual(String name, Double price) {
+        List<EventEntity> entityList = jpaEventRepository.findByNameContainingIgnoreCaseAndPriceLessThanEqual(name, price);
+        return eventEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
+    public List<Event> findByPriceLessThanEqual(Double price) {
+        List<EventEntity> entityList = jpaEventRepository.findByPriceLessThanEqual(price);
+        return eventEntityMapper.toDomainList(entityList);
+    }
+
+    @Override
     public int getAvailableCapacityForEvent(EventId eventId) {
         // Return 0 if eventId is null (event not persisted yet)
         if (eventId == null) {

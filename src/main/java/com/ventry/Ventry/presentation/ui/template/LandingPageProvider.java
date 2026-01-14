@@ -16,13 +16,12 @@ public class LandingPageProvider {
     EventService eventService;
 
     @GetMapping()
-    public String index(Model model, @RequestParam(required = false) String name) {
-        if (name != null && !name.isEmpty()) {
-            model.addAttribute("events", eventService.findByName(name));
-        } else {
-            model.addAttribute("events", eventService.findAll().stream().limit(9).toList());
-        }
+    public String index(Model model,
+                        @RequestParam(required = false) String name,
+                        @RequestParam(required = false) Double maxPrice) {
+        model.addAttribute("events", eventService.findAllFiltered(name, maxPrice).stream().limit(9).toList());
         model.addAttribute("name", name);
+        model.addAttribute("maxPrice", maxPrice);
         return "index";
     }
 }
