@@ -14,8 +14,8 @@ public class UserTest {
         user = new User(
                 "johndoe",
                 "securePassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_USER
         );
@@ -137,8 +137,8 @@ public class UserTest {
         User admin = new User(
                 "admin",
                 "adminPass",
-                "Admin",
                 "User",
+                "Admin",
                 "admin@example.com",
                 UserRole.ROLE_ADMINISTRATOR
         );
@@ -154,8 +154,8 @@ public class UserTest {
         User backofficeUser = new User(
                 "backoffice",
                 "backofficePass",
-                "Back",
                 "Office",
+                "Back",
                 "backoffice@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -171,8 +171,8 @@ public class UserTest {
         User frontofficeUser = new User(
                 "frontoffice",
                 "frontofficePass",
-                "Front",
                 "Office",
+                "Front",
                 "frontoffice@example.com",
                 UserRole.ROLE_FRONTOFFICE
         );
@@ -189,8 +189,8 @@ public class UserTest {
         User otherUser = new User(
                 "differentUsername",
                 "differentPassword",
-                "Different",
                 "User",
+                "Different",
                 "different@example.com",
                 UserRole.ROLE_USER
         );
@@ -207,8 +207,8 @@ public class UserTest {
         User otherUser = new User(
                 "johndoe",
                 "securePassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_USER
         );
@@ -225,8 +225,8 @@ public class UserTest {
         User otherUser = new User(
                 "differentUsername",
                 "differentPassword",
-                "Different",
                 "User",
+                "Different",
                 "different@example.com",
                 UserRole.ROLE_USER
         );

@@ -51,8 +51,8 @@ public class UserServiceImplementationTest {
         testUser = new User(
                 "johndoe",
                 "encodedPassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_USER
         );
@@ -162,8 +162,8 @@ public class UserServiceImplementationTest {
         User user2 = new User(
                 "janedoe",
                 "encodedPassword456",
-                "Jane",
                 "Doe",
+                "Jane",
                 "jane.doe@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -218,8 +218,8 @@ public class UserServiceImplementationTest {
         User updatedUser = new User(
                 "johndoe",
                 "encodedPassword123",
-                "Jane",
                 "Smith",
+                "Jane",
                 "jane.smith@example.com",
                 UserRole.ROLE_ADMINISTRATOR
         );
@@ -281,8 +281,8 @@ public class UserServiceImplementationTest {
         User updatedUser = new User(
                 "johndoe",
                 "encodedPassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_ADMINISTRATOR
         );
@@ -324,8 +324,8 @@ public class UserServiceImplementationTest {
         User updatedUser = new User(
                 "johndoe",
                 "encodedPassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -367,8 +367,8 @@ public class UserServiceImplementationTest {
         User updatedUser = new User(
                 "johndoe",
                 "encodedPassword123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_FRONTOFFICE
         );

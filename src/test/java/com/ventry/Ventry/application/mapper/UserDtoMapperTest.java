@@ -26,8 +26,8 @@ public class UserDtoMapperTest {
         testUser = new User(
                 "johndoe",
                 "password123",
-                "John",
                 "Doe",
+                "John",
                 "john.doe@example.com",
                 UserRole.ROLE_USER
         );
@@ -55,8 +55,8 @@ public class UserDtoMapperTest {
         User userWithoutId = new User(
                 "janedoe",
                 "password456",
-                "Jane",
                 "Doe",
+                "Jane",
                 "jane.doe@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -78,8 +78,8 @@ public class UserDtoMapperTest {
         User adminUser = new User(
                 "admin",
                 "adminPassword",
-                "Admin",
                 "User",
+                "Admin",
                 "admin@example.com",
                 UserRole.ROLE_ADMINISTRATOR
         );
@@ -100,8 +100,8 @@ public class UserDtoMapperTest {
         User backofficeUser = new User(
                 "backoffice",
                 "backofficePassword",
-                "Back",
                 "Office",
+                "Back",
                 "backoffice@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -122,8 +122,8 @@ public class UserDtoMapperTest {
         User frontofficeUser = new User(
                 "frontoffice",
                 "frontofficePassword",
-                "Front",
                 "Office",
+                "Front",
                 "frontoffice@example.com",
                 UserRole.ROLE_FRONTOFFICE
         );
@@ -144,8 +144,8 @@ public class UserDtoMapperTest {
         User user2 = new User(
                 "janedoe",
                 "password456",
-                "Jane",
                 "Doe",
+                "Jane",
                 "jane.doe@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
@@ -195,5 +195,18 @@ public class UserDtoMapperTest {
 
         // Then
         assertEquals("John Doe", fullName);
+    }
+
+    @Test
+    void debug_CheckFieldMapping() {
+        // Given
+        User testUser = new User(
+                "johndoe",
+                "password123",
+                "Doe",
+                "John",
+                "john.doe@example.com",
+                UserRole.ROLE_USER
+        );
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,15 +24,21 @@ public class UserRepositoryImplementationTest {
 
     private User testUser;
 
+    private String testUsername;
+    private String testEmail;
+
     @BeforeEach
     void init() {
         // Given
+        String uniqueId = UUID.randomUUID().toString().substring(0, 8);
+        this.testUsername = "testuser_" + uniqueId; //unique because duplicates
+        this.testEmail = "test." + uniqueId + "@example.com";
         testUser = new User(
-                "testuser",
+                testUsername,
                 "password123",
-                "Test",
                 "User",
-                "test.user@example.com",
+                "Test",
+                testEmail, //unique because duplicates
                 UserRole.ROLE_USER
         );
     }
@@ -46,11 +53,11 @@ public class UserRepositoryImplementationTest {
         // Then
         assertNotNull(savedUser);
         assertNotNull(savedUser.getId());
-        assertEquals("testuser", savedUser.getUsername());
+        assertEquals(testUsername, savedUser.getUsername());
         assertEquals("password123", savedUser.getPassword());
         assertEquals("Test", savedUser.getFirstName());
         assertEquals("User", savedUser.getLastName());
-        assertEquals("test.user@example.com", savedUser.getEmail());
+        assertEquals(testEmail, savedUser.getEmail());
         assertEquals(UserRole.ROLE_USER, savedUser.getRole());
     }
 
@@ -66,9 +73,9 @@ public class UserRepositoryImplementationTest {
         // Then
         assertTrue(foundUser.isPresent());
         assertEquals(userId, foundUser.get().getId());
-        assertEquals("testuser", foundUser.get().getUsername());
-        assertEquals("Test", foundUser.get().getFirstName());
-        assertEquals("User", foundUser.get().getLastName());
+        assertEquals(testUser.getUsername(), foundUser.get().getUsername());
+        assertEquals(testUser.getFirstName(), foundUser.get().getFirstName());
+        assertEquals(testUser.getLastName(), foundUser.get().getLastName());
     }
 
     @Test
@@ -86,15 +93,15 @@ public class UserRepositoryImplementationTest {
     @Test
     void findByUsername_Success() {
         // Given
-        userRepository.save(testUser);
+        User savedUser = userRepository.save(testUser);
 
         // When
-        Optional<User> foundUser = userRepository.findByUsername("testuser");
+        Optional<User> foundUser = userRepository.findByUsername(savedUser.getUsername());
 
         // Then
         assertTrue(foundUser.isPresent());
-        assertEquals("testuser", foundUser.get().getUsername());
-        assertEquals("test.user@example.com", foundUser.get().getEmail());
+        assertEquals(savedUser.getUsername(), foundUser.get().getUsername());
+        assertEquals(savedUser.getEmail(), foundUser.get().getEmail());
     }
 
     @Test
@@ -114,12 +121,13 @@ public class UserRepositoryImplementationTest {
         // Given
         userRepository.save(testUser);
 
+        String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         User user2 = new User(
-                "anotheruser",
+                "anotheruser" + uniqueId,
                 "password456",
-                "Another",
                 "User",
-                "another.user@example.com",
+                "Another",
+                "another.user." + uniqueId + "@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
         userRepository.save(user2);
@@ -195,12 +203,13 @@ public class UserRepositoryImplementationTest {
     @Test
     void save_WithAdministratorRole_Success() {
         // Given
+        String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         User adminUser = new User(
-                "admin",
+                "admin" + uniqueId,
                 "adminPassword",
-                "Admin",
                 "User",
-                "admin@example.com",
+                "Admin",
+                "admin." + uniqueId + "@example.com",
                 UserRole.ROLE_ADMINISTRATOR
         );
 
@@ -215,12 +224,13 @@ public class UserRepositoryImplementationTest {
     @Test
     void save_WithBackofficeRole_Success() {
         // Given
+        String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         User backofficeUser = new User(
-                "backoffice",
+                "backoffice" + uniqueId,
                 "backofficePassword",
-                "Backoffice",
                 "User",
-                "backoffice@example.com",
+                "Backoffice",
+                "backoffice." + uniqueId + "@example.com",
                 UserRole.ROLE_BACKOFFICE
         );
 
@@ -235,12 +245,13 @@ public class UserRepositoryImplementationTest {
     @Test
     void save_WithFrontofficeRole_Success() {
         // Given
+        String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         User frontofficeUser = new User(
-                "frontoffice",
+                "frontoffice" + uniqueId,
                 "frontofficePassword",
-                "Frontoffice",
                 "User",
-                "frontoffice@example.com",
+                "Frontoffice",
+                "frontoffice." + uniqueId + "@example.com",
                 UserRole.ROLE_FRONTOFFICE
         );
 
