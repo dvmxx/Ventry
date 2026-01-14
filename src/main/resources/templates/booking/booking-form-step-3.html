@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
+  <title>Booking - Step 3</title>
+  <div th:fragment="content">
+    <div class="wrapper py-10">
+      <header class="flex justify-between items-start mb-8">
+        <hgroup>
+          <h1>Create a Booking</h1>
+          <p>Fill in the details to create a new booking</p>
+        </hgroup>
+      </header>
+      <div class="grid grid-cols-3 gap-8">
+        <form class="widget col-span-2" th:action="@{/bookings/create/{id}/finish(id=${eventSummary.id})}" th:object="${bookingForm}" method="post">
+          <h3>Invoice & Payment</h3>
+          <p class="mb-6 text-gray-600">Please review your details before finishing.</p>
+
+          <div class="border-t border-pink-100 mb-8">
+            <h4 class="text-lg font-semibold mb-4 border-b pb-2">Booking Overview</h4>
+
+            <div class="flex justify-between py-2 border-b border-pink-100">
+              <span>
+                Participants (
+                <span th:text="${bookingForm.participants.size()}">0</span>
+                &times;
+                <span th:text="${eventSummary.price + '€'}">0</span>
+                )
+              </span>
+              <span class="font-medium" th:text="${bookingForm.participants.size() * eventSummary.price + '€'}">0</span>
+            </div>
+
+            <div th:each="summary : ${packageSummaries}">
+              <div class="flex justify-between py-2 border-b border-pink-100">
+                <span>
+                  <span th:text="${summary.name}">Package</span>
+                  (
+                  <span th:text="${summary.quantity}">0</span>
+                  &times;
+                  <span th:text="${summary.unitPrice + '€'}">0</span>
+                  )
+                </span>
+                <span class="font-medium" th:text="${summary.total + '€'}">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-between py-4" th:with="packageTotalSum=${#aggregates.sum(packageSummaries.![total])}">
+            <span class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text">Total Amount</span>
+            <span
+              class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text"
+              th:text="${(bookingForm.participants.size() * eventSummary.price) + (packageTotalSum != null ? packageTotalSum : 0) + '€'}">
+              0
+            </span>
+          </div>
+
+          <div class="flex justify-between mt-10">
+            <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-primary">Back</a>
+            <button type="submit" class="button-primary">Complete Booking & Pay</button>
+          </div>
+        </form>
+        <!-- Event details -->
+        <div class="widget">
+          <div>
+            <div class="row-span-5 mb-8">
+              <h3>About this event</h3>
+              <div class="flex py-2 items-center border-b border-pink-100">
+                <svg
+                  class="size-6 text-purple-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <div class="px-2 text-gray-700" th:text="*{eventSummary.organizer}"></div>
+              </div>
+              <div class="py-2">
+                <h4>When & Where</h4>
+                <div class="flex py-2 items-center border-b border-pink-100">
+                  <svg
+                    class="size-6 text-pink-500"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <div class="px-2 text-gray-700" th:text="*{#temporals.format(eventSummary.startDate, 'dd.MM.yyyy')}"></div>
+                  <div class="flex">
+                    <svg
+                      class="size-6 text-purple-500"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="pl-2 text-gray-700" th:text="*{#temporals.format(eventSummary.startTime, 'HH:mm')}"></div>
+                  </div>
+                </div>
+                <div class="flex py-2 items-center border-b border-pink-100">
+                  <svg
+                    class="size-6 text-pink-500"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <div class="px-2 text-gray-700" th:text="*{eventSummary.duration}"></div>
+                </div>
+                <div class="flex justify-start items-center py-2">
+                  <svg
+                    class="size-6 text-purple-500"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                  <div class="px-2 text-gray-700" th:text="*{eventSummary.location}"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>
