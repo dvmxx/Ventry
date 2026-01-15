@@ -30,7 +30,7 @@
             <!-- Category -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -51,7 +51,7 @@
             <!-- Organizer -->
             <div class="flex items-center py-3">
               <svg
-                class="size-6 text-purple-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -76,7 +76,7 @@
             <!-- Start Date & Time -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -100,7 +100,7 @@
             <!-- Duration -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-purple-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -117,7 +117,7 @@
             <!-- Location -->
             <div class="flex items-center py-3">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
@@ -172,12 +172,12 @@
           <div class="flex flex-col gap-8 widget">
             <div class="text-center mb-6 flex flex-col items-center">
               <div class="text-gray-500 text-sm mb-2">From</div>
-              <div class="text-5xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text mb-1">
+              <div class="text-5xl font-bold text-green-800 mb-1">
                 <span th:text="${event.price}">0</span>
                 €
               </div>
               <div class="text-gray-500 text-sm mb-8">per person</div>
-              <a class="button-primary pulse-glow" th:href="@{/bookings/create/{id}/step/1(id=${event.id})}">Book Now!</a>
+              <a class="button button-primary" th:href="@{/bookings/create/{id}/step/1(id=${event.id})}">Book Now!</a>
             </div>
 
             <!-- Participant Info -->
