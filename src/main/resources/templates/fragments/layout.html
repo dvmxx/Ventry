@@ -3,8 +3,7 @@
   lang="en"
   th:fragment="layout (title, content)"
   xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-  xmlns:th="http://www.thymeleaf.org"
->
+  xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -13,10 +12,7 @@
 
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" th:href="@{/css/output.css}" />
   </head>
@@ -39,8 +35,7 @@
                     th:classappend="${item.active} ?'active bg-green-900'"
                     th:href="${item.url}"
                     th:if="${item.requiredRole == null}"
-                    th:text="${item.name}"
-                  ></a>
+                    th:text="${item.name}"></a>
 
                   <!-- Menu items with role requirement (admin only) -->
                   <a
@@ -49,16 +44,14 @@
                     th:classappend="${item.active} ? 'active bg-green-900'"
                     th:href="${item.url}"
                     th:if="${item.requiredRole != null}"
-                    th:text="${item.name}"
-                  ></a>
+                    th:text="${item.name}"></a>
                 </li>
               </ul>
             </div>
             <div class="h-full table">
               <button
                 class="cursor-pointer text-white transition duration-300 h-full table-cell align-middle border-b-4 border-transparent py-2 px-4 pt-3 hover:border-lime-400"
-                id="userMenuBtn"
-              >
+                id="userMenuBtn">
                 <svg
                   class="stroke-white"
                   fill="none"
@@ -69,43 +62,25 @@
                   stroke-width="2"
                   viewBox="0 0 24 24"
                   width="24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
+                  xmlns="http://www.w3.org/2000/svg">
                   <circle cx="12" cy="8" r="5" />
                   <path d="M20 21a8 8 0 0 0-16 0" />
                 </svg>
               </button>
 
               <!-- Dropdown -->
-              <div
-                class="dropdown-widget hidden absolute right-0 mt-2 text-black p-2"
-                id="userMenu"
-              >
+              <div class="dropdown-widget hidden absolute right-0 mt-2 text-black p-2" id="userMenu">
                 <!-- only functions when there is a logged out state -->
                 <div class="w-32" sec:authorize="!isAuthenticated()">
-                  <a
-                    class="block px-4 py-2 rounded hover:underline"
-                    href="/login"
-                    >Login</a
-                  >
+                  <a class="block px-4 py-2 rounded hover:underline" href="/login">Login</a>
                 </div>
 
                 <!-- only functions when there is a logged in state -->
                 <div class="min-w-32" sec:authorize="isAuthenticated()">
-                  <span
-                    class="block px-4 py-2 font-semibold text-sm text-green-800"
-                    >You are logged in!</span
-                  >
+                  <span class="block px-4 py-2 font-semibold text-sm text-green-800">You are logged in!</span>
 
-                  <a
-                    class="block px-4 py-2 rounded"
-                    th:text="${#authentication.name}"
-                  ></a>
-                  <a
-                    class="block px-4 py-2 rounded hover:underline"
-                    href="/logout"
-                    >Logout</a
-                  >
+                  <a class="block px-4 py-2 rounded" th:text="${#authentication.name}"></a>
+                  <a class="block px-4 py-2 rounded hover:underline" href="/logout">Logout</a>
                 </div>
               </div>
             </div>
@@ -125,35 +100,14 @@
 <th:block th:fragment="logo">
   <svg class="logo fill-lime-400" viewBox="0 0 494.97293 471.25623">
     <g transform="translate(-498.63899,-333.1674)">
-      <path
-        class="base"
-        d="M 498.63899,336.26066 769.97798,804.42362 823.4882,712.28285 606.37051,336.45279 Z"
-      />
+      <path class="base" d="M 498.63899,336.26066 769.97798,804.42362 823.4882,712.28285 606.37051,336.45279 Z" />
 
-      <path
-        class="tri"
-        d="m 774.78391,620.39561 53.55718,-92.37865 54.00599,92.52825 z"
-      />
-      <path
-        class="tri"
-        d="m 718.52659,523.18076 53.55718,-92.37865 54.00599,92.52825 z"
-      />
-      <path
-        class="tri"
-        d="m 830.239,523.41364 53.55718,-92.37865 54.00599,92.52825 z"
-      />
-      <path
-        class="tri"
-        d="m 662.10949,425.61298 53.55718,-92.37865 54.00599,92.52825 z"
-      />
-      <path
-        class="tri"
-        d="m 774.61644,425.9342 53.55718,-92.37865 54.00599,92.52825 z"
-      />
-      <path
-        class="tri"
-        d="m 886.04875,425.54605 53.55718,-92.37865 54.00599,92.52825 z"
-      />
+      <path class="tri" d="m 774.78391,620.39561 53.55718,-92.37865 54.00599,92.52825 z" />
+      <path class="tri" d="m 718.52659,523.18076 53.55718,-92.37865 54.00599,92.52825 z" />
+      <path class="tri" d="m 830.239,523.41364 53.55718,-92.37865 54.00599,92.52825 z" />
+      <path class="tri" d="m 662.10949,425.61298 53.55718,-92.37865 54.00599,92.52825 z" />
+      <path class="tri" d="m 774.61644,425.9342 53.55718,-92.37865 54.00599,92.52825 z" />
+      <path class="tri" d="m 886.04875,425.54605 53.55718,-92.37865 54.00599,92.52825 z" />
     </g>
   </svg>
 </th:block>

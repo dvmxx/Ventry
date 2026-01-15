@@ -43,27 +43,29 @@
             </div>
           </div>
           <div class="flex justify-between py-4" th:with="packageTotalSum=${#aggregates.sum(packageSummaries.![total])}">
-            <span class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text">Total Amount</span>
+            <span class="text-xl font-bold text-green-800">Total Amount</span>
             <span
-              class="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text"
+              class="text-xl font-bold text-green-800"
               th:text="${(bookingForm.participants.size() * eventSummary.price) + (packageTotalSum != null ? packageTotalSum : 0) + '€'}">
               0
             </span>
           </div>
 
           <div class="flex justify-between mt-10">
-            <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button-primary">Back</a>
-            <button type="submit" class="button-primary">Complete Booking & Pay</button>
+            <a th:href="@{/bookings/create/{id}/step/2(id=${eventSummary.id})}" class="button button-primary">Back</a>
+            <button type="submit" class="button button-primary">Complete Booking & Pay</button>
           </div>
         </form>
         <!-- Event details -->
         <div class="widget">
           <div>
+            <!-- Event details -->
             <div class="row-span-5 mb-8">
               <h3>About this event</h3>
+              <!-- Event category removed - would need lookup to display name from ID -->
               <div class="flex py-2 items-center border-b border-pink-100">
                 <svg
-                  class="size-6 text-purple-500"
+                  class="size-6 text-lime-400"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -80,7 +82,7 @@
                 <h4>When & Where</h4>
                 <div class="flex py-2 items-center border-b border-pink-100">
                   <svg
-                    class="size-6 text-pink-500"
+                    class="size-6 text-lime-400"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.5"
@@ -94,7 +96,7 @@
                   <div class="px-2 text-gray-700" th:text="*{#temporals.format(eventSummary.startDate, 'dd.MM.yyyy')}"></div>
                   <div class="flex">
                     <svg
-                      class="size-6 text-purple-500"
+                      class="size-6 text-lime-400"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="1.5"
@@ -107,7 +109,7 @@
                 </div>
                 <div class="flex py-2 items-center border-b border-pink-100">
                   <svg
-                    class="size-6 text-pink-500"
+                    class="size-6 text-lime-400"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.5"
@@ -119,7 +121,7 @@
                 </div>
                 <div class="flex justify-start items-center py-2">
                   <svg
-                    class="size-6 text-purple-500"
+                    class="size-6 text-lime-400"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="1.5"

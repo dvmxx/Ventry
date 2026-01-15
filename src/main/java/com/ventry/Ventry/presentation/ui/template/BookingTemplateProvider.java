@@ -129,7 +129,7 @@ public class BookingTemplateProvider {
 
             status.setComplete(); // clear session
 
-            return "redirect:/bookings/confirmation/" + booking.id();
+            return "redirect:/invoice/booking/" + booking.id();
         } catch (RuntimeException e) {
             logger.error("Error finalizing booking", e);
             return "booking/booking-form-step-3";
