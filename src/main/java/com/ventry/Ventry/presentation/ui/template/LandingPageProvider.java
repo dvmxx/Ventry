@@ -1,5 +1,6 @@
 package com.ventry.Ventry.presentation.ui.template;
 
+import com.ventry.Ventry.application.service.EventCategoryService;
 import com.ventry.Ventry.application.service.EventService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,13 +16,19 @@ public class LandingPageProvider {
     @Autowired
     EventService eventService;
 
+    @Autowired
+    EventCategoryService eventCategoryService;
+
     @GetMapping()
     public String index(Model model,
                         @RequestParam(required = false) String name,
-                        @RequestParam(required = false) Double maxPrice) {
-        model.addAttribute("events", eventService.findAllFiltered(name, maxPrice).stream().limit(9).toList());
+                        @RequestParam(required = false) Double maxPrice,
+                        @RequestParam(required = false) Long categoryId) {
+        model.addAttribute("events", eventService.findAllFiltered(name, maxPrice, categoryId).stream().limit(9).toList());
         model.addAttribute("name", name);
         model.addAttribute("maxPrice", maxPrice);
+        model.addAttribute("categories", eventCategoryService.findAll());
+        model.addAttribute("selectedCategory", categoryId);
         return "index";
     }
 }

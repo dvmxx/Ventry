@@ -18,7 +18,7 @@ public interface EventService {
 
     List<EventDTO> findAll(Double maxPrice);
 
-    List<EventDTO> findAllFiltered(String name, Double maxPrice);
+    List<EventDTO> findAllFiltered(String name, Double maxPrice, Long categoryId);
 
     List<String> getEventImages(EventId eventId);
 }

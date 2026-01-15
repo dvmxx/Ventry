@@ -19,4 +19,12 @@ public interface JPAEventRepository extends JpaRepository<EventEntity, Long> {
     List<EventEntity> findByNameContainingIgnoreCaseAndPriceLessThanEqual(String name, Double price);
 
     List<EventEntity> findByPriceLessThanEqual(Double price);
+
+    List<EventEntity> findByNameContainingIgnoreCaseAndPriceLessThanEqualAndCategoryId(String name, Double price, Long categoryId);
+
+    List<EventEntity> findByNameContainingIgnoreCaseAndCategoryId(String name, Long categoryId);
+
+    List<EventEntity> findByPriceLessThanEqualAndCategoryId(Double price, Long categoryId);
+
+    List<EventEntity> findByCategoryId(Long categoryId);
 }
