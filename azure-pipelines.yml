@@ -10,6 +10,8 @@ stages:
     jobs:
       - job: Build
         displayName: 'Build the Application'
+        workspace:
+          clean: all
         steps:
           - task: JavaToolInstaller@0
             inputs:
