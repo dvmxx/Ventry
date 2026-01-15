@@ -52,7 +52,8 @@ class SecurityConfiguration {
                 "*.mp4",
                 "/*.png",
                 "/*.svg",
-                "/*.ico");
+                "/*.ico",
+                "/images/*.svg");
     }
 
     @Bean

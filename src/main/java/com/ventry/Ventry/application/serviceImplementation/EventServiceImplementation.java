@@ -148,36 +148,4 @@ public class EventServiceImplementation implements EventService {
             return new ArrayList<>();
         }
     }
-
-    // @Override
-    // public List<String> getEventImages(EventId eventId) {
-    // // Return empty list if eventId is null (event not persisted yet)
-    // if (eventId == null) {
-    // return new ArrayList<>();
-    // }
-
-    // File uploadsDir = new File("uploads/events/" + eventId.value());
-
-    // if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
-    // return new ArrayList<>();
-    // }
-
-    // File[] files = uploadsDir.listFiles((dir, name) -> {
-    // String lowerName = name.toLowerCase();
-    // return lowerName.endsWith(".jpg") ||
-    // lowerName.endsWith(".jpeg") ||
-    // lowerName.endsWith(".png") ||
-    // lowerName.endsWith(".gif") ||
-    // lowerName.endsWith(".webp");
-    // });
-
-    // if (files == null || files.length == 0) {
-    // return new ArrayList<>();
-    // }
-
-    // return Arrays.stream(files)
-    // .map(file -> "/uploads/events/" + eventId.value() + "/" + file.getName())
-    // .collect(Collectors.toList());
-    // }
-
 }
