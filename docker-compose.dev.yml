@@ -12,7 +12,7 @@ services:
       - '5432:5432'
     # Volume mapping for the database
     volumes:
-      - postgres-data:/data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
 
   neo4j:
     image: neo4j:5.14-community
