@@ -9,19 +9,20 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/event")
 public class EventRestController {
 
     @Autowired
-    EventService eventService; //instead of repo
+    EventService eventService; // instead of repo
 
     @GetMapping("/List")
     public List<EventDTO> getEventList(@RequestParam(required = false) String name) {
         if (name != null && !name.isEmpty()) {
-            return eventService.findByName(name);
+            return eventService.findByName(name, null);
         }
-        return eventService.findAll(); //for dtos
+        return eventService.findAll(null); // for dtos
     }
 
     @GetMapping("/{id}")

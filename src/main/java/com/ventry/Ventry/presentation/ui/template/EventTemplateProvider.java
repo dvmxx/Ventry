@@ -63,7 +63,7 @@ public class EventTemplateProvider {
 
     @GetMapping()
     public String listEvents(Model model) {
-        model.addAttribute("events", eventService.findAll());
+        model.addAttribute("events", eventService.findAll(null));
         return "event/event-list";
     }
 

@@ -78,17 +78,50 @@ public class EventServiceImplementation implements EventService {
 
     @Transactional
     @Override
-    public List<EventDTO> findByName(String name) {
-        List<Event> events = eventRepository.findByName(name);
+    public List<EventDTO> findByName(String name, Double maxPrice) {
+        List<Event> events;
+        if (maxPrice != null) {
+            events = eventRepository.findByNameAndPriceLessThanEqual(name, maxPrice);
+        } else {
+            events = eventRepository.findByName(name);
+        }
         return eventDtoMapper.toDtoList(events);
     }
 
     @Transactional
     @Override
-    public List<EventDTO> findAll() {
-        List<Event> events = eventRepository.listAllEvents();
-
+    public List<EventDTO> findAll(Double maxPrice) {
+        List<Event> events;
+        if (maxPrice != null) {
+            events = eventRepository.findByPriceLessThanEqual(maxPrice);
+        } else {
+            events = eventRepository.listAllEvents();
+        }
         return eventDtoMapper.toDtoList(events);
+    }
+
+    @Transactional
+    @Override
+    public List<EventDTO> findAllFiltered(String name, Double maxPrice, Long categoryId) {
+        if (name != null && !name.isEmpty() && maxPrice != null && categoryId != null) {
+            return eventDtoMapper.toDtoList(
+                    eventRepository.findByNameAndPriceLessThanEqualAndCategoryId(name, maxPrice, categoryId));
+        } else if (name != null && !name.isEmpty() && maxPrice != null) {
+            return eventDtoMapper.toDtoList(eventRepository.findByNameAndPriceLessThanEqual(name, maxPrice));
+        } else if (name != null && !name.isEmpty() && categoryId != null) {
+            return eventDtoMapper.toDtoList(eventRepository.findByNameAndCategoryId(name, categoryId));
+        } else if (maxPrice != null && categoryId != null) {
+            return eventDtoMapper
+                    .toDtoList(eventRepository.findByPriceLessThanEqualAndCategoryId(maxPrice, categoryId));
+        } else if (name != null && !name.isEmpty()) {
+            return findByName(name, null);
+        } else if (maxPrice != null) {
+            return findAll(maxPrice);
+        } else if (categoryId != null) {
+            return eventDtoMapper.toDtoList(eventRepository.findByCategoryId(categoryId));
+        } else {
+            return findAll(null);
+        }
     }
 
     @Override
@@ -98,7 +131,7 @@ public class EventServiceImplementation implements EventService {
             return new ArrayList<>();
         }
 
-        File uploadsDir = new File("src/main/resources/static/uploads/events/" + eventId.value());
+        File uploadsDir = new File("uploads/events/" + eventId.value());
 
         if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
             return new ArrayList<>();

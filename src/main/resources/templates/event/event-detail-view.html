@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<html
-  th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}"
-  xmlns:th="http://www.thymeleaf.org"
->
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}" xmlns:th="http://www.thymeleaf.org">
   <title>Event Details</title>
 
   <div th:fragment="content">
@@ -20,8 +17,7 @@
         class="object-cover object-center h-[40rem]! w-full mb-8 rounded"
         loading="lazy"
         th:if="${!event.images.isEmpty()}"
-        th:src="${event.images[0]}"
-      />
+        th:src="${event.images[0]}" />
 
       <!-- Main Content Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -29,66 +25,46 @@
         <div class="lg:col-span-2 space-y-6">
           <!-- About This Event Card -->
           <div class="widget">
-            <h2 class="text-2xl font-bold text-pink-600 mb-4">
-              About this event
-            </h2>
+            <h2 class="text-2xl font-bold text-pink-600 mb-4">About this event</h2>
 
             <!-- Category -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+                xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M6 6h.008v.008H6V6Z"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                  stroke-linejoin="round" />
+                <path d="M6 6h.008v.008H6V6Z" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <div class="px-3">
                 <div class="text-gray-500 text-sm">Category</div>
-                <div
-                  class="font-semibold text-gray-800"
-                  th:text="${event.categoryName}"
-                >
-                  Category
-                </div>
+                <div class="font-semibold text-gray-800" th:text="${event.categoryName}">Category</div>
               </div>
             </div>
 
             <!-- Organizer -->
             <div class="flex items-center py-3">
               <svg
-                class="size-6 text-purple-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+                xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                  stroke-linejoin="round" />
               </svg>
               <div class="px-3">
                 <div class="text-gray-500 text-sm">Organizer</div>
-                <div
-                  class="font-semibold text-gray-800"
-                  th:text="${event.organizer}"
-                >
-                  Organizer
-                </div>
+                <div class="font-semibold text-gray-800" th:text="${event.organizer}">Organizer</div>
               </div>
             </div>
           </div>
@@ -100,30 +76,23 @@
             <!-- Start Date & Time -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+                xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                  stroke-linejoin="round" />
               </svg>
               <div class="px-3 flex-1">
                 <div class="text-gray-500 text-sm">Start</div>
                 <div class="font-semibold text-gray-800">
-                  <span
-                    th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}"
-                    >Date</span
-                  >
+                  <span th:text="${#temporals.format(event.startDate, 'dd.MM.yyyy')}">Date</span>
                   <span class="mx-1">at</span>
-                  <span th:text="${#temporals.format(event.startTime, 'HH:mm')}"
-                    >Time</span
-                  >
+                  <span th:text="${#temporals.format(event.startTime, 'HH:mm')}">Time</span>
                 </div>
               </div>
             </div>
@@ -131,59 +100,38 @@
             <!-- Duration -->
             <div class="flex items-center py-3 border-b border-pink-100">
               <svg
-                class="size-6 text-purple-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <div class="px-3">
                 <div class="text-gray-500 text-sm">Duration</div>
-                <div
-                  class="font-semibold text-gray-800"
-                  th:text="${event.duration}"
-                >
-                  Duration
-                </div>
+                <div class="font-semibold text-gray-800" th:text="${event.duration}">Duration</div>
               </div>
             </div>
 
             <!-- Location -->
             <div class="flex items-center py-3">
               <svg
-                class="size-6 text-pink-500"
+                class="size-6 text-lime-400"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round" />
                 <path
                   d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
                   stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                  stroke-linejoin="round" />
               </svg>
               <div class="px-3">
                 <div class="text-gray-500 text-sm">Location</div>
-                <div
-                  class="font-semibold text-gray-800"
-                  th:text="${event.location}"
-                >
-                  Location
-                </div>
+                <div class="font-semibold text-gray-800" th:text="${event.location}">Location</div>
               </div>
             </div>
           </div>
@@ -191,61 +139,28 @@
           <!-- Requirements Card -->
           <div class="widget">
             <h2 class="text-2xl font-bold text-pink-600 mb-4">Requirements</h2>
-            <div
-              class="text-gray-700"
-              th:text="${event.requirement}"
-              th:unless="${event.requirement == null or event.requirement == ''}"
-            >
+            <div class="text-gray-700" th:text="${event.requirement}" th:unless="${event.requirement == null or event.requirement == ''}">
               Requirements text
             </div>
-            <div
-              class="text-green-600 font-semibold"
-              th:if="${event.requirement == null or event.requirement == ''}"
-            >
-              No requirements
-            </div>
+            <div class="text-green-600 font-semibold" th:if="${event.requirement == null or event.requirement == ''}">No requirements</div>
           </div>
 
           <!-- Equipment Card -->
           <div class="widget">
-            <h2 class="text-2xl font-bold text-pink-600 mb-4">
-              Needed Equipment
-            </h2>
-            <div
-              class="text-gray-700"
-              th:text="${event.equipment}"
-              th:unless="${event.equipment == null or event.equipment == ''}"
-            >
+            <h2 class="text-2xl font-bold text-pink-600 mb-4">Needed Equipment</h2>
+            <div class="text-gray-700" th:text="${event.equipment}" th:unless="${event.equipment == null or event.equipment == ''}">
               Equipment text
             </div>
-            <div
-              class="text-green-600 font-semibold"
-              th:if="${event.equipment == null or event.equipment == ''}"
-            >
-              No equipment needed
-            </div>
+            <div class="text-green-600 font-semibold" th:if="${event.equipment == null or event.equipment == ''}">No equipment needed</div>
           </div>
 
           <!-- Additional Packages Card -->
           <div class="widget">
-            <h2 class="text-2xl font-bold text-pink-600 mb-4">
-              Available Additional Packages
-            </h2>
-            <div
-              class="text-gray-700"
-              th:unless="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}"
-            >
-              <div
-                th:each="packageId : ${event.additionalPackageIds}"
-                th:text="'Package ID: ' + ${packageId}"
-              >
-                Additional package
-              </div>
+            <h2 class="text-2xl font-bold text-pink-600 mb-4">Available Additional Packages</h2>
+            <div class="text-gray-700" th:unless="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}">
+              <div th:each="packageId : ${event.additionalPackageIds}" th:text="'Package ID: ' + ${packageId}">Additional package</div>
             </div>
-            <div
-              class="text-gray-600"
-              th:if="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}"
-            >
+            <div class="text-gray-600" th:if="${event.additionalPackageIds == null or event.additionalPackageIds.isEmpty()}">
               No additional packages available
             </div>
           </div>
@@ -257,42 +172,27 @@
           <div class="flex flex-col gap-8 widget">
             <div class="text-center mb-6 flex flex-col items-center">
               <div class="text-gray-500 text-sm mb-2">From</div>
-              <div class="text-green-600 text-5xl font-bold mb-1">
-                <span th:text="${event.price}">0</span>€
+              <div class="text-5xl font-bold text-green-800 mb-1">
+                <span th:text="${event.price}">0</span>
+                €
               </div>
               <div class="text-gray-500 text-sm mb-8">per person</div>
-              <a
-                class="button-primary button"
-                th:href="@{/bookings/create/{id}(id=${event.id})}"
-                >Book Now!</a
-              >
+              <a class="button button-primary" th:href="@{/bookings/create/{id}/step/1(id=${event.id})}">Book Now!</a>
             </div>
 
             <!-- Participant Info -->
             <div class="border-t border-pink-200 pt-4 space-y-2">
               <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Min. participants:</span>
-                <span
-                  class="font-semibold text-gray-800"
-                  th:text="${event.minParticipants}"
-                  >0</span
-                >
+                <span class="font-semibold text-gray-800" th:text="${event.minParticipants}">0</span>
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Max. participants:</span>
-                <span
-                  class="font-semibold text-gray-800"
-                  th:text="${event.maxParticipants}"
-                  >0</span
-                >
+                <span class="font-semibold text-gray-800" th:text="${event.maxParticipants}">0</span>
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Still available:</span>
-                <span
-                  class="font-semibold text-gray-800"
-                  th:text="${event.availablePlaces}"
-                  >0</span
-                >
+                <span class="font-semibold text-gray-800" th:text="${event.availablePlaces}">0</span>
               </div>
             </div>
           </div>

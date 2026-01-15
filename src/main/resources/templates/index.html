@@ -46,43 +46,62 @@
 
             <form class="flex justify-center mt-8 max-w-2xl mx-auto gap-4" method="get" th:action="@{/}">
                 <input class="border border-gray-300 rounded-l-md px-4 py-2 w-1/3" name="name" placeholder="Search for events" th:value="${name}" type="text">
-                <button class="button button-primary rounded-l-none" type="submit">Search</button>
+                <input class="border border-gray-300 px-4 py-2 w-1/3" name="maxPrice" placeholder="Max price" th:value="${maxPrice}" type="number">
+                <select class="border border-gray-300 px-4 py-2 w-1/3" name="categoryId">
+                    <option value="">All categories</option>
+                    <option th:each="category : ${categories}" th:selected="${selectedCategory == category.id}" th:text="${category.name}" th:value="${category.id}"></option>
+                </select>
+                <button class="button button-primary rounded-l-none" type="submit">Filter</button>
             </form>
-
-            <h2 class="text-center block mt-16" th:if="${name != null and !name.isEmpty()}">Search results for
-                <span th:text="${name}"></span></h2>
         </div>
     </header>
 
     <section class="py-32">
-        <div class="wrapper grid grid-cols-3 gap-8">
-            <a
-                    class="group"
+        <div class="wrapper grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <article
+                    class="group flex flex-col bg-white rounded-xl overflow-hidden shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl border border-gray-100"
                     th:each="event : ${events}"
-                    th:href="@{/events/{id}(id=${event.id})}"
             >
-                <article class="overflow-hidden">
-                    <header class="overflow-hidden aspect-video relative">
-                        <img
-                                class="object-cover aspect-video w-auto"
-                                loading="lazy"
-                                th:if="${!event.images.isEmpty()}"
-                                th:src="${event.images[0]}"
-                        />
-                    </header>
+                <a class="overflow-hidden aspect-video relative block" th:href="@{/events/{id}(id=${event.id})}">
+                    <img
+                            class="object-cover aspect-video w-full transition duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            th:if="${!event.images.isEmpty()}"
+                            th:src="${event.images[0]}"
+                    />
+                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition duration-300"></div>
+                </a>
 
-                    <div class="p-8">
-                        <h3 class="line-clamp-1" th:text="${event.name}"></h3>
-                        <time
-                                class="text-lg text-gray-600 font-medium mb-4 -mt-1 block"
-                                th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"
-                        ></time>
+                <div class="p-8 flex flex-col flex-1">
+                    <a th:href="@{/events/{id}(id=${event.id})}">
+                        <h3 class="line-clamp-1 group-hover:text-emerald-700 transition duration-300" th:text="${event.name}"></h3>
+                    </a>
+                    <time
+                            class="text-lg text-gray-600 font-medium mb-1 -mt-1 block"
+                            th:text="${#temporals.format(event.startDate, 'EEEE, dd. MMMM yyyy')}"
+                    ></time>
+                    <span class="text-gray-500 block mb-6" th:text="${event.categoryName}"></span>
 
-                        <p class="line-clamp-4" th:text="${event.description}"></p>
+                    <div class="mt-auto flex items-center justify-between gap-4">
+                        <div class="text-2xl font-bold text-emerald-700">
+                            € <span th:text="${#numbers.formatInteger(event.price, 0)}">0</span>
+                        </div>
+                        <a class="button button-primary !py-2 !px-4 text-sm" th:href="@{/events/{id}(id=${event.id})}">
+                            View details
+                        </a>
                     </div>
-                </article>
-            </a>
+                </div>
+            </article>
         </div>
     </section>
+    <script th:if="${name != null or maxPrice != null or selectedCategory != null}">
+        document.addEventListener("DOMContentLoaded", function () {
+            const eventsSection = document.getElementById("events");
+            if (eventsSection) {
+                eventsSection.scrollIntoView({behavior: "smooth"});
+            }
+        });
+    </script>
 </div>
 </html>

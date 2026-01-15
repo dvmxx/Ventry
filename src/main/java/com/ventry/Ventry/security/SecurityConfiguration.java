@@ -14,7 +14,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 
 @Configuration
@@ -61,10 +60,8 @@ class SecurityConfiguration {
         httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
-                .formLogin(formLogin ->
-                        formLogin
-                                .loginPage("/login").permitAll()
-                )
+                .formLogin(formLogin -> formLogin
+                        .loginPage("/login").permitAll())
                 // Set the authentication entry point
                 .exceptionHandling(e -> e.authenticationEntryPoint(authEntryPointJwt))
                 // Set the session to statless (as JWTs are used)
@@ -72,20 +69,19 @@ class SecurityConfiguration {
                 // Set public endpoints and require authentication for all others
                 .authorizeHttpRequests(authorize -> authorize
                         // Endpoints that dont need authentication
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/**").permitAll() // Allow api to be freely available
                         .requestMatchers("/").permitAll()
                         .requestMatchers("/login").permitAll()
                         .requestMatchers("/error").permitAll() // Allow error page
                         .requestMatchers("/events").permitAll() // Allow event list page
                         .requestMatchers("/events/**").permitAll() // Allow event detail pages
-                        .requestMatchers("/api/hiking-route/**").permitAll() //Allow hiking route API
+                        .requestMatchers("/api/hiking-route/**").permitAll() // Allow hiking route API
                         .requestMatchers("/swagger-ui/**").permitAll() // Swagger can be accessed freely
                         .requestMatchers("v3/api-docs/**").permitAll() // Needed for swagger
                         .requestMatchers("/api/users/**").hasRole("ADMINISTRATOR") // Admin-only API
-                        .requestMatchers("/users/**").hasRole("ADMINISTRATOR") //Admin-only UI
+                        .requestMatchers("/users/**").hasRole("ADMINISTRATOR") // Admin-only UI
                         // All other request need authentication
-                        .anyRequest().authenticated()
-                );
+                        .anyRequest().authenticated());
 
         httpSecurity.addFilterBefore(authTokenFilter, BasicAuthenticationFilter.class);
         return httpSecurity.build();
