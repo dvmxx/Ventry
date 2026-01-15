@@ -104,13 +104,15 @@ public class EventServiceImplementation implements EventService {
     @Override
     public List<EventDTO> findAllFiltered(String name, Double maxPrice, Long categoryId) {
         if (name != null && !name.isEmpty() && maxPrice != null && categoryId != null) {
-            return eventDtoMapper.toDtoList(eventRepository.findByNameAndPriceLessThanEqualAndCategoryId(name, maxPrice, categoryId));
+            return eventDtoMapper.toDtoList(
+                    eventRepository.findByNameAndPriceLessThanEqualAndCategoryId(name, maxPrice, categoryId));
         } else if (name != null && !name.isEmpty() && maxPrice != null) {
             return eventDtoMapper.toDtoList(eventRepository.findByNameAndPriceLessThanEqual(name, maxPrice));
         } else if (name != null && !name.isEmpty() && categoryId != null) {
             return eventDtoMapper.toDtoList(eventRepository.findByNameAndCategoryId(name, categoryId));
         } else if (maxPrice != null && categoryId != null) {
-            return eventDtoMapper.toDtoList(eventRepository.findByPriceLessThanEqualAndCategoryId(maxPrice, categoryId));
+            return eventDtoMapper
+                    .toDtoList(eventRepository.findByPriceLessThanEqualAndCategoryId(maxPrice, categoryId));
         } else if (name != null && !name.isEmpty()) {
             return findByName(name, null);
         } else if (maxPrice != null) {
@@ -129,7 +131,7 @@ public class EventServiceImplementation implements EventService {
             return new ArrayList<>();
         }
 
-        File uploadsDir = new File("src/main/resources/static/uploads/events/" + eventId.value());
+        File uploadsDir = new File("uploads/events/" + eventId.value());
 
         if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
             return new ArrayList<>();
