@@ -19,7 +19,8 @@ class AuthEntryPointJwt implements AuthenticationEntryPoint {
             AuthenticationException authException) throws IOException, ServletException {
         // Only send error if response is not already committed
         if (!response.isCommitted()) {
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "401 Unauthorized");
+            // response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "401 Unauthorized");
+            response.sendRedirect("/login");
         }
     }
 }
