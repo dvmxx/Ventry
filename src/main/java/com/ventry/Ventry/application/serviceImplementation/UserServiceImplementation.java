@@ -21,10 +21,10 @@ import java.util.List;
 public class UserServiceImplementation implements UserService {
 
     @Autowired
-    private UserRepository userRepository; //connection to domain interface
+    private UserRepository userRepository;
 
     @Autowired
-    private UserDtoMapper userDtoMapper; //mapping to dto's
+    private UserDtoMapper userDtoMapper;
 
     @Autowired
     private PasswordEncoder passwordEncoder; //to encode the password before saving
@@ -46,11 +46,9 @@ public class UserServiceImplementation implements UserService {
     @Transactional
     @Override
     public UserDTO updateUser(Long id, UpdateUserDTO dto) {
-        //get user from db
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
 
-        // Update der Domain-Properties
         user.setFirstName(dto.firstName());
         user.setLastName(dto.lastName());
         user.setEmail(dto.email());
@@ -77,7 +75,6 @@ public class UserServiceImplementation implements UserService {
             throw new UserAlreadyExistsException(dto.username());
         }
 
-        // Erstellen des Domain-Objekts (Reihenfolge laut deinem Domain-Konstruktor: username, password, lastName, firstName, email, role)
         User domainUser = new User(
                 dto.username(),
                 passwordEncoder.encode(dto.password()), //password is encoded
@@ -87,9 +84,8 @@ public class UserServiceImplementation implements UserService {
                 UserRole.ROLE_USER //default user role
         );
 
-        //saves user (repository turns user in entity)
         User savedUser = userRepository.save(domainUser);
-        return userDtoMapper.toDto(savedUser); //returns dto
+        return userDtoMapper.toDto(savedUser);
     }
 
 }

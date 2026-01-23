@@ -18,24 +18,4 @@ public class UserFormMapper {
                 form.getEmail()
         );
     }
-
-    public UpdateUserDTO toUpdateDto(UserForm form) {
-        return new UpdateUserDTO(
-                form.getFirstName(),
-                form.getLastName(),
-                form.getEmail(),
-                form.getRole()
-        );
-    }
-
-    public UserForm toForm(UserDTO dto) {
-        UserForm form = new UserForm();
-        form.setId(dto.id());
-        form.setUsername(dto.username());
-        form.setFirstName(dto.firstName());
-        form.setLastName(dto.lastName());
-        form.setEmail(dto.email());
-        form.setRole(dto.role());
-        return form;
-    }
 }

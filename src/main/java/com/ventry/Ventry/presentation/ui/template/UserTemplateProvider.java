@@ -1,7 +1,5 @@
 package com.ventry.Ventry.presentation.ui.template;
 
-
-import com.ventry.Ventry.application.dto.user.CreateUserDTO;
 import com.ventry.Ventry.application.dto.user.UpdateUserDTO;
 import com.ventry.Ventry.application.dto.user.UserDTO;
 import com.ventry.Ventry.application.exception.UserAlreadyExistsException;
