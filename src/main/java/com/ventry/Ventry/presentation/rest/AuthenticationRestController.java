@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ventry.Ventry.security.JwtUtils;
 import com.ventry.Ventry.security.user.LoginRequest;
+import com.ventry.Ventry.domain.repository.UserRepository;
+import com.ventry.Ventry.domain.user.User;
 import com.ventry.Ventry.domain.user.UserRole;
 
 import jakarta.servlet.http.Cookie;
@@ -29,7 +31,7 @@ public class AuthenticationRestController {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    JPAUserRepository userRepository;
+    UserRepository userRepository;
 
     @Autowired
     private JwtUtils jwtUtils;
@@ -39,11 +41,11 @@ public class AuthenticationRestController {
 
     @PostMapping("/createUser")
     public String registerUser(@RequestBody UserEntity user) {
-        if (userRepository.existsByUsername(user.getUsername())) {
+        if (!userRepository.findByUsername(user.getUsername()).isEmpty()) {
             return "User already exists!";
         }
 
-        final UserEntity newUser = new UserEntity(
+        final User newUser = new User(
                 user.getUsername(),
                 passwordEncoder.encode(user.getPassword()),
                 user.getLastName(),
