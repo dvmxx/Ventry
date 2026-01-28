@@ -9,10 +9,10 @@ services:
       POSTGRES_DB: ventry # Default database name
     # Port mapping
     ports:
-      - "5432:5432"
+      - '5432:5432'
     # Volume mapping for the database
     volumes:
-      - ./data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
   ventry:
     image: 10.0.40.203:5000/ventry-repository:latest
     container_name: ventry_prod
@@ -20,6 +20,9 @@ services:
     depends_on:
       - postgres
     ports:
-      - "80:8080"
+      - '80:8080'
     environment:
       SPRING_PROFILES_ACTIVE: prod
+
+volumes:
+  postgres-data:

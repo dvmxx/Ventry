@@ -129,7 +129,7 @@ public class BookingServiceImplementation implements BookingService {
         logger.info("Calling first saveBooking...");
         Booking savedBooking = bookingRepository.saveBooking(booking);
         logger.info("First save returned - Booking ID: {}, CustomerId: {}",
-                savedBooking.getId() != null ? savedBooking.getId().value() : "null",
+                savedBooking.getId()  !=null ? savedBooking.getId().value() : "null",
                 savedBooking.getCustomerId() != null ? savedBooking.getCustomerId().value() : "NULL");
 
         // Create participants

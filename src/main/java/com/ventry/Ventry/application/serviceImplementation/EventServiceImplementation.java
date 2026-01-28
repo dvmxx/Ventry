@@ -2,6 +2,7 @@ package com.ventry.Ventry.application.serviceImplementation;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,6 +12,7 @@ import java.util.stream.Collectors;
 import com.ventry.Ventry.domain.hiking.HikingRouteId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -126,33 +128,24 @@ public class EventServiceImplementation implements EventService {
 
     @Override
     public List<String> getEventImages(EventId eventId) {
-        // Return empty list if eventId is null (event not persisted yet)
         if (eventId == null) {
             return new ArrayList<>();
         }
 
-        File uploadsDir = new File("uploads/events/" + eventId.value());
+        ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
 
-        if (!uploadsDir.exists() || !uploadsDir.isDirectory()) {
+        try {
+            String pattern = "classpath*:static/uploads/events/" + eventId.value() + "/*";
+            Resource[] resources = resolver.getResources(pattern);
+
+            return Arrays.stream(resources)
+                    .map(Resource::getFilename)
+                    .filter(name -> name != null)
+                    .map(name -> "/uploads/events/" + eventId.value() + "/" + name)
+                    .collect(Collectors.toList());
+
+        } catch (IOException e) {
             return new ArrayList<>();
         }
-
-        File[] files = uploadsDir.listFiles((dir, name) -> {
-            String lowerName = name.toLowerCase();
-            return lowerName.endsWith(".jpg") ||
-                    lowerName.endsWith(".jpeg") ||
-                    lowerName.endsWith(".png") ||
-                    lowerName.endsWith(".gif") ||
-                    lowerName.endsWith(".webp");
-        });
-
-        if (files == null || files.length == 0) {
-            return new ArrayList<>();
-        }
-
-        return Arrays.stream(files)
-                .map(file -> "/uploads/events/" + eventId.value() + "/" + file.getName())
-                .collect(Collectors.toList());
     }
-
 }
